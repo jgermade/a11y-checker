@@ -35,6 +35,15 @@ export const RULES = [
   'a25f45',
   'afw4f7',
   '09o5cg',
+  'ff89c9',
+  'bc4a75',
+  'm6b1q3',
+  '7d6734',
+  '8fc3b6',
+  '46ca7f',
+  '307n5z',
+  'd0f69e',
+  'akn7bn',
 ];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

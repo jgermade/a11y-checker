@@ -453,6 +453,159 @@
       "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/de46e4/4fa5219cf39dc536c51d67f6c4f9f54271a8dcfa.html"
     },
     {
+      "ruleId": "m6b1q3",
+      "ruleName": "Menuitem has non-empty accessible name",
+      "testcaseId": "895a5b0d06d892bc50351cfd2db426b31cfcc97f",
+      "testcaseTitle": "Passed Example 1",
+      "expected": "passed",
+      "path": "testcases/m6b1q3/895a5b0d06d892bc50351cfd2db426b31cfcc97f.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/m6b1q3/895a5b0d06d892bc50351cfd2db426b31cfcc97f.html"
+    },
+    {
+      "ruleId": "m6b1q3",
+      "ruleName": "Menuitem has non-empty accessible name",
+      "testcaseId": "78c41b8461997477cb7b6a9d163ba8a387ad56b8",
+      "testcaseTitle": "Passed Example 2",
+      "expected": "passed",
+      "path": "testcases/m6b1q3/78c41b8461997477cb7b6a9d163ba8a387ad56b8.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/m6b1q3/78c41b8461997477cb7b6a9d163ba8a387ad56b8.html"
+    },
+    {
+      "ruleId": "m6b1q3",
+      "ruleName": "Menuitem has non-empty accessible name",
+      "testcaseId": "83a0c030f9172c3d8d862d01138e75ec7aaf4f4e",
+      "testcaseTitle": "Passed Example 3",
+      "expected": "passed",
+      "path": "testcases/m6b1q3/83a0c030f9172c3d8d862d01138e75ec7aaf4f4e.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/m6b1q3/83a0c030f9172c3d8d862d01138e75ec7aaf4f4e.html"
+    },
+    {
+      "ruleId": "m6b1q3",
+      "ruleName": "Menuitem has non-empty accessible name",
+      "testcaseId": "c05155744a79e6ff72f1b691b8bae15338e8146b",
+      "testcaseTitle": "Passed Example 4",
+      "expected": "passed",
+      "path": "testcases/m6b1q3/c05155744a79e6ff72f1b691b8bae15338e8146b.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/m6b1q3/c05155744a79e6ff72f1b691b8bae15338e8146b.html"
+    },
+    {
+      "ruleId": "m6b1q3",
+      "ruleName": "Menuitem has non-empty accessible name",
+      "testcaseId": "f3a40579bcb3cab4f12a31639bc9dd0ca5c14d87",
+      "testcaseTitle": "Failed Example 1",
+      "expected": "failed",
+      "path": "testcases/m6b1q3/f3a40579bcb3cab4f12a31639bc9dd0ca5c14d87.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/m6b1q3/f3a40579bcb3cab4f12a31639bc9dd0ca5c14d87.html"
+    },
+    {
+      "ruleId": "m6b1q3",
+      "ruleName": "Menuitem has non-empty accessible name",
+      "testcaseId": "c261108b8bb62e118a47a52d0a157b4265a6e143",
+      "testcaseTitle": "Failed Example 2",
+      "expected": "failed",
+      "path": "testcases/m6b1q3/c261108b8bb62e118a47a52d0a157b4265a6e143.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/m6b1q3/c261108b8bb62e118a47a52d0a157b4265a6e143.html"
+    },
+    {
+      "ruleId": "m6b1q3",
+      "ruleName": "Menuitem has non-empty accessible name",
+      "testcaseId": "4eec4a33bca54e6313e0af600af41797bb7c4213",
+      "testcaseTitle": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "path": "testcases/m6b1q3/4eec4a33bca54e6313e0af600af41797bb7c4213.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/m6b1q3/4eec4a33bca54e6313e0af600af41797bb7c4213.html"
+    },
+    {
+      "ruleId": "m6b1q3",
+      "ruleName": "Menuitem has non-empty accessible name",
+      "testcaseId": "0edc121ac393fa9661fc1c18156e040775313779",
+      "testcaseTitle": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "path": "testcases/m6b1q3/0edc121ac393fa9661fc1c18156e040775313779.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/m6b1q3/0edc121ac393fa9661fc1c18156e040775313779.html"
+    },
+    {
+      "ruleId": "akn7bn",
+      "ruleName": "Iframe with interactive elements is not excluded from tab-order",
+      "testcaseId": "1e3939d9f8e0f78f9c564ec6feb12cc5635c0acb",
+      "testcaseTitle": "Passed Example 1",
+      "expected": "passed",
+      "path": "testcases/akn7bn/1e3939d9f8e0f78f9c564ec6feb12cc5635c0acb.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/akn7bn/1e3939d9f8e0f78f9c564ec6feb12cc5635c0acb.html"
+    },
+    {
+      "ruleId": "akn7bn",
+      "ruleName": "Iframe with interactive elements is not excluded from tab-order",
+      "testcaseId": "a16be608639d0976b9d044360695d853384f56f0",
+      "testcaseTitle": "Passed Example 2",
+      "expected": "passed",
+      "path": "testcases/akn7bn/a16be608639d0976b9d044360695d853384f56f0.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/akn7bn/a16be608639d0976b9d044360695d853384f56f0.html"
+    },
+    {
+      "ruleId": "akn7bn",
+      "ruleName": "Iframe with interactive elements is not excluded from tab-order",
+      "testcaseId": "62673162e22ee1e95e962522b1d1c3b549dbfc49",
+      "testcaseTitle": "Failed Example 1",
+      "expected": "failed",
+      "path": "testcases/akn7bn/62673162e22ee1e95e962522b1d1c3b549dbfc49.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/akn7bn/62673162e22ee1e95e962522b1d1c3b549dbfc49.html"
+    },
+    {
+      "ruleId": "akn7bn",
+      "ruleName": "Iframe with interactive elements is not excluded from tab-order",
+      "testcaseId": "c90de6661c91b4449b96fb31e487c70d1e3350df",
+      "testcaseTitle": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "path": "testcases/akn7bn/c90de6661c91b4449b96fb31e487c70d1e3350df.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/akn7bn/c90de6661c91b4449b96fb31e487c70d1e3350df.html"
+    },
+    {
+      "ruleId": "akn7bn",
+      "ruleName": "Iframe with interactive elements is not excluded from tab-order",
+      "testcaseId": "033e04cced5973596d9aa724feacb027d23b4c53",
+      "testcaseTitle": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "path": "testcases/akn7bn/033e04cced5973596d9aa724feacb027d23b4c53.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/akn7bn/033e04cced5973596d9aa724feacb027d23b4c53.html"
+    },
+    {
+      "ruleId": "akn7bn",
+      "ruleName": "Iframe with interactive elements is not excluded from tab-order",
+      "testcaseId": "63cd20ec8886f4c59ff54f406a0e5933847bce75",
+      "testcaseTitle": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "path": "testcases/akn7bn/63cd20ec8886f4c59ff54f406a0e5933847bce75.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/akn7bn/63cd20ec8886f4c59ff54f406a0e5933847bce75.html"
+    },
+    {
+      "ruleId": "akn7bn",
+      "ruleName": "Iframe with interactive elements is not excluded from tab-order",
+      "testcaseId": "aa153f6799d28563054ce66bcf7dfcedf9b75288",
+      "testcaseTitle": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "path": "testcases/akn7bn/aa153f6799d28563054ce66bcf7dfcedf9b75288.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/akn7bn/aa153f6799d28563054ce66bcf7dfcedf9b75288.html"
+    },
+    {
+      "ruleId": "akn7bn",
+      "ruleName": "Iframe with interactive elements is not excluded from tab-order",
+      "testcaseId": "17a371c470316dc29e424101065ebfe9f7b2e990",
+      "testcaseTitle": "Inapplicable Example 5",
+      "expected": "inapplicable",
+      "path": "testcases/akn7bn/17a371c470316dc29e424101065ebfe9f7b2e990.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/akn7bn/17a371c470316dc29e424101065ebfe9f7b2e990.html"
+    },
+    {
+      "ruleId": "akn7bn",
+      "ruleName": "Iframe with interactive elements is not excluded from tab-order",
+      "testcaseId": "c88fcaf4d90e2156de75a1cdad8734a3d75c49e4",
+      "testcaseTitle": "Inapplicable Example 6",
+      "expected": "inapplicable",
+      "path": "testcases/akn7bn/c88fcaf4d90e2156de75a1cdad8734a3d75c49e4.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/akn7bn/c88fcaf4d90e2156de75a1cdad8734a3d75c49e4.html"
+    },
+    {
       "ruleId": "73f2c2",
       "ruleName": "`autocomplete` attribute has valid value",
       "testcaseId": "eabc191efa65e6613739042a0ae21937cda02428",
@@ -784,6 +937,96 @@
       "expected": "inapplicable",
       "path": "testcases/97a4e1/21bbd170c05cd535fd5096f9c7eebc54eb72d936.html",
       "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/97a4e1/21bbd170c05cd535fd5096f9c7eebc54eb72d936.html"
+    },
+    {
+      "ruleId": "46ca7f",
+      "ruleName": "Element marked as decorative is not exposed",
+      "testcaseId": "e5b8fa7ab66409e7b52b335a8b6aebe11fd78635",
+      "testcaseTitle": "Passed Example 1",
+      "expected": "passed",
+      "path": "testcases/46ca7f/e5b8fa7ab66409e7b52b335a8b6aebe11fd78635.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/46ca7f/e5b8fa7ab66409e7b52b335a8b6aebe11fd78635.html"
+    },
+    {
+      "ruleId": "46ca7f",
+      "ruleName": "Element marked as decorative is not exposed",
+      "testcaseId": "b40e6ce081099b8bf0f76a43f4c27f12df342ddd",
+      "testcaseTitle": "Passed Example 2",
+      "expected": "passed",
+      "path": "testcases/46ca7f/b40e6ce081099b8bf0f76a43f4c27f12df342ddd.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/46ca7f/b40e6ce081099b8bf0f76a43f4c27f12df342ddd.html"
+    },
+    {
+      "ruleId": "46ca7f",
+      "ruleName": "Element marked as decorative is not exposed",
+      "testcaseId": "6f8e6014c133635fecac02e1087a666c5014ae5f",
+      "testcaseTitle": "Passed Example 3",
+      "expected": "passed",
+      "path": "testcases/46ca7f/6f8e6014c133635fecac02e1087a666c5014ae5f.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/46ca7f/6f8e6014c133635fecac02e1087a666c5014ae5f.html"
+    },
+    {
+      "ruleId": "46ca7f",
+      "ruleName": "Element marked as decorative is not exposed",
+      "testcaseId": "eb5983ff8bb0f85c891d48f96106337446797d8f",
+      "testcaseTitle": "Passed Example 4",
+      "expected": "passed",
+      "path": "testcases/46ca7f/eb5983ff8bb0f85c891d48f96106337446797d8f.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/46ca7f/eb5983ff8bb0f85c891d48f96106337446797d8f.html"
+    },
+    {
+      "ruleId": "46ca7f",
+      "ruleName": "Element marked as decorative is not exposed",
+      "testcaseId": "9c51e8f0568ab3401375114dd0eded2eddfe231a",
+      "testcaseTitle": "Passed Example 5",
+      "expected": "passed",
+      "path": "testcases/46ca7f/9c51e8f0568ab3401375114dd0eded2eddfe231a.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/46ca7f/9c51e8f0568ab3401375114dd0eded2eddfe231a.html"
+    },
+    {
+      "ruleId": "46ca7f",
+      "ruleName": "Element marked as decorative is not exposed",
+      "testcaseId": "6687821a71b53e0e1764e895900a6bad46412b5c",
+      "testcaseTitle": "Passed Example 6",
+      "expected": "passed",
+      "path": "testcases/46ca7f/6687821a71b53e0e1764e895900a6bad46412b5c.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/46ca7f/6687821a71b53e0e1764e895900a6bad46412b5c.html"
+    },
+    {
+      "ruleId": "46ca7f",
+      "ruleName": "Element marked as decorative is not exposed",
+      "testcaseId": "e136a03c52c01c1b190c7372d83463f3c6502de9",
+      "testcaseTitle": "Failed Example 1",
+      "expected": "failed",
+      "path": "testcases/46ca7f/e136a03c52c01c1b190c7372d83463f3c6502de9.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/46ca7f/e136a03c52c01c1b190c7372d83463f3c6502de9.html"
+    },
+    {
+      "ruleId": "46ca7f",
+      "ruleName": "Element marked as decorative is not exposed",
+      "testcaseId": "96c1f58088f1e32c965f38ddc50d4b88f6a0f022",
+      "testcaseTitle": "Failed Example 2",
+      "expected": "failed",
+      "path": "testcases/46ca7f/96c1f58088f1e32c965f38ddc50d4b88f6a0f022.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/46ca7f/96c1f58088f1e32c965f38ddc50d4b88f6a0f022.html"
+    },
+    {
+      "ruleId": "46ca7f",
+      "ruleName": "Element marked as decorative is not exposed",
+      "testcaseId": "b4329d21bd80d961408bf066a70998417234f200",
+      "testcaseTitle": "Failed Example 3",
+      "expected": "failed",
+      "path": "testcases/46ca7f/b4329d21bd80d961408bf066a70998417234f200.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/46ca7f/b4329d21bd80d961408bf066a70998417234f200.html"
+    },
+    {
+      "ruleId": "46ca7f",
+      "ruleName": "Element marked as decorative is not exposed",
+      "testcaseId": "a48478825dc5baf21cc79bfcfbe12ed462590f1e",
+      "testcaseTitle": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "path": "testcases/46ca7f/a48478825dc5baf21cc79bfcfbe12ed462590f1e.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/46ca7f/a48478825dc5baf21cc79bfcfbe12ed462590f1e.html"
     },
     {
       "ruleId": "e086e5",
@@ -1497,6 +1740,96 @@
       "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/c487ae/f417fbb0db2a62f84dd79497b23b1e6e97007740.html"
     },
     {
+      "ruleId": "7d6734",
+      "ruleName": "SVG element with explicit role has non-empty accessible name",
+      "testcaseId": "cc172d9a654d94e00505456845920c099fbabfa7",
+      "testcaseTitle": "Passed Example 1",
+      "expected": "passed",
+      "path": "testcases/7d6734/cc172d9a654d94e00505456845920c099fbabfa7.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/7d6734/cc172d9a654d94e00505456845920c099fbabfa7.html"
+    },
+    {
+      "ruleId": "7d6734",
+      "ruleName": "SVG element with explicit role has non-empty accessible name",
+      "testcaseId": "8ad324fd8d3f5113f72ac40f978a85e1777d43d1",
+      "testcaseTitle": "Passed Example 2",
+      "expected": "passed",
+      "path": "testcases/7d6734/8ad324fd8d3f5113f72ac40f978a85e1777d43d1.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/7d6734/8ad324fd8d3f5113f72ac40f978a85e1777d43d1.html"
+    },
+    {
+      "ruleId": "7d6734",
+      "ruleName": "SVG element with explicit role has non-empty accessible name",
+      "testcaseId": "f2af674524641f89a409d5f91caf512b162d5778",
+      "testcaseTitle": "Passed Example 3",
+      "expected": "passed",
+      "path": "testcases/7d6734/f2af674524641f89a409d5f91caf512b162d5778.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/7d6734/f2af674524641f89a409d5f91caf512b162d5778.html"
+    },
+    {
+      "ruleId": "7d6734",
+      "ruleName": "SVG element with explicit role has non-empty accessible name",
+      "testcaseId": "2847ca922fa3564341094245c34ef3120167bc0b",
+      "testcaseTitle": "Failed Example 1",
+      "expected": "failed",
+      "path": "testcases/7d6734/2847ca922fa3564341094245c34ef3120167bc0b.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/7d6734/2847ca922fa3564341094245c34ef3120167bc0b.html"
+    },
+    {
+      "ruleId": "7d6734",
+      "ruleName": "SVG element with explicit role has non-empty accessible name",
+      "testcaseId": "e1724dd3a91aff66b84807df1b9dbbaeaf272189",
+      "testcaseTitle": "Failed Example 2",
+      "expected": "failed",
+      "path": "testcases/7d6734/e1724dd3a91aff66b84807df1b9dbbaeaf272189.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/7d6734/e1724dd3a91aff66b84807df1b9dbbaeaf272189.html"
+    },
+    {
+      "ruleId": "7d6734",
+      "ruleName": "SVG element with explicit role has non-empty accessible name",
+      "testcaseId": "c65600eae4b88d275675cb976ceac01b9a4f47e4",
+      "testcaseTitle": "Failed Example 3",
+      "expected": "failed",
+      "path": "testcases/7d6734/c65600eae4b88d275675cb976ceac01b9a4f47e4.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/7d6734/c65600eae4b88d275675cb976ceac01b9a4f47e4.html"
+    },
+    {
+      "ruleId": "7d6734",
+      "ruleName": "SVG element with explicit role has non-empty accessible name",
+      "testcaseId": "94396aaa5928a68aba7320ea3690ca6c302fdcab",
+      "testcaseTitle": "Failed Example 4",
+      "expected": "failed",
+      "path": "testcases/7d6734/94396aaa5928a68aba7320ea3690ca6c302fdcab.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/7d6734/94396aaa5928a68aba7320ea3690ca6c302fdcab.html"
+    },
+    {
+      "ruleId": "7d6734",
+      "ruleName": "SVG element with explicit role has non-empty accessible name",
+      "testcaseId": "1f2223805c79c21fade3ebf0d9a29f979c16f581",
+      "testcaseTitle": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "path": "testcases/7d6734/1f2223805c79c21fade3ebf0d9a29f979c16f581.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/7d6734/1f2223805c79c21fade3ebf0d9a29f979c16f581.html"
+    },
+    {
+      "ruleId": "7d6734",
+      "ruleName": "SVG element with explicit role has non-empty accessible name",
+      "testcaseId": "b3c602b7aa172611a22304666dd8d81d6ce8d214",
+      "testcaseTitle": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "path": "testcases/7d6734/b3c602b7aa172611a22304666dd8d81d6ce8d214.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/7d6734/b3c602b7aa172611a22304666dd8d81d6ce8d214.html"
+    },
+    {
+      "ruleId": "7d6734",
+      "ruleName": "SVG element with explicit role has non-empty accessible name",
+      "testcaseId": "ec2a7a47c3850e8aacd971a445b90390b2ab73bb",
+      "testcaseTitle": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "path": "testcases/7d6734/ec2a7a47c3850e8aacd971a445b90390b2ab73bb.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/7d6734/ec2a7a47c3850e8aacd971a445b90390b2ab73bb.html"
+    },
+    {
       "ruleId": "c487ae",
       "ruleName": "Link has non-empty accessible name",
       "testcaseId": "d36abfa44924a4d4088bada05f439ae392dfd662",
@@ -1513,6 +1846,69 @@
       "expected": "failed",
       "path": "testcases/c487ae/7b3b94c0e39bed9d432f379efa77ba9f54c81c6d.html",
       "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/c487ae/7b3b94c0e39bed9d432f379efa77ba9f54c81c6d.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "ccaf2315b5268a447dff07aad635b3ad27aabaf8",
+      "testcaseTitle": "Passed Example 1",
+      "expected": "passed",
+      "path": "testcases/307n5z/ccaf2315b5268a447dff07aad635b3ad27aabaf8.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/ccaf2315b5268a447dff07aad635b3ad27aabaf8.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "9bdea8c670e441afe5299bed4ea02b304becaaf8",
+      "testcaseTitle": "Passed Example 2",
+      "expected": "passed",
+      "path": "testcases/307n5z/9bdea8c670e441afe5299bed4ea02b304becaaf8.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/9bdea8c670e441afe5299bed4ea02b304becaaf8.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "8c835039e68f3fefc58e8b0985b2060fa02b3480",
+      "testcaseTitle": "Passed Example 3",
+      "expected": "passed",
+      "path": "testcases/307n5z/8c835039e68f3fefc58e8b0985b2060fa02b3480.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/8c835039e68f3fefc58e8b0985b2060fa02b3480.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "3798f2c4c821019fe59bbcc671d46b4e9d2c9d50",
+      "testcaseTitle": "Failed Example 1",
+      "expected": "failed",
+      "path": "testcases/307n5z/3798f2c4c821019fe59bbcc671d46b4e9d2c9d50.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/3798f2c4c821019fe59bbcc671d46b4e9d2c9d50.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "b9f6f775efc8d7cdc38782087ccc6abaa88babb6",
+      "testcaseTitle": "Failed Example 2",
+      "expected": "failed",
+      "path": "testcases/307n5z/b9f6f775efc8d7cdc38782087ccc6abaa88babb6.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/b9f6f775efc8d7cdc38782087ccc6abaa88babb6.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "61a402c2eb82ccb8614aa62918cff81b8306ddf2",
+      "testcaseTitle": "Failed Example 3",
+      "expected": "failed",
+      "path": "testcases/307n5z/61a402c2eb82ccb8614aa62918cff81b8306ddf2.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/61a402c2eb82ccb8614aa62918cff81b8306ddf2.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "54cd6b714326ddf6ae1181112d6ce35f6f3e3579",
+      "testcaseTitle": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "path": "testcases/307n5z/54cd6b714326ddf6ae1181112d6ce35f6f3e3579.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/54cd6b714326ddf6ae1181112d6ce35f6f3e3579.html"
     },
     {
       "ruleId": "a25f45",
@@ -2035,6 +2431,168 @@
       "expected": "inapplicable",
       "path": "testcases/b4f0c3/a36115d7110156fde2fe6187dbb49402096f82fb.html",
       "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/b4f0c3/a36115d7110156fde2fe6187dbb49402096f82fb.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "2c4e13b6606b88bbe10bfffbe4b6f4e6d373c4a7",
+      "testcaseTitle": "Passed Example 1",
+      "expected": "passed",
+      "path": "testcases/8fc3b6/2c4e13b6606b88bbe10bfffbe4b6f4e6d373c4a7.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/2c4e13b6606b88bbe10bfffbe4b6f4e6d373c4a7.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "dd651de8f984bc2bc5d791eceedf16e70cca0cdc",
+      "testcaseTitle": "Passed Example 2",
+      "expected": "passed",
+      "path": "testcases/8fc3b6/dd651de8f984bc2bc5d791eceedf16e70cca0cdc.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/dd651de8f984bc2bc5d791eceedf16e70cca0cdc.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "1b172036f8e219ef9b6f591d7f5df26e4ba11327",
+      "testcaseTitle": "Passed Example 3",
+      "expected": "passed",
+      "path": "testcases/8fc3b6/1b172036f8e219ef9b6f591d7f5df26e4ba11327.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/1b172036f8e219ef9b6f591d7f5df26e4ba11327.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "c3ed1c920db04a7b13d043fae5766694cf50d561",
+      "testcaseTitle": "Passed Example 4",
+      "expected": "passed",
+      "path": "testcases/8fc3b6/c3ed1c920db04a7b13d043fae5766694cf50d561.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/c3ed1c920db04a7b13d043fae5766694cf50d561.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "4147da2dd50e2326a7985207296cfcd0ba57a1ee",
+      "testcaseTitle": "Failed Example 1",
+      "expected": "failed",
+      "path": "testcases/8fc3b6/4147da2dd50e2326a7985207296cfcd0ba57a1ee.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/4147da2dd50e2326a7985207296cfcd0ba57a1ee.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "8bd420282f8209ce236004c61bc4bbd728afceb7",
+      "testcaseTitle": "Failed Example 2",
+      "expected": "failed",
+      "path": "testcases/8fc3b6/8bd420282f8209ce236004c61bc4bbd728afceb7.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/8bd420282f8209ce236004c61bc4bbd728afceb7.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "0f4a37cd30bd688d1a8ebbb915b2c70a4bf0272c",
+      "testcaseTitle": "Failed Example 3",
+      "expected": "failed",
+      "path": "testcases/8fc3b6/0f4a37cd30bd688d1a8ebbb915b2c70a4bf0272c.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/0f4a37cd30bd688d1a8ebbb915b2c70a4bf0272c.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "dcb42362e4cd8108444dd64c8538ef0523de0aa7",
+      "testcaseTitle": "Failed Example 4",
+      "expected": "failed",
+      "path": "testcases/8fc3b6/dcb42362e4cd8108444dd64c8538ef0523de0aa7.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/dcb42362e4cd8108444dd64c8538ef0523de0aa7.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "a2525d7f2db0db246df0a702416606c56085a17a",
+      "testcaseTitle": "Failed Example 5",
+      "expected": "failed",
+      "path": "testcases/8fc3b6/a2525d7f2db0db246df0a702416606c56085a17a.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/a2525d7f2db0db246df0a702416606c56085a17a.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "f6b0a52f8bb37ab0a8b290237add5be669a28b2f",
+      "testcaseTitle": "Failed Example 6",
+      "expected": "failed",
+      "path": "testcases/8fc3b6/f6b0a52f8bb37ab0a8b290237add5be669a28b2f.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/f6b0a52f8bb37ab0a8b290237add5be669a28b2f.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "fd273c99d6129f0972ffdbe529b2b1cfa1116cf0",
+      "testcaseTitle": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "path": "testcases/8fc3b6/fd273c99d6129f0972ffdbe529b2b1cfa1116cf0.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/fd273c99d6129f0972ffdbe529b2b1cfa1116cf0.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "84c10ba8bc5570e900a60a2e29b319e68fc093da",
+      "testcaseTitle": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "path": "testcases/8fc3b6/84c10ba8bc5570e900a60a2e29b319e68fc093da.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/84c10ba8bc5570e900a60a2e29b319e68fc093da.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "52ac3fd2be278ede2bb32987a32673c6d5ee5edb",
+      "testcaseTitle": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "path": "testcases/8fc3b6/52ac3fd2be278ede2bb32987a32673c6d5ee5edb.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/52ac3fd2be278ede2bb32987a32673c6d5ee5edb.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "90927d72c81e9a9b27034a1a99adbab46c86e196",
+      "testcaseTitle": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "path": "testcases/8fc3b6/90927d72c81e9a9b27034a1a99adbab46c86e196.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/90927d72c81e9a9b27034a1a99adbab46c86e196.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "511c1b1647549d8af305f68253dda6d4161bd9bc",
+      "testcaseTitle": "Inapplicable Example 5",
+      "expected": "inapplicable",
+      "path": "testcases/8fc3b6/511c1b1647549d8af305f68253dda6d4161bd9bc.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/511c1b1647549d8af305f68253dda6d4161bd9bc.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "852f57fb1f11a0a58d288746c14d52ce8f8dd97a",
+      "testcaseTitle": "Inapplicable Example 6",
+      "expected": "inapplicable",
+      "path": "testcases/8fc3b6/852f57fb1f11a0a58d288746c14d52ce8f8dd97a.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/852f57fb1f11a0a58d288746c14d52ce8f8dd97a.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "fac8b25d43d0bbea83f5fe8c5fddf1b3566ac1fb",
+      "testcaseTitle": "Inapplicable Example 7",
+      "expected": "inapplicable",
+      "path": "testcases/8fc3b6/fac8b25d43d0bbea83f5fe8c5fddf1b3566ac1fb.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/fac8b25d43d0bbea83f5fe8c5fddf1b3566ac1fb.html"
+    },
+    {
+      "ruleId": "8fc3b6",
+      "ruleName": "Object element rendering non-text content has non-empty accessible name",
+      "testcaseId": "25b2c00b86322f15c0cbb376b58b342fff916f62",
+      "testcaseTitle": "Inapplicable Example 8",
+      "expected": "inapplicable",
+      "path": "testcases/8fc3b6/25b2c00b86322f15c0cbb376b58b342fff916f62.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/8fc3b6/25b2c00b86322f15c0cbb376b58b342fff916f62.html"
     },
     {
       "ruleId": "73f2c2",
@@ -3027,6 +3585,357 @@
       "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/4e8ab6/f473186fa351637a3c034b2df567239a39a8139c.html"
     },
     {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "3ae3bc1c993acb6baaad2811cbd6139a8093361c",
+      "testcaseTitle": "Passed Example 1",
+      "expected": "passed",
+      "path": "testcases/ff89c9/3ae3bc1c993acb6baaad2811cbd6139a8093361c.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/3ae3bc1c993acb6baaad2811cbd6139a8093361c.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "44afe364fc9417fd5663599145f670552f507ab0",
+      "testcaseTitle": "Passed Example 2",
+      "expected": "passed",
+      "path": "testcases/ff89c9/44afe364fc9417fd5663599145f670552f507ab0.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/44afe364fc9417fd5663599145f670552f507ab0.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "694b790e4f1eae0f22aef2e7c06b646b25db8e1d",
+      "testcaseTitle": "Passed Example 3",
+      "expected": "passed",
+      "path": "testcases/ff89c9/694b790e4f1eae0f22aef2e7c06b646b25db8e1d.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/694b790e4f1eae0f22aef2e7c06b646b25db8e1d.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "b81cf2923d30381d48980be59729a5cb0d792059",
+      "testcaseTitle": "Passed Example 4",
+      "expected": "passed",
+      "path": "testcases/ff89c9/b81cf2923d30381d48980be59729a5cb0d792059.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/b81cf2923d30381d48980be59729a5cb0d792059.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "2ffe7d6cfa547dc8b107922a6bd7542ea36c96d6",
+      "testcaseTitle": "Passed Example 5",
+      "expected": "passed",
+      "path": "testcases/ff89c9/2ffe7d6cfa547dc8b107922a6bd7542ea36c96d6.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/2ffe7d6cfa547dc8b107922a6bd7542ea36c96d6.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "1acc47f25d4931c25fe3efbb676af6fd4e2ee57e",
+      "testcaseTitle": "Passed Example 6",
+      "expected": "passed",
+      "path": "testcases/ff89c9/1acc47f25d4931c25fe3efbb676af6fd4e2ee57e.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/1acc47f25d4931c25fe3efbb676af6fd4e2ee57e.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "cd55d1d52c286ac6b342155dde8fcfa49c82ae4a",
+      "testcaseTitle": "Failed Example 1",
+      "expected": "failed",
+      "path": "testcases/ff89c9/cd55d1d52c286ac6b342155dde8fcfa49c82ae4a.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/cd55d1d52c286ac6b342155dde8fcfa49c82ae4a.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "2fb70cb7f44a01a2d75f4ef7ca7992cf3fb4fe1d",
+      "testcaseTitle": "Failed Example 2",
+      "expected": "failed",
+      "path": "testcases/ff89c9/2fb70cb7f44a01a2d75f4ef7ca7992cf3fb4fe1d.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/2fb70cb7f44a01a2d75f4ef7ca7992cf3fb4fe1d.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "52508dc0ac389108301d7cbd7f931be45a45741f",
+      "testcaseTitle": "Failed Example 3",
+      "expected": "failed",
+      "path": "testcases/ff89c9/52508dc0ac389108301d7cbd7f931be45a45741f.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/52508dc0ac389108301d7cbd7f931be45a45741f.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "f8e3dbe601969ab54954447e04ae384eb52d7082",
+      "testcaseTitle": "Failed Example 4",
+      "expected": "failed",
+      "path": "testcases/ff89c9/f8e3dbe601969ab54954447e04ae384eb52d7082.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/f8e3dbe601969ab54954447e04ae384eb52d7082.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "9f86cf6493bf2315ce01cec636014d1c059d6581",
+      "testcaseTitle": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "path": "testcases/ff89c9/9f86cf6493bf2315ce01cec636014d1c059d6581.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/9f86cf6493bf2315ce01cec636014d1c059d6581.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "7ec257f7f32bbe21231743ef1da46943584142c8",
+      "testcaseTitle": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "path": "testcases/ff89c9/7ec257f7f32bbe21231743ef1da46943584142c8.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/7ec257f7f32bbe21231743ef1da46943584142c8.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "a582209de4a1d8ed76f54ca2e1f76d1efdbd499e",
+      "testcaseTitle": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "path": "testcases/ff89c9/a582209de4a1d8ed76f54ca2e1f76d1efdbd499e.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/a582209de4a1d8ed76f54ca2e1f76d1efdbd499e.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "3457868b79bad5b8cf2320c88cd5f542f9388cda",
+      "testcaseTitle": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "path": "testcases/ff89c9/3457868b79bad5b8cf2320c88cd5f542f9388cda.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/3457868b79bad5b8cf2320c88cd5f542f9388cda.html"
+    },
+    {
+      "ruleId": "ff89c9",
+      "ruleName": "ARIA required context role",
+      "testcaseId": "48dc663078fb5421332814b72bd0079f90aad09a",
+      "testcaseTitle": "Inapplicable Example 5",
+      "expected": "inapplicable",
+      "path": "testcases/ff89c9/48dc663078fb5421332814b72bd0079f90aad09a.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/ff89c9/48dc663078fb5421332814b72bd0079f90aad09a.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "5c4aa70ce778897a8f9601621075c0f0c9abdc65",
+      "testcaseTitle": "Passed Example 1",
+      "expected": "passed",
+      "path": "testcases/bc4a75/5c4aa70ce778897a8f9601621075c0f0c9abdc65.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/5c4aa70ce778897a8f9601621075c0f0c9abdc65.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "e83381f51c9fa832439c3a98e9d23c307db365a5",
+      "testcaseTitle": "Passed Example 2",
+      "expected": "passed",
+      "path": "testcases/bc4a75/e83381f51c9fa832439c3a98e9d23c307db365a5.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/e83381f51c9fa832439c3a98e9d23c307db365a5.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "9b8254ecd2ab2ecca6bdc6e050f87f0f42f16c38",
+      "testcaseTitle": "Passed Example 3",
+      "expected": "passed",
+      "path": "testcases/bc4a75/9b8254ecd2ab2ecca6bdc6e050f87f0f42f16c38.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/9b8254ecd2ab2ecca6bdc6e050f87f0f42f16c38.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "e74d875a66842a61c1667ec316b9d455e7e3a331",
+      "testcaseTitle": "Passed Example 4",
+      "expected": "passed",
+      "path": "testcases/bc4a75/e74d875a66842a61c1667ec316b9d455e7e3a331.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/e74d875a66842a61c1667ec316b9d455e7e3a331.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "a1826280426b6a76f0c871084146983b6f0faa9b",
+      "testcaseTitle": "Passed Example 5",
+      "expected": "passed",
+      "path": "testcases/bc4a75/a1826280426b6a76f0c871084146983b6f0faa9b.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/a1826280426b6a76f0c871084146983b6f0faa9b.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "51307c16b15d283b9f6ba7e4edc1bb99449f3f37",
+      "testcaseTitle": "Passed Example 6",
+      "expected": "passed",
+      "path": "testcases/bc4a75/51307c16b15d283b9f6ba7e4edc1bb99449f3f37.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/51307c16b15d283b9f6ba7e4edc1bb99449f3f37.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "9ed4f5f7c0a9b8377e7652022430cbd5b1eddccf",
+      "testcaseTitle": "Passed Example 7",
+      "expected": "passed",
+      "path": "testcases/bc4a75/9ed4f5f7c0a9b8377e7652022430cbd5b1eddccf.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/9ed4f5f7c0a9b8377e7652022430cbd5b1eddccf.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "a25a181de38e32b880188d4279d02e8589d7a283",
+      "testcaseTitle": "Passed Example 8",
+      "expected": "passed",
+      "path": "testcases/bc4a75/a25a181de38e32b880188d4279d02e8589d7a283.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/a25a181de38e32b880188d4279d02e8589d7a283.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "faa124300ae3b5ccdce631d2c79a461946066902",
+      "testcaseTitle": "Passed Example 9",
+      "expected": "passed",
+      "path": "testcases/bc4a75/faa124300ae3b5ccdce631d2c79a461946066902.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/faa124300ae3b5ccdce631d2c79a461946066902.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "81104ca788ec9b7f87446a4665932812471952fa",
+      "testcaseTitle": "Passed Example 10",
+      "expected": "passed",
+      "path": "testcases/bc4a75/81104ca788ec9b7f87446a4665932812471952fa.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/81104ca788ec9b7f87446a4665932812471952fa.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "dd4d60acdda2a92253d4fc09cff248e9e0e3eb74",
+      "testcaseTitle": "Failed Example 1",
+      "expected": "failed",
+      "path": "testcases/bc4a75/dd4d60acdda2a92253d4fc09cff248e9e0e3eb74.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/dd4d60acdda2a92253d4fc09cff248e9e0e3eb74.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "0763ce51664b522eb3ed2c5479e11f4ed91e871c",
+      "testcaseTitle": "Failed Example 2",
+      "expected": "failed",
+      "path": "testcases/bc4a75/0763ce51664b522eb3ed2c5479e11f4ed91e871c.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/0763ce51664b522eb3ed2c5479e11f4ed91e871c.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "0fd4574e8dd585f4cb14c20f9966bf94f2139ea9",
+      "testcaseTitle": "Failed Example 3",
+      "expected": "failed",
+      "path": "testcases/bc4a75/0fd4574e8dd585f4cb14c20f9966bf94f2139ea9.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/0fd4574e8dd585f4cb14c20f9966bf94f2139ea9.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "874032cb82216878366f02dd2d98e6c8047a1612",
+      "testcaseTitle": "Failed Example 4",
+      "expected": "failed",
+      "path": "testcases/bc4a75/874032cb82216878366f02dd2d98e6c8047a1612.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/874032cb82216878366f02dd2d98e6c8047a1612.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "f656ec33b2faf9fa804c61d09102fc70e1b916d2",
+      "testcaseTitle": "Failed Example 5",
+      "expected": "failed",
+      "path": "testcases/bc4a75/f656ec33b2faf9fa804c61d09102fc70e1b916d2.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/f656ec33b2faf9fa804c61d09102fc70e1b916d2.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "5e0e88f9ed776c89735d7db606c1381a7a1fb877",
+      "testcaseTitle": "Failed Example 6",
+      "expected": "failed",
+      "path": "testcases/bc4a75/5e0e88f9ed776c89735d7db606c1381a7a1fb877.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/5e0e88f9ed776c89735d7db606c1381a7a1fb877.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "52c725e462af074a3559cf4bf4d4dd2386168938",
+      "testcaseTitle": "Failed Example 7",
+      "expected": "failed",
+      "path": "testcases/bc4a75/52c725e462af074a3559cf4bf4d4dd2386168938.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/52c725e462af074a3559cf4bf4d4dd2386168938.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "a50706ecd9b49e0f16b022668895c5e12cb2eeb5",
+      "testcaseTitle": "Failed Example 8",
+      "expected": "failed",
+      "path": "testcases/bc4a75/a50706ecd9b49e0f16b022668895c5e12cb2eeb5.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/a50706ecd9b49e0f16b022668895c5e12cb2eeb5.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "497cd2bb724541d56e49a57e38d5a7e2fabffc6a",
+      "testcaseTitle": "Failed Example 9",
+      "expected": "failed",
+      "path": "testcases/bc4a75/497cd2bb724541d56e49a57e38d5a7e2fabffc6a.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/497cd2bb724541d56e49a57e38d5a7e2fabffc6a.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "8b65672c9aefc4957b09a338eb85ad7dff6e53de",
+      "testcaseTitle": "Failed Example 10",
+      "expected": "failed",
+      "path": "testcases/bc4a75/8b65672c9aefc4957b09a338eb85ad7dff6e53de.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/8b65672c9aefc4957b09a338eb85ad7dff6e53de.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "83d80bc34891ae13f05150c8c677028591f1d199",
+      "testcaseTitle": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "path": "testcases/bc4a75/83d80bc34891ae13f05150c8c677028591f1d199.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/83d80bc34891ae13f05150c8c677028591f1d199.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "4c7f05a0c2de670e047b18857e91ebddeaebcf90",
+      "testcaseTitle": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "path": "testcases/bc4a75/4c7f05a0c2de670e047b18857e91ebddeaebcf90.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/4c7f05a0c2de670e047b18857e91ebddeaebcf90.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "a05da944dee221701e4190cdff8318c015932ff2",
+      "testcaseTitle": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "path": "testcases/bc4a75/a05da944dee221701e4190cdff8318c015932ff2.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/a05da944dee221701e4190cdff8318c015932ff2.html"
+    },
+    {
+      "ruleId": "bc4a75",
+      "ruleName": "ARIA required owned elements",
+      "testcaseId": "837f92d0ac41c14e55782991cbab75975b492702",
+      "testcaseTitle": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "path": "testcases/bc4a75/837f92d0ac41c14e55782991cbab75975b492702.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/bc4a75/837f92d0ac41c14e55782991cbab75975b492702.html"
+    },
+    {
       "ruleId": "5c01ea",
       "ruleName": "ARIA state or property is permitted",
       "testcaseId": "4240276511703c9bfa881ac80f7c0af5c92c97cc",
@@ -3477,6 +4386,15 @@
       "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/cae760/058668cee446d08989bf24d5ce3413dc2cda9975.html"
     },
     {
+      "ruleId": "akn7bn",
+      "ruleName": "Iframe with interactive elements is not excluded from tab-order",
+      "testcaseId": "a13349ef619df6256bd52acb8008760c3711f5dd",
+      "testcaseTitle": "Inapplicable Example 6",
+      "expected": "inapplicable",
+      "path": "testcases/akn7bn/a13349ef619df6256bd52acb8008760c3711f5dd.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/akn7bn/a13349ef619df6256bd52acb8008760c3711f5dd.html"
+    },
+    {
       "ruleId": "b4f0c3",
       "ruleName": "Meta viewport allows for zoom",
       "testcaseId": "08e8943b849762eb7f18654c7f9e479ad33b2840",
@@ -3522,6 +4440,51 @@
       "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/b4f0c3/9f288c284df9ade53aa33e50ec50c879d5aba4ef.html"
     },
     {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "ede992d9573d350db7cd0cb8685de5b96460fbc1",
+      "testcaseTitle": "Passed Example 4",
+      "expected": "passed",
+      "path": "testcases/307n5z/ede992d9573d350db7cd0cb8685de5b96460fbc1.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/ede992d9573d350db7cd0cb8685de5b96460fbc1.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "7bfb3a2d5783ade108f4f9fee10597a2343f8665",
+      "testcaseTitle": "Failed Example 4",
+      "expected": "failed",
+      "path": "testcases/307n5z/7bfb3a2d5783ade108f4f9fee10597a2343f8665.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/7bfb3a2d5783ade108f4f9fee10597a2343f8665.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "ad7e2441b992318debdeec5a07f92b0241f80a14",
+      "testcaseTitle": "Failed Example 5",
+      "expected": "failed",
+      "path": "testcases/307n5z/ad7e2441b992318debdeec5a07f92b0241f80a14.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/ad7e2441b992318debdeec5a07f92b0241f80a14.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "837f998533e07e309d5f9a587b7a5ff013a73c7a",
+      "testcaseTitle": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "path": "testcases/307n5z/837f998533e07e309d5f9a587b7a5ff013a73c7a.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/837f998533e07e309d5f9a587b7a5ff013a73c7a.html"
+    },
+    {
+      "ruleId": "307n5z",
+      "ruleName": "Element with presentational children has no focusable content",
+      "testcaseId": "e687f56e16c718c737b2ebc096ab768bd9d87d50",
+      "testcaseTitle": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "path": "testcases/307n5z/e687f56e16c718c737b2ebc096ab768bd9d87d50.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/307n5z/e687f56e16c718c737b2ebc096ab768bd9d87d50.html"
+    },
+    {
       "ruleId": "674b10",
       "ruleName": "Role attribute has valid value",
       "testcaseId": "bd56be0bc987f29ac92355ed781fe06ae8e57176",
@@ -3547,6 +4510,150 @@
       "expected": "inapplicable",
       "path": "testcases/4e8ab6/cde160492f9d0a309b4f8624e51d3380b318b046.html",
       "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/4e8ab6/cde160492f9d0a309b4f8624e51d3380b318b046.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "4d021e317ad660d19925651ead361fcaf474dc76",
+      "testcaseTitle": "Passed Example 1",
+      "expected": "passed",
+      "path": "testcases/d0f69e/4d021e317ad660d19925651ead361fcaf474dc76.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/4d021e317ad660d19925651ead361fcaf474dc76.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "be8acb4fa0dd3057dd28f7cc43e64a95eff15ac6",
+      "testcaseTitle": "Passed Example 2",
+      "expected": "passed",
+      "path": "testcases/d0f69e/be8acb4fa0dd3057dd28f7cc43e64a95eff15ac6.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/be8acb4fa0dd3057dd28f7cc43e64a95eff15ac6.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "9fbe21d1ffdb176ef89afc95cc3f4f666353ee25",
+      "testcaseTitle": "Passed Example 3",
+      "expected": "passed",
+      "path": "testcases/d0f69e/9fbe21d1ffdb176ef89afc95cc3f4f666353ee25.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/9fbe21d1ffdb176ef89afc95cc3f4f666353ee25.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "4dba1a02d3852eecca6f2f50e1812bce802a42de",
+      "testcaseTitle": "Passed Example 4",
+      "expected": "passed",
+      "path": "testcases/d0f69e/4dba1a02d3852eecca6f2f50e1812bce802a42de.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/4dba1a02d3852eecca6f2f50e1812bce802a42de.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "28e0234356523086d570a5b8f959e8cc5ea6b4a6",
+      "testcaseTitle": "Passed Example 5",
+      "expected": "passed",
+      "path": "testcases/d0f69e/28e0234356523086d570a5b8f959e8cc5ea6b4a6.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/28e0234356523086d570a5b8f959e8cc5ea6b4a6.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "47a80af86b4ea6357997fa76a62cd55dcb8f2fe7",
+      "testcaseTitle": "Passed Example 6",
+      "expected": "passed",
+      "path": "testcases/d0f69e/47a80af86b4ea6357997fa76a62cd55dcb8f2fe7.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/47a80af86b4ea6357997fa76a62cd55dcb8f2fe7.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "664972feaac1097f9365d73aac844c81fa927fa2",
+      "testcaseTitle": "Failed Example 1",
+      "expected": "failed",
+      "path": "testcases/d0f69e/664972feaac1097f9365d73aac844c81fa927fa2.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/664972feaac1097f9365d73aac844c81fa927fa2.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "6bb6ca5dcdbd1fef063561f61de88740db24bd5d",
+      "testcaseTitle": "Failed Example 2",
+      "expected": "failed",
+      "path": "testcases/d0f69e/6bb6ca5dcdbd1fef063561f61de88740db24bd5d.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/6bb6ca5dcdbd1fef063561f61de88740db24bd5d.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "1a0ee1b5549d2f1eebd337e85cae8487331ab723",
+      "testcaseTitle": "Failed Example 3",
+      "expected": "failed",
+      "path": "testcases/d0f69e/1a0ee1b5549d2f1eebd337e85cae8487331ab723.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/1a0ee1b5549d2f1eebd337e85cae8487331ab723.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "7ab8f027dde4ee91a2b45b52a61cff442ec676d8",
+      "testcaseTitle": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "path": "testcases/d0f69e/7ab8f027dde4ee91a2b45b52a61cff442ec676d8.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/7ab8f027dde4ee91a2b45b52a61cff442ec676d8.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "b52547570de8121323bf0cc9ead85422309fa260",
+      "testcaseTitle": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "path": "testcases/d0f69e/b52547570de8121323bf0cc9ead85422309fa260.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/b52547570de8121323bf0cc9ead85422309fa260.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "c03135d1a5242415c66ff2ae561683eaf63e48d0",
+      "testcaseTitle": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "path": "testcases/d0f69e/c03135d1a5242415c66ff2ae561683eaf63e48d0.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/c03135d1a5242415c66ff2ae561683eaf63e48d0.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "0c9e4e7e3f2b739bb6dbd1f0b54bc691e6e3f1df",
+      "testcaseTitle": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "path": "testcases/d0f69e/0c9e4e7e3f2b739bb6dbd1f0b54bc691e6e3f1df.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/0c9e4e7e3f2b739bb6dbd1f0b54bc691e6e3f1df.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "86e5df7afd4815371b086d53db45901640bb4b53",
+      "testcaseTitle": "Inapplicable Example 5",
+      "expected": "inapplicable",
+      "path": "testcases/d0f69e/86e5df7afd4815371b086d53db45901640bb4b53.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/86e5df7afd4815371b086d53db45901640bb4b53.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "8177b424b0a57eecc5f80cc6a30d1073493e16b3",
+      "testcaseTitle": "Inapplicable Example 6",
+      "expected": "inapplicable",
+      "path": "testcases/d0f69e/8177b424b0a57eecc5f80cc6a30d1073493e16b3.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/8177b424b0a57eecc5f80cc6a30d1073493e16b3.html"
+    },
+    {
+      "ruleId": "d0f69e",
+      "ruleName": "Table header cell has assigned cells",
+      "testcaseId": "0c53e1a110f5191e74bd97da2c92c79c40d76eb2",
+      "testcaseTitle": "Inapplicable Example 7",
+      "expected": "inapplicable",
+      "path": "testcases/d0f69e/0c53e1a110f5191e74bd97da2c92c79c40d76eb2.html",
+      "url": "https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/d0f69e/0c53e1a110f5191e74bd97da2c92c79c40d76eb2.html"
     },
     {
       "ruleId": "a25f45",
