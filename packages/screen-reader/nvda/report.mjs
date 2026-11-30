@@ -8,12 +8,20 @@ const rows = await Promise.all(
 );
 const cell = (text) => String(text).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
-const matched = rows.filter((r) => r.match).length;
-console.log(`## NVDA speech vs. announceNvda()\n\n${matched} of ${rows.length} cases match.\n`);
+const read = rows.filter((r) => !r.notRead);
+const matched = read.filter((r) => r.match).length;
+const notRead = rows.length - read.length;
+console.log(
+  `## NVDA speech vs. announceNvda()\n\n${matched} of ${read.length} cases read by NVDA match.` +
+    (notRead ? ` ${notRead} not read (NVDA automation lost the page).` : '') +
+    '\n',
+);
 console.log('| Case | Predicted | NVDA said | Missing |');
 console.log('| --- | --- | --- | --- |');
 for (const r of rows) {
   console.log(
-    `| ${r.match ? '✅' : '❌'} ${cell(r.id)} | ${cell(r.predicted)} | ${cell(r.spoken)} | ${cell(r.missing.join(', '))} |`,
+    `| ${r.notRead ? '⚪' : r.match ? '✅' : '❌'} ${cell(r.id)} | ${cell(r.predicted)} | ${
+      r.notRead ? '(not read)' : cell(r.spoken)
+    } | ${cell(r.missing.join(', '))} |`,
   );
 }
