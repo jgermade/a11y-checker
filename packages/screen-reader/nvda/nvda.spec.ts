@@ -19,7 +19,9 @@ for (const speechCase of CASES) {
   test(speechCase.id, async ({ page, nvda }) => {
     await page.setContent(
       `<!doctype html><html lang="en"><head><title>${speechCase.id}</title></head>` +
-        `<body><p>${START}</p>${speechCase.html}<p>${END}</p></body></html>`,
+        // The start marker is a link: without anything focusable before the case,
+        // NVDA starts in Chrome's address bar instead of the page.
+        `<body><p><a href="#start">${START}</a></p>${speechCase.html}<p>${END}</p></body></html>`,
     );
     await page.addScriptTag({ path: SDK_BUNDLE });
     const predicted = await page.evaluate((selector) => {
