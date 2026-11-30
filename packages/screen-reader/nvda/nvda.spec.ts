@@ -30,22 +30,26 @@ async function readCase(page: Page, nvda: Nvda, move: 'line' | 'single'): Promis
     // Put the system focus on the start link, so NVDA reads the page in browse mode.
     await page.locator('#start').focus();
     await nvda.clearSpokenPhraseLog();
+    const caseSpeech = async () =>
+      (await nvda.spokenPhraseLog()).filter(
+        (phrase) => phrase.trim() !== '' && !phrase.includes(START) && !phrase.includes(END),
+      );
     let reachedEnd = false;
-    for (let step = 0; step < (move === 'single' ? 1 : 12); step++) {
+    for (let step = 0; step < (move === 'single' ? 3 : 12); step++) {
       await nvda.next();
-      const last = await nvda.lastSpokenPhrase();
-      if (last.includes(END)) {
+      if ((await nvda.lastSpokenPhrase()).includes(END)) {
         reachedEnd = true;
         break;
       }
+      // A form field is read as one line: stop as soon as NVDA said something.
+      if (move === 'single' && (await caseSpeech()).length > 0) break;
     }
-    log = (await nvda.spokenPhraseLog()).filter(
-      (phrase) => !phrase.includes(START) && !phrase.includes(END),
-    );
+    log = await caseSpeech();
     const lost = log.some((phrase) => /expanded list|address and search bar/i.test(phrase));
     if ((reachedEnd || move === 'single') && !lost && log.length > 0) return log;
   }
-  return log;
+  // Fail, so Playwright retries the case in a fresh browser (which has always worked).
+  throw new Error(`NVDA did not read the page; it said: ${log.join(' / ')}`);
 }
 
 for (const speechCase of CASES) {
