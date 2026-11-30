@@ -34,6 +34,11 @@ jobs:
       - name: Install and configure NVDA for automation
         run: npx --yes @guidepup/setup@0.29.3 setup --ci
 
+      # The version of NVDA comes from the installed @guidepup/guidepup.
+      - name: Download NVDA
+        working-directory: packages/screen-reader
+        run: npx --yes @guidepup/setup@0.29.3 install nvda
+
       - name: Build the SDK bundle (it includes announceNvda)
         run: pnpm --filter "@a11y-checker/sdk..." build
 
