@@ -6,11 +6,11 @@ export interface SpeechCase {
   /** The element whose announcement is predicted. */
   selector: string;
   /**
-   * How NVDA reaches the element: `line` reads line by line (down arrow); `formField`
-   * jumps to it with quick navigation (F), so NVDA stays in browse mode instead of
-   * typing into or opening the field.
+   * How NVDA reads the case: `line` reads line by line (down arrow) up to the end
+   * marker; `single` reads one line only, for form fields, where more arrow keys
+   * would change the field's value once NVDA switches to focus mode.
    */
-  move?: 'line' | 'formField';
+  move?: 'line' | 'single';
 }
 
 export const CASES: readonly SpeechCase[] = [
@@ -36,7 +36,7 @@ export const CASES: readonly SpeechCase[] = [
     id: 'textbox-required',
     html: '<label for="t">Email</label> <input id="t" type="email" required>',
     selector: '#t',
-    move: 'formField',
+    move: 'single',
   },
   {
     id: 'toggle-button',
@@ -68,6 +68,6 @@ export const CASES: readonly SpeechCase[] = [
     id: 'select',
     html: '<label>Country <select id="t"><option>Spain</option><option>France</option></select></label>',
     selector: '#t',
-    move: 'formField',
+    move: 'single',
   },
 ];

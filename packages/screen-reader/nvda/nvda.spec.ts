@@ -15,13 +15,46 @@ const RESULTS = new URL('./results/', import.meta.url);
 const START = 'Start of case';
 const END = 'End of case';
 
+type Page = Parameters<Parameters<typeof test>[2]>[0]['page'];
+type Nvda = Parameters<Parameters<typeof test>[2]>[0]['nvda'];
+
+/**
+ * Reads the case with NVDA from the start link and returns what it said in between
+ * the markers. NVDA sometimes starts in Chrome's address bar ("expanded list"); then
+ * the end marker is never reached, and the read is tried again.
+ */
+async function readCase(page: Page, nvda: Nvda, move: 'line' | 'single'): Promise<string[]> {
+  let log: string[] = [];
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await nvda.navigateToWebContent();
+    // Put the system focus on the start link, so NVDA reads the page in browse mode.
+    await page.locator('#start').focus();
+    await nvda.clearSpokenPhraseLog();
+    let reachedEnd = false;
+    for (let step = 0; step < (move === 'single' ? 1 : 12); step++) {
+      await nvda.next();
+      const last = await nvda.lastSpokenPhrase();
+      if (last.includes(END)) {
+        reachedEnd = true;
+        break;
+      }
+    }
+    log = (await nvda.spokenPhraseLog()).filter(
+      (phrase) => !phrase.includes(START) && !phrase.includes(END),
+    );
+    const lost = log.some((phrase) => /expanded list|address and search bar/i.test(phrase));
+    if ((reachedEnd || move === 'single') && !lost && log.length > 0) return log;
+  }
+  return log;
+}
+
 for (const speechCase of CASES) {
   test(speechCase.id, async ({ page, nvda }) => {
     await page.setContent(
       `<!doctype html><html lang="en"><head><title>${speechCase.id}</title></head>` +
         // The start marker is a link: without anything focusable before the case,
         // NVDA starts in Chrome's address bar instead of the page.
-        `<body><p><a href="#start">${START}</a></p>${speechCase.html}<p>${END}</p></body></html>`,
+        `<body><p><a id="start" href="#start">${START}</a></p>${speechCase.html}<p>${END}</p></body></html>`,
     );
     await page.addScriptTag({ path: SDK_BUNDLE });
     const predicted = await page.evaluate((selector) => {
@@ -34,19 +67,7 @@ for (const speechCase of CASES) {
       return element ? (api.announceNvda(element)?.speech ?? '') : '';
     }, speechCase.selector);
 
-    await nvda.navigateToWebContent();
-    await nvda.clearSpokenPhraseLog();
-    if (speechCase.move === 'formField') {
-      await nvda.perform(nvda.keyboardCommands.moveToNextFormField);
-    } else {
-      for (let step = 0; step < 20; step++) {
-        await nvda.next();
-        if ((await nvda.lastSpokenPhrase()).includes(END)) break;
-      }
-    }
-    const log = (await nvda.spokenPhraseLog()).filter(
-      (phrase) => !phrase.includes(START) && !phrase.includes(END),
-    );
+    const log = await readCase(page, nvda, speechCase.move ?? 'line');
     const comparison = compareSpeech(predicted, log);
     // Close anything a case may have opened (a select's list), so it does not leak
     // into the next case.
