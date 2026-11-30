@@ -23,14 +23,33 @@ announceNvda(document.querySelector('img[alt=""]'));
 
 Examples of the speech it produces:
 
-| HTML                                                    | Speech                                        |
-| ------------------------------------------------------- | --------------------------------------------- |
-| `<a href="/">Home</a>`                                  | `link, Home`                                  |
-| `<button aria-pressed="true">Bold</button>`             | `toggle button, pressed, Bold`                |
-| `<input type="checkbox"> I agree` (in a label)          | `check box, not checked, I agree`             |
-| `<input required aria-invalid="true">` labelled "Email" | `edit, required, invalid entry, Email, blank` |
-| `<nav aria-label="Main menu">`                          | `Main menu, navigation landmark`              |
-| `<ul>` with 2 visible items                             | `list with 2 items`                           |
+| HTML                                                    | Speech                                 |
+| ------------------------------------------------------- | -------------------------------------- |
+| `<a href="/">Home</a>`                                  | `link, Home`                           |
+| `<button aria-pressed="true">Bold</button>`             | `toggle button, pressed, Bold`         |
+| `<input type="checkbox"> I agree` (in a label)          | `check box, not checked, I agree`      |
+| `<input required aria-invalid="true">` labelled "Email" | `edit, required, invalid entry, Email` |
+| `<nav aria-label="Main menu">`                          | `Main menu, navigation landmark`       |
+| `<ul>` with 2 visible items                             | `list with 2 items`                    |
+
+## Checked against real NVDA
+
+The optional **NVDA** workflow (`.github/workflows/nvda.yml`, started by hand from the
+Actions tab) installs NVDA on a Windows runner with
+[Guidepup](https://www.guidepup.dev/), reads the cases in `nvda/cases.ts` with NVDA
+and Chrome, and compares what NVDA says with `announceNvda()`. The job summary has the
+table, and the `nvda-speech` artifact the raw results. The comparison ignores order,
+punctuation and case: quick navigation says "Prices, heading, level 2" where reading
+line by line says "heading level 2 Prices".
+
+On 2026-11-30 (NVDA from Guidepup 0.40, Chrome on Windows Server 2022), 11 of the 12
+cases NVDA read matched; the twelfth led to a fix (no "blank" for empty fields in
+browse mode). Automating NVDA is not fully reliable: a case that NVDA cannot read
+(it ends up in Chrome's toolbar) is reported as "not read", and never fails the run.
+
+To run it locally on Windows: `npx @guidepup/setup setup`, then
+`npx @guidepup/setup install nvda` in this folder, build the SDK, and
+`pnpm --filter @a11y-checker/screen-reader nvda`.
 
 ## Limits
 

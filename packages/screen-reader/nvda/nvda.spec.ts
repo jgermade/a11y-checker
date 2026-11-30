@@ -45,7 +45,9 @@ async function readCase(page: Page, nvda: Nvda, move: 'line' | 'single'): Promis
     // once NVDA switches to focus mode. Give the speech a moment to arrive.
     if (move === 'single') await page.waitForTimeout(1000);
     log = await caseSpeech();
-    const lost = log.some((phrase) => /expanded list|address and search bar/i.test(phrase));
+    const lost = log.some((phrase) =>
+      /expanded list|address and search bar|tab search/i.test(phrase),
+    );
     if ((reachedEnd || move === 'single') && !lost && log.length > 0) return log;
   }
   // Fail, so Playwright retries the case in a fresh browser (which usually works).

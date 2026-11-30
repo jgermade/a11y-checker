@@ -265,7 +265,8 @@ function states(element: Element, role: string): string[] {
 function value(element: Element, role: string): string {
   if (role === 'textbox' || role === 'searchbox' || role === 'spinbutton') {
     if (element.localName === 'input' || element.localName === 'textarea') {
-      return (element as HTMLInputElement).value || 'blank';
+      // In browse mode NVDA says nothing for an empty field ("blank" is focus mode).
+      return (element as HTMLInputElement).value;
     }
   }
   if (role === 'combobox' && element.localName === 'select') {

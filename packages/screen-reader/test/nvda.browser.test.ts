@@ -44,7 +44,7 @@ describe('announceNvda', () => {
     expect(icon).toMatchObject({ role: 'button', name: '', speech: 'button', missingName: true });
     expect(speech('#empty')).toBe('link');
     expect(announceNvda(el('#field'))).toMatchObject({
-      speech: 'edit, blank',
+      speech: 'edit',
       missingName: true,
     });
   });
@@ -60,7 +60,7 @@ describe('announceNvda', () => {
       <button id="off" disabled>Pay</button>
       <textarea id="notes" aria-label="Notes" readonly>Hi</textarea>
     `);
-    expect(speech('#email')).toBe('edit, required, invalid entry, Email, blank, We never share it');
+    expect(speech('#email')).toBe('edit, required, invalid entry, Email, We never share it');
     expect(speech('#terms')).toBe('check box, not checked, I agree');
     expect(speech('#news')).toBe('check box, checked, News');
     expect(speech('#country')).toBe('combo box, Country, Spain');
