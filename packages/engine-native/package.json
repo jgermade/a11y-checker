@@ -48,7 +48,6 @@
   "devDependencies": {
     "@a11y-checker/engine-axe": "workspace:^",
     "@a11y-checker/engine-ibm": "workspace:^",
-    "@a11y-checker/sdk": "workspace:^",
     "@types/aria-query": "^5.0.4"
   }
 }

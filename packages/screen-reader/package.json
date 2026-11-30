@@ -32,7 +32,8 @@
   ],
   "scripts": {
     "build": "tsdown",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "nvda": "playwright test -c nvda/playwright.config.ts"
   },
   "dependencies": {
     "@a11y-checker/core": "workspace:^",
@@ -46,5 +47,10 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "devDependencies": {
+    "@guidepup/guidepup": "0.40.0",
+    "@guidepup/playwright": "0.21.0",
+    "@playwright/test": "1.63.0"
   }
 }

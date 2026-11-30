@@ -65,7 +65,9 @@ const UTF8_BOM = Buffer.from([0xef, 0xbb, 0xbf]);
 
 const BUNDLES: Record<EngineName, string> = {
   native: require.resolve('@a11y-checker/engine-native/iife'),
-  axe: require.resolve('@a11y-checker/sdk/iife'),
+  // By path, not by package name: the SDK depends on this engine (through
+  // @a11y-checker/screen-reader), so a dev dependency on it would be a cycle.
+  axe: fileURLToPath(new URL('../../../sdk/dist/a11y-checker.iife.js', import.meta.url)),
   ibm: require.resolve('@a11y-checker/engine-ibm/iife'),
 };
 
