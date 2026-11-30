@@ -320,6 +320,11 @@ h3 {
   color: var(--muted);
 }
 
+.speech {
+  margin: 0.25rem 0 0;
+  font-style: italic;
+}
+
 .message {
   margin: 0.25rem 0 0;
   white-space: pre-line;

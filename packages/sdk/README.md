@@ -100,6 +100,32 @@ A node `target` has one entry per frame level. Each entry is a chain of selector
 goes through shadow roots. `formatTarget()` turns it into a string:
 `[['iframe#app'], ['#host', 'button']]` → `'iframe#app → #host >>> button'`.
 
+## NVDA profile
+
+`profile: 'nvda'` reports what the NVDA screen reader needs:
+
+- Only issues that affect screen reader users: text alternatives, names, roles and
+  states, structure, language, reading order, keyboard access and timing. Visual-only
+  issues (contrast, target size, zoom, reflow) are left out.
+- Non-visual best practices are on by default (landmarks and heading structure are how
+  NVDA users move around a page). Pass `bestPractices: false` to turn them off.
+- Each violation and incomplete node gets `screenReader`: what NVDA announces for it
+  in browse mode (NVDA with Chrome, English, default verbosity).
+
+```ts
+const result = await check({ profile: 'nvda' });
+for (const issue of result.issues) {
+  for (const node of issue.nodes) {
+    console.log(issue.ruleId, formatAnnouncement(node.screenReader!));
+    // button-name NVDA: "button" (no name)
+  }
+}
+```
+
+The announcement is computed from the accessibility tree by
+[`@a11y-checker/screen-reader`](../screen-reader), so it is a model of NVDA's speech,
+not a recording. Every reporter shows it.
+
 ## Reporters
 
 ```ts

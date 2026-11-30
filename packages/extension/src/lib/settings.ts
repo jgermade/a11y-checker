@@ -1,4 +1,4 @@
-import type { CheckConfig, WcagLevel, WcagVersion } from '@a11y-checker/core';
+import type { CheckConfig, Profile, WcagLevel, WcagVersion } from '@a11y-checker/core';
 import { ENGINE_IDS, type EngineId } from './engines.js';
 
 export type GroupBy = 'impact' | 'rule' | 'wcag';
@@ -7,6 +7,8 @@ export interface Settings {
   wcagVersion: WcagVersion;
   wcagLevel: WcagLevel;
   bestPractices: boolean;
+  /** `'nvda'`: only issues that affect screen reader users, with what NVDA announces. */
+  profile: Profile | 'none';
   /** Also report results that need manual review (`incomplete`). */
   showIncomplete: boolean;
   groupBy: GroupBy;
@@ -18,6 +20,7 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = {
   wcagVersion: '2.2',
   wcagLevel: 'AA',
   bestPractices: false,
+  profile: 'none',
   showIncomplete: true,
   groupBy: 'impact',
   engines: ['axe'],
@@ -25,6 +28,10 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = {
 
 export const WCAG_VERSION_OPTIONS: readonly WcagVersion[] = ['2.0', '2.1', '2.2'];
 export const WCAG_LEVEL_OPTIONS: readonly WcagLevel[] = ['A', 'AA', 'AAA'];
+export const PROFILE_OPTIONS: readonly { value: Settings['profile']; label: string }[] = [
+  { value: 'none', label: 'All issues' },
+  { value: 'nvda', label: 'NVDA (screen reader)' },
+];
 export const GROUP_BY_OPTIONS: readonly { value: GroupBy; label: string }[] = [
   { value: 'impact', label: 'Impact' },
   { value: 'rule', label: 'Rule' },
@@ -50,6 +57,11 @@ export function sanitizeSettings(raw: unknown): Settings {
     wcagVersion: pick(s.wcagVersion, WCAG_VERSION_OPTIONS, d.wcagVersion),
     wcagLevel: pick(s.wcagLevel, WCAG_LEVEL_OPTIONS, d.wcagLevel),
     bestPractices: bool(s.bestPractices, d.bestPractices),
+    profile: pick(
+      s.profile,
+      PROFILE_OPTIONS.map((o) => o.value),
+      d.profile,
+    ),
     showIncomplete: bool(s.showIncomplete, d.showIncomplete),
     groupBy: pick(
       s.groupBy,
@@ -61,9 +73,12 @@ export function sanitizeSettings(raw: unknown): Settings {
 }
 
 export function toCheckConfig(settings: Settings): CheckConfig {
-  return {
+  const config: CheckConfig = {
     wcag: { version: settings.wcagVersion, level: settings.wcagLevel },
-    bestPractices: settings.bestPractices,
     outcomes: settings.showIncomplete ? ['violation', 'incomplete'] : ['violation'],
   };
+  // The NVDA profile always reports non-visual best practices (landmarks, headings).
+  if (settings.profile === 'none') config.bestPractices = settings.bestPractices;
+  else config.profile = settings.profile;
+  return config;
 }

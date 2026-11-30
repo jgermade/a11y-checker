@@ -25,6 +25,9 @@ npx a11y-checker --urls urls.txt --format html --output reports/
 # Every engine, WCAG 2.1 AA, only the main content, after the app has rendered
 npx a11y-checker http://localhost:3000 --engines axe,ibm,native --wcag 2.1 \
   --include main --wait-for "#app[data-ready]"
+
+# What NVDA users need: screen reader issues only, with what NVDA announces
+npx a11y-checker https://example.com --profile nvda --engines axe,native
 ```
 
 Run `a11y-checker --help` for every option.

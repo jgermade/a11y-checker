@@ -1,3 +1,4 @@
+import { PROFILES, type Profile } from './profile.js';
 import type { Outcome, WcagLevel, WcagVersion } from './types.js';
 import { WCAG_LEVELS, WCAG_VERSIONS } from './wcag.js';
 
@@ -17,8 +18,17 @@ export interface CheckConfig {
   exclude?: string[];
   /** Outcomes to report. Default: `['violation', 'incomplete']`. */
   outcomes?: Outcome[];
-  /** Also report rules that are not tied to a WCAG criterion. Default: `false`. */
+  /**
+   * Also report rules that are not tied to a WCAG criterion. Default: `false`, or
+   * `true` with a profile (for `nvda`, landmark and heading best practices are how
+   * screen reader users navigate).
+   */
   bestPractices?: boolean;
+  /**
+   * Report only the issues that matter for one kind of user agent. `'nvda'`: issues
+   * that affect NVDA (and other screen reader) users. Default: no profile.
+   */
+  profile?: Profile;
   /**
    * Merge issues that several engines report on the same element. Two issues are
    * merged when they come from different engines, have the same outcome, share a W3C
@@ -34,6 +44,7 @@ export interface ResolvedConfig {
   exclude: string[];
   outcomes: Outcome[];
   bestPractices: boolean;
+  profile: Profile | null;
   dedupe: boolean;
 }
 
@@ -78,6 +89,8 @@ export function resolveConfig(config: CheckConfig = {}): ResolvedConfig {
     }
   }
 
+  const profile = c.profile === undefined ? null : oneOf(c.profile, PROFILES, 'profile');
+
   return {
     wcag: {
       version:
@@ -91,7 +104,8 @@ export function resolveConfig(config: CheckConfig = {}): ResolvedConfig {
     include: c.include === undefined ? [] : stringArray(c.include, 'include'),
     exclude: c.exclude === undefined ? [] : stringArray(c.exclude, 'exclude'),
     outcomes,
-    bestPractices: (c.bestPractices as boolean | undefined) ?? false,
+    bestPractices: (c.bestPractices as boolean | undefined) ?? profile !== null,
+    profile,
     dedupe: (c.dedupe as boolean | undefined) ?? true,
   };
 }

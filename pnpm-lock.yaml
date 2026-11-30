@@ -193,6 +193,18 @@ importers:
         specifier: 1.63.0
         version: 1.63.0
 
+  packages/screen-reader:
+    dependencies:
+      '@a11y-checker/core':
+        specifier: workspace:^
+        version: link:../core
+      '@a11y-checker/engine-native':
+        specifier: workspace:^
+        version: link:../engine-native
+      dom-accessibility-api:
+        specifier: ^0.7.1
+        version: 0.7.1
+
   packages/sdk:
     dependencies:
       '@a11y-checker/core':
@@ -201,6 +213,9 @@ importers:
       '@a11y-checker/engine-axe':
         specifier: workspace:^
         version: link:../engine-axe
+      '@a11y-checker/screen-reader':
+        specifier: workspace:^
+        version: link:../screen-reader
 
 packages:
 

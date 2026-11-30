@@ -1,7 +1,17 @@
 import { resolveConfig, type CheckConfig, type ResolvedConfig } from './config.js';
 import type { EngineProvider } from './engine.js';
-import type { CheckSummary, EngineError, EngineInfo, Impact, Issue, Outcome } from './types.js';
+import type {
+  CheckSummary,
+  EngineError,
+  EngineInfo,
+  Impact,
+  Issue,
+  Outcome,
+  ScreenReaderAnnouncement,
+} from './types.js';
 import { mergeDuplicates, resolveInDocument } from './dedupe.js';
+import { resolveTarget } from './dom.js';
+import { isRelevantToProfile } from './profile.js';
 import { isCriterionInScope } from './wcag.js';
 
 export interface RunOptions {
@@ -10,6 +20,12 @@ export interface RunOptions {
   /** Document to check. Default: the global `document`. */
   document?: Document;
   config?: CheckConfig;
+  /**
+   * Computes what a screen reader announces for an element. With `profile: 'nvda'`,
+   * it fills `IssueNode.screenReader` on violation and incomplete nodes. Return
+   * `null` for elements that are not announced on their own (like `<html>`).
+   */
+  announce?: (element: Element) => ScreenReaderAnnouncement | null;
 }
 
 export interface CheckResult {
@@ -29,11 +45,15 @@ export interface CheckResult {
 export const IMPACTS: readonly Impact[] = ['critical', 'serious', 'moderate', 'minor'];
 const OUTCOME_ORDER: readonly Outcome[] = ['violation', 'incomplete', 'pass', 'inapplicable'];
 
-/** Reports whether an issue falls within the config's WCAG target, rules and outcomes. */
+/**
+ * Reports whether an issue falls within the config's WCAG target, rules, outcomes and
+ * profile. Rules listed in `rules.include` are always reported.
+ */
 export function isIssueInScope(issue: Issue, config: ResolvedConfig): boolean {
   if (!config.outcomes.includes(issue.outcome)) return false;
   if (config.rules.exclude.includes(issue.ruleId)) return false;
   if (config.rules.include) return config.rules.include.includes(issue.ruleId);
+  if (!isRelevantToProfile(issue, config.profile)) return false;
   if (issue.wcag.length === 0) return config.bestPractices;
   return issue.wcag.some((sc) => isCriterionInScope(sc, config.wcag.version, config.wcag.level));
 }
@@ -61,6 +81,26 @@ export function summarize(issues: Issue[]): CheckSummary {
     if (issue.outcome === 'violation' && issue.impact) summary.violationsByImpact[issue.impact]++;
   }
   return summary;
+}
+
+function annotate(
+  issues: Issue[],
+  doc: Document,
+  announce: (element: Element) => ScreenReaderAnnouncement | null,
+): void {
+  for (const issue of issues) {
+    if (issue.outcome !== 'violation' && issue.outcome !== 'incomplete') continue;
+    for (const node of issue.nodes) {
+      const element = resolveTarget(doc, node.target);
+      if (!element) continue;
+      try {
+        const announcement = announce(element);
+        if (announcement) node.screenReader = announcement;
+      } catch {
+        // An announcement is extra information: never let it break the check.
+      }
+    }
+  }
 }
 
 /**
@@ -96,6 +136,7 @@ export async function runCheck(options: RunOptions): Promise<CheckResult> {
   }
   const merged = config.dedupe ? mergeDuplicates(issues, ids, resolveInDocument(doc)) : issues;
   merged.sort(compareIssues);
+  if (config.profile === 'nvda' && options.announce) annotate(merged, doc, options.announce);
 
   return {
     url: doc.URL,

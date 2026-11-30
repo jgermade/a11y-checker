@@ -1,4 +1,4 @@
-import type { Impact, WcagLevel, WcagVersion } from '@a11y-checker/core';
+import type { Impact, Profile, WcagLevel, WcagVersion } from '@a11y-checker/core';
 import { parseArgs } from 'node:util';
 
 export type Format = 'text' | 'json' | 'sarif' | 'html';
@@ -11,6 +11,7 @@ export interface CliOptions {
   wcag: WcagVersion;
   level: WcagLevel;
   bestPractices: boolean;
+  profile?: Profile;
   engines: EngineName[];
   include: string[];
   exclude: string[];
@@ -41,6 +42,9 @@ Target
   --wcag <version>        WCAG version: 2.0, 2.1 or 2.2 (default: 2.2)
   --level <level>         Conformance level: A, AA or AAA (default: AA)
   --best-practices        Also report rules that are not tied to a WCAG criterion
+  --profile <name>        Report only what matters for a user agent. nvda: issues
+                          that affect NVDA and other screen readers, with what NVDA
+                          announces (implies --best-practices)
   --engines <list>        Engines, comma-separated: axe, ibm, native (default: axe)
 
 Scope
@@ -92,6 +96,7 @@ export function parseCliArgs(argv: readonly string[]): CliOptions {
         wcag: { type: 'string', default: '2.2' },
         level: { type: 'string', default: 'AA' },
         'best-practices': { type: 'boolean', default: false },
+        profile: { type: 'string' },
         engines: { type: 'string', default: 'axe' },
         include: { type: 'string', multiple: true, default: [] },
         exclude: { type: 'string', multiple: true, default: [] },
@@ -145,6 +150,7 @@ export function parseCliArgs(argv: readonly string[]): CliOptions {
     help: v.help,
     version: v.version,
   };
+  if (v.profile !== undefined) options.profile = oneOf(v.profile, ['nvda'] as const, '--profile');
   if (v.rules !== undefined) options.rules = list(v.rules);
   if (v.urls !== undefined) options.urlsFile = v.urls;
   if (v.output !== undefined) options.output = v.output;

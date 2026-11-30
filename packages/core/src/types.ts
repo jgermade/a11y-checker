@@ -27,6 +27,25 @@ export type WcagLevel = 'A' | 'AA' | 'AAA';
  */
 export type NodeTarget = string[][];
 
+/**
+ * What a screen reader announces for a node. Computed from the accessibility tree,
+ * so it is a model of the screen reader's speech, not a recording.
+ */
+export interface ScreenReaderAnnouncement {
+  /** Screen reader the speech is modeled on. */
+  reader: 'nvda';
+  /** ARIA role of the element (`null` when it has none). */
+  role: string | null;
+  /** Accessible name. Empty when the element has none. */
+  name: string;
+  /** What the screen reader says, e.g. `'heading, level 2, Prices'`. Empty when silent. */
+  speech: string;
+  /** The screen reader skips the element: it is hidden, presentational or empty. */
+  silent: boolean;
+  /** The element's role needs a name and it has none: only the role is announced. */
+  missingName: boolean;
+}
+
 export interface IssueNode {
   target: NodeTarget;
   /** Outer HTML snippet of the node (may be truncated by the engine). */
@@ -39,6 +58,8 @@ export interface IssueNode {
    * engines were merged (see `CheckConfig.dedupe`).
    */
   engines?: string[];
+  /** What a screen reader announces for the node. Set with `profile: 'nvda'`. */
+  screenReader?: ScreenReaderAnnouncement;
 }
 
 /** A rule of another engine that reported the same problem as an issue. */

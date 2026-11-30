@@ -1,4 +1,5 @@
 import {
+  formatAnnouncement,
   formatTarget,
   SUCCESS_CRITERIA,
   type CheckResult,
@@ -236,6 +237,7 @@ function NodeItem({
       <pre>
         <code>{node.html}</code>
       </pre>
+      {node.screenReader && <p class="speech">{formatAnnouncement(node.screenReader)}</p>}
       {node.message && <p class="message">{node.message}</p>}
     </li>
   );

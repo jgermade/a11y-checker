@@ -2,6 +2,7 @@ import { ENGINES, ENGINE_IDS } from '../../../lib/engines.js';
 import { REPORT_FORMATS, type ReportFormat } from '../../../lib/export.js';
 import {
   GROUP_BY_OPTIONS,
+  PROFILE_OPTIONS,
   WCAG_LEVEL_OPTIONS,
   WCAG_VERSION_OPTIONS,
   type GroupBy,
@@ -65,9 +66,26 @@ export function Toolbar(props: ToolbarProps) {
           </select>
         </label>
         <label>
+          Profile
+          <select
+            value={settings.profile}
+            onChange={(e) => {
+              set({ profile: valueOf(e) as Settings['profile'] });
+            }}
+          >
+            {PROFILE_OPTIONS.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
           <input
             type="checkbox"
-            checked={settings.bestPractices}
+            // The NVDA profile always includes non-visual best practices.
+            checked={settings.profile === 'nvda' || settings.bestPractices}
+            disabled={settings.profile === 'nvda'}
             onChange={(e) => {
               set({ bestPractices: checkedOf(e) });
             }}

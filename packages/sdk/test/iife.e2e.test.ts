@@ -67,6 +67,7 @@ describe.each(E2E_BROWSERS)('IIFE bundle (%s)', (browserName) => {
       expect(api.version).toMatch(/^\d+\.\d+\.\d+/);
       expect(api.functions).toEqual([
         'allowFrameOrigins',
+        'announceNvda',
         'check',
         'createAxeEngine',
         'createChecker',

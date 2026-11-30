@@ -1,0 +1,50 @@
+{
+  "name": "@a11y-checker/screen-reader",
+  "version": "0.2.0",
+  "description": "What a screen reader announces for an element: a model of NVDA's speech in browse mode.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "a11y",
+    "accessibility",
+    "screen-reader",
+    "nvda"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@a11y-checker/core": "workspace:^",
+    "@a11y-checker/engine-native": "workspace:^",
+    "dom-accessibility-api": "^0.7.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jgermade/a11y-checker.git",
+    "directory": "packages/screen-reader"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

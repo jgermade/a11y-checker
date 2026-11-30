@@ -17,6 +17,14 @@ export {
   isCriterionInScope,
   type SuccessCriterion,
 } from './wcag.js';
+export {
+  affectsScreenReaders,
+  formatAnnouncement,
+  isRelevantToProfile,
+  PROFILES,
+  SCREEN_READER_CRITERIA,
+  type Profile,
+} from './profile.js';
 export { hasLayoutSupport } from './environment.js';
 export { formatTarget, FRAME_SEPARATOR, SHADOW_SEPARATOR } from './target.js';
 export { composedAncestors, createScopeFilter, getNodeTarget, resolveTarget } from './dom.js';

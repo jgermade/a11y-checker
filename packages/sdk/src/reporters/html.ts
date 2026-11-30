@@ -1,4 +1,5 @@
 import {
+  formatAnnouncement,
   formatTarget,
   IMPACTS,
   SUCCESS_CRITERIA,
@@ -72,6 +73,7 @@ function renderIssue(issue: Issue): string {
                 : ''
             }</p>
             <pre><code>${escapeHtml(node.html)}</code></pre>
+            ${node.screenReader ? `<p class="speech">${escapeHtml(formatAnnouncement(node.screenReader))}</p>` : ''}
             ${node.message ? `<p class="message">${escapeHtml(node.message)}</p>` : ''}
           </li>`,
     )
@@ -135,6 +137,7 @@ const STYLES = `
   .impact-critical { color: var(--critical); } .impact-serious { color: var(--serious); }
   .impact-moderate { color: var(--moderate); } .impact-minor { color: var(--minor); }
   .message { white-space: pre-line; color: var(--muted); }
+  .speech { font-style: italic; }
   .engines { color: var(--muted); }
   .errors { border-left: 4px solid var(--critical); padding-left: 1rem; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -188,7 +191,7 @@ export function toHTML(result: CheckResult, options: HtmlReportOptions = {}): st
       <dt>Date</dt><dd><time datetime="${escapeHtml(result.timestamp)}">${escapeHtml(result.timestamp)}</time></dd>
       <dt>Target</dt><dd>WCAG ${result.config.wcag.version} ${result.config.wcag.level}${
         result.config.bestPractices ? ' + best practices' : ''
-      }</dd>
+      }${result.config.profile ? ` · profile ${escapeHtml(result.config.profile)}` : ''}</dd>
       <dt>Engines</dt><dd>${escapeHtml(engines)}</dd>
     </dl>
   </header>

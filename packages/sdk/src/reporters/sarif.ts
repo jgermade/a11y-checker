@@ -4,6 +4,7 @@ import {
   type Issue,
   type Outcome,
   type RelatedRule,
+  type ScreenReaderAnnouncement,
 } from '@a11y-checker/core';
 import { VERSION } from '../version.js';
 
@@ -42,7 +43,13 @@ export interface SarifResult {
     };
     logicalLocations: { fullyQualifiedName: string; kind: 'element' }[];
   }[];
-  properties: { impact?: string; target: string[][]; engines?: string[] };
+  properties: {
+    impact?: string;
+    target: string[][];
+    engines?: string[];
+    /** What NVDA announces for the node (with `profile: 'nvda'`). */
+    screenReader?: ScreenReaderAnnouncement;
+  };
 }
 
 export interface SarifLog {
@@ -129,6 +136,7 @@ export function toSARIF(result: CheckResult): SarifLog {
       const impact = node.impact ?? issue.impact;
       if (impact) properties.impact = impact;
       if (node.engines) properties.engines = node.engines;
+      if (node.screenReader) properties.screenReader = node.screenReader;
       results.push({
         ruleId: id,
         ruleIndex: index,

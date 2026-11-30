@@ -15,8 +15,11 @@ export {
   SAME_ORIGIN,
   type AxeEngineOptions,
 } from '@a11y-checker/engine-axe';
+export { announceNvda } from '@a11y-checker/screen-reader';
 export {
+  affectsScreenReaders,
   ConfigError,
+  formatAnnouncement,
   formatTarget,
   getNodeTarget,
   resolveTarget,
@@ -33,8 +36,10 @@ export {
   type IssueNode,
   type NodeTarget,
   type Outcome,
+  type Profile,
   type RelatedRule,
   type ResolvedConfig,
+  type ScreenReaderAnnouncement,
   type WcagLevel,
   type WcagVersion,
 } from '@a11y-checker/core';
