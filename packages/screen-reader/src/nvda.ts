@@ -282,6 +282,9 @@ function roleLabel(element: Element, role: string, name: string): string {
   if (role === 'region' && !name) return ''; // An unnamed region is not a landmark.
   if (role === 'form' && !name) return '';
   if (role === 'button' && aria(element, 'pressed')) return 'toggle button';
+  // Checked against real NVDA 2025 with Chrome (nvda/ workflow).
+  const popup = aria(element, 'haspopup');
+  if (role === 'button' && (popup === 'true' || popup === 'menu')) return 'menu button';
   if (role === 'heading') return `heading, level ${headingLevel(element)}`;
   if (role === 'list') return `list with ${ownedCount(element, 'listitem', 'list')} items`;
   if (role === 'listbox') return `list with ${ownedCount(element, 'option', 'listbox')} items`;

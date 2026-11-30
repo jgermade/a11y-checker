@@ -34,14 +34,21 @@ for (const speechCase of CASES) {
 
     await nvda.navigateToWebContent();
     await nvda.clearSpokenPhraseLog();
-    for (let step = 0; step < 20; step++) {
-      await nvda.next();
-      if ((await nvda.lastSpokenPhrase()).includes(END)) break;
+    if (speechCase.move === 'formField') {
+      await nvda.perform(nvda.keyboardCommands.moveToNextFormField);
+    } else {
+      for (let step = 0; step < 20; step++) {
+        await nvda.next();
+        if ((await nvda.lastSpokenPhrase()).includes(END)) break;
+      }
     }
     const log = (await nvda.spokenPhraseLog()).filter(
       (phrase) => !phrase.includes(START) && !phrase.includes(END),
     );
     const comparison = compareSpeech(predicted, log);
+    // Close anything a case may have opened (a select's list), so it does not leak
+    // into the next case.
+    await page.keyboard.press('Escape');
 
     await mkdir(RESULTS, { recursive: true });
     await writeFile(

@@ -27,8 +27,18 @@ export const predictedParts = (speech: string): string[] =>
 export function compareSpeech(predicted: string, spokenPhrases: readonly string[]): Comparison {
   const spoken = spokenPhrases.join(' ').replace(/\s+/g, ' ').trim();
   const haystack = ` ${normalize(spoken)} `;
-  const missing = predictedParts(predicted).filter(
-    (part) => !haystack.includes(` ${normalize(part)} `),
-  );
+  // NVDA's speech capture splits some labels ("subMenu" → "sub Menu"), so a part also
+  // matches up to three consecutive spoken words joined without spaces.
+  const words = haystack.trim().split(' ');
+  const joined = new Set<string>();
+  for (let i = 0; i < words.length; i++) {
+    for (let n = 1; n <= 3 && i + n <= words.length; n++) {
+      joined.add(words.slice(i, i + n).join(''));
+    }
+  }
+  const missing = predictedParts(predicted).filter((part) => {
+    const text = normalize(part);
+    return !haystack.includes(` ${text} `) && !joined.has(text.replace(/ /g, ''));
+  });
   return { match: missing.length === 0, missing, spoken };
 }

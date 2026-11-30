@@ -26,6 +26,10 @@ describe('compareSpeech', () => {
     });
   });
 
+  it('matches labels that the capture splits', () => {
+    expect(compareSpeech('menu button, submenu', ['menu button, sub Menu']).match).toBe(true);
+  });
+
   it('matches whole words only', () => {
     expect(compareSpeech('link, Home', ['linked Homepage']).missing).toEqual(['link', 'Home']);
   });

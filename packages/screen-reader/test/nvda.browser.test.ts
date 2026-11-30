@@ -77,7 +77,7 @@ describe('announceNvda', () => {
       <details><summary id="summary">More</summary>Text</details>
     `);
     expect(speech('#toggle')).toBe('toggle button, pressed, Bold');
-    expect(speech('#menu')).toBe('button, collapsed, submenu, Options');
+    expect(speech('#menu')).toBe('menu button, collapsed, submenu, Options');
     expect(speech('#current')).toBe('link, current page, Home');
     expect(speech('#tab')).toBe('tab, selected, Overview');
     expect(speech('#summary')).toMatch(/collapsed, More$/);
