@@ -52,16 +52,19 @@ NVDA's official Spanish translation (`source/locale/es/LC_MESSAGES/nvda.po` in
 | `<table>` with 2 rows and 2 columns             | `table with 2 rows and 2 columns`       | `tabla con 2 filas y 2 columnas`               |
 
 The few role labels that the catalog does not have (such as `option`, `meter` or
-`timer`) are marked in `src/labels.ts`. The Spanish wording has not been checked
-against a real NVDA in Spanish yet; the NVDA workflow runs NVDA in English.
+`timer`) are marked in `src/labels.ts`. The NVDA workflow also runs NVDA in Spanish:
+on 2026-12-01, all 12 cases that NVDA read matched (for example "casilla de
+verificación, sin marcar", "botón de menú, contraído, submenú", "navegación
+región").
 
 ## Checked against real NVDA
 
 The optional **NVDA** workflow (`.github/workflows/nvda.yml`, started by hand from the
-Actions tab) installs NVDA on a Windows runner with
+Actions tab) runs once in English and once in Spanish (NVDA's `general.language`
+setting, `NVDA_LANGUAGE=es` for the spec). It installs NVDA on a Windows runner with
 [Guidepup](https://www.guidepup.dev/), reads the cases in `nvda/cases.ts` with NVDA
-and Chrome, and compares what NVDA says with `announceNvda()`. The job summary has the
-table, and the `nvda-speech` artifact the raw results. The comparison ignores order,
+and Chrome, and compares what NVDA says with `announceNvda()`. Each job summary has the
+table, and the `nvda-speech-en` and `nvda-speech-es` artifacts the raw results. The comparison ignores order,
 punctuation and case: quick navigation says "Prices, heading, level 2" where reading
 line by line says "heading level 2 Prices".
 

@@ -8,9 +8,6 @@ name: NVDA
 
 on:
   workflow_dispatch:
-  # TEMPORARY: verifies the workflow on the work branch before it reaches main.
-  push:
-    branches: [claude/nice-mccarthy-tp8bg5]
 
 permissions:
   contents: read
