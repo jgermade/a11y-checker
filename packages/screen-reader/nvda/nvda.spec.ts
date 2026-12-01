@@ -2,6 +2,8 @@
 // announceNvda(). Started by the NVDA workflow (.github/workflows/nvda.yml):
 // `pnpm --filter @a11y-checker/screen-reader nvda`. Differences are reported, not
 // failed: they are input to improve the model.
+//
+// NVDA_LANGUAGE=es runs NVDA in Spanish and predicts with { language: 'es' }.
 import { nvdaTest as test } from '@guidepup/playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -10,9 +12,15 @@ import { compareSpeech } from './compare.js';
 
 // The SDK bundle of this checkout (it includes announceNvda). Build it first.
 const SDK_BUNDLE = fileURLToPath(new URL('../../sdk/dist/a11y-checker.iife.js', import.meta.url));
-const RESULTS = new URL('./results/', import.meta.url);
+const LANGUAGE = process.env.NVDA_LANGUAGE === 'es' ? 'es' : 'en';
+const RESULTS = new URL(`./results/${LANGUAGE}/`, import.meta.url);
 const START = 'Start of case';
 const END = 'End of case';
+
+// NVDA's interface language, written to the nvda.ini of the Guidepup session.
+test.use({
+  nvdaStartOptions: { capture: 'initial', settings: { general: { language: LANGUAGE } } },
+});
 
 type Page = Parameters<Parameters<typeof test>[2]>[0]['page'];
 type Nvda = Parameters<Parameters<typeof test>[2]>[0]['nvda'];
@@ -46,7 +54,9 @@ async function readCase(page: Page, nvda: Nvda, move: 'line' | 'single'): Promis
     if (move === 'single') await page.waitForTimeout(1000);
     log = await caseSpeech();
     const lost = log.some((phrase) =>
-      /expanded list|address and search bar|tab search/i.test(phrase),
+      /expanded list|address and search bar|tab search|lista.*expandid|barra de direcciones/i.test(
+        phrase,
+      ),
     );
     if ((reachedEnd || move === 'single') && !lost && log.length > 0) return log;
   }
@@ -67,15 +77,23 @@ for (const speechCase of CASES) {
         `<body><p><a id="start" href="#start">${START}</a></p>${speechCase.html}<p>${END}</p></body></html>`,
     );
     await page.addScriptTag({ path: SDK_BUNDLE });
-    const predicted = await page.evaluate((selector) => {
-      const api = (
-        globalThis as unknown as {
-          A11yChecker: { announceNvda(element: Element): { speech: string } | null };
-        }
-      ).A11yChecker;
-      const element = document.querySelector(selector);
-      return element ? (api.announceNvda(element)?.speech ?? '') : '';
-    }, speechCase.selector);
+    const predicted = await page.evaluate(
+      ({ selector, language }) => {
+        const api = (
+          globalThis as unknown as {
+            A11yChecker: {
+              announceNvda(
+                element: Element,
+                options: { language: string },
+              ): { speech: string } | null;
+            };
+          }
+        ).A11yChecker;
+        const element = document.querySelector(selector);
+        return element ? (api.announceNvda(element, { language })?.speech ?? '') : '';
+      },
+      { selector: speechCase.selector, language: LANGUAGE },
+    );
 
     const log = await readCase(page, nvda, speechCase.move ?? 'line');
     const comparison = log
@@ -89,7 +107,7 @@ for (const speechCase of CASES) {
     await writeFile(
       new URL(`${speechCase.id}.json`, RESULTS),
       JSON.stringify(
-        { id: speechCase.id, html: speechCase.html, predicted, ...comparison },
+        { id: speechCase.id, language: LANGUAGE, html: speechCase.html, predicted, ...comparison },
         null,
         2,
       ),

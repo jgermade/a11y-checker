@@ -1,13 +1,16 @@
 name: NVDA
 
 # Optional, manual check of the NVDA speech model against real NVDA.
-# Runs NVDA with Chrome on Windows (through Guidepup), reads each case in
-# packages/screen-reader/nvda/cases.ts, and compares what NVDA says with
-# announceNvda(). Differences are reported in the job summary; they do not fail the
+# Runs NVDA with Chrome on Windows (through Guidepup), in English and in Spanish,
+# reads each case in packages/screen-reader/nvda/cases.ts, and compares what NVDA
+# says with announceNvda() in the same language. Differences are reported in the job summary; they do not fail the
 # run. Start it from the Actions tab ("Run workflow").
 
 on:
   workflow_dispatch:
+  # TEMPORARY: verifies the workflow on the work branch before it reaches main.
+  push:
+    branches: [claude/nice-mccarthy-tp8bg5]
 
 permissions:
   contents: read
@@ -16,6 +19,11 @@ jobs:
   nvda:
     runs-on: windows-2022
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [en, es]
+    name: NVDA (${{ matrix.language }})
     steps:
       - uses: actions/checkout@v4
 
@@ -41,15 +49,17 @@ jobs:
 
       - name: Compare NVDA's speech with announceNvda()
         run: pnpm --filter @a11y-checker/screen-reader nvda
+        env:
+          NVDA_LANGUAGE: ${{ matrix.language }}
 
       - name: Write the comparison to the job summary
         if: always()
         shell: bash
-        run: node packages/screen-reader/nvda/report.mjs >> "$GITHUB_STEP_SUMMARY"
+        run: node packages/screen-reader/nvda/report.mjs ${{ matrix.language }} >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nvda-speech
-          path: packages/screen-reader/nvda/results/
+          name: nvda-speech-${{ matrix.language }}
+          path: packages/screen-reader/nvda/results/${{ matrix.language }}/
           if-no-files-found: warn
