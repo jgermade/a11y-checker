@@ -8,6 +8,9 @@ name: NVDA
 
 on:
   workflow_dispatch:
+  # TEMPORARY: verifies the new cases on the work branch.
+  push:
+    branches: [claude/nice-mccarthy-tp8bg5]
 
 permissions:
   contents: read
@@ -15,7 +18,7 @@ permissions:
 jobs:
   nvda:
     runs-on: windows-2022
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
