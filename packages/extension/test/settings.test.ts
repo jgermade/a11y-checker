@@ -14,6 +14,7 @@ describe('sanitizeSettings', () => {
         wcagLevel: 'Z',
         bestPractices: true,
         profile: 'jaws',
+        nvdaLanguage: 'fr',
         showIncomplete: 'yes',
         groupBy: 'wcag',
         engines: ['ibm', 'nope', 'axe'],
@@ -23,6 +24,7 @@ describe('sanitizeSettings', () => {
       wcagLevel: 'AA',
       bestPractices: true,
       profile: 'none',
+      nvdaLanguage: 'en',
       showIncomplete: true,
       groupBy: 'wcag',
       engines: ['axe', 'ibm'],
@@ -49,10 +51,11 @@ describe('toCheckConfig', () => {
   });
 
   it('leaves best practices to the NVDA profile', () => {
-    expect(toCheckConfig({ ...DEFAULT_SETTINGS, profile: 'nvda' })).toEqual({
+    expect(toCheckConfig({ ...DEFAULT_SETTINGS, profile: 'nvda', nvdaLanguage: 'es' })).toEqual({
       wcag: { version: '2.2', level: 'AA' },
       outcomes: ['violation', 'incomplete'],
       profile: 'nvda',
+      nvdaLanguage: 'es',
     });
   });
 });

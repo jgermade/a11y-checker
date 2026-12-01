@@ -41,7 +41,13 @@ describe('announceNvda', () => {
       <input id="field" type="text">
     `);
     const icon = announceNvda(el('#icon'));
-    expect(icon).toMatchObject({ role: 'button', name: '', speech: 'button', missingName: true });
+    expect(icon).toMatchObject({
+      language: 'en',
+      role: 'button',
+      name: '',
+      speech: 'button',
+      missingName: true,
+    });
     expect(speech('#empty')).toBe('link');
     expect(announceNvda(el('#field'))).toMatchObject({
       speech: 'edit',
@@ -108,6 +114,8 @@ describe('announceNvda', () => {
     `);
     expect(speech('#list')).toBe('list with 2 items');
     expect(speech('#table')).toBe('table with 3 rows and 2 columns');
+    render('<ul id="single"><li>A</li></ul>');
+    expect(speech('#single')).toBe('list with 1 item');
   });
 
   it('is silent for hidden and presentational elements', () => {
@@ -125,5 +133,56 @@ describe('announceNvda', () => {
   it('returns null for document-level elements', () => {
     expect(announceNvda(document.documentElement)).toBeNull();
     expect(announceNvda(document.body)).toBeNull();
+  });
+});
+
+describe('announceNvda in Spanish', () => {
+  const es = (selector: string) => announceNvda(el(selector), { language: 'es' })?.speech;
+
+  it('uses NVDA’s Spanish role and state labels', () => {
+    render(`
+      <a id="link" href="/">Inicio</a>
+      <button id="button">Enviar</button>
+      <button id="icon"><svg aria-hidden="true"></svg></button>
+      <h2 id="h2">Precios</h2>
+      <img id="img" src="data:," alt="Logotipo">
+      <label><input id="terms" type="checkbox"> Acepto</label>
+      <label for="email">Correo</label>
+      <input id="email" type="email" required aria-invalid="true">
+      <button id="toggle" aria-pressed="true">Negrita</button>
+      <button id="menu" aria-haspopup="menu" aria-expanded="false">Opciones</button>
+      <button id="off" disabled>Pagar</button>
+    `);
+    expect(es('#link')).toBe('enlace, Inicio');
+    expect(es('#button')).toBe('botón, Enviar');
+    expect(es('#icon')).toBe('botón');
+    expect(es('#h2')).toBe('encabezado, nivel 2, Precios');
+    expect(es('#img')).toBe('gráfico, Logotipo');
+    expect(es('#terms')).toBe('casilla de verificación, sin marcar, Acepto');
+    expect(es('#email')).toBe('edición, requerido, entrada inválida, Correo');
+    expect(es('#toggle')).toBe('botón conmutador, pulsado, Negrita');
+    expect(es('#menu')).toBe('botón de menú, contraído, submenú, Opciones');
+    expect(es('#off')).toBe('botón, no disponible, Pagar');
+  });
+
+  it('composes landmarks, lists and tables with plurals', () => {
+    render(`
+      <nav id="nav" aria-label="Menú principal"><a href="/">Inicio</a></nav>
+      <main id="main"><p>Texto</p></main>
+      <ul id="one"><li>A</li></ul>
+      <ul id="two"><li>A</li><li>B</li></ul>
+      <table id="table"><tr><th>Nombre</th><th>Precio</th></tr><tr><td>Té</td><td>2</td></tr></table>
+    `);
+    expect(es('#nav')).toBe('Menú principal, navegación región');
+    expect(es('#main')).toBe('principal región');
+    expect(es('#one')).toBe('lista con 1 elemento');
+    expect(es('#two')).toBe('lista con 2 elementos');
+    expect(es('#table')).toBe('tabla con 2 filas y 2 columnas');
+  });
+
+  it('marks the language of the announcement', () => {
+    render('<button id="b">OK</button>');
+    expect(announceNvda(el('#b'), { language: 'es' })?.language).toBe('es');
+    expect(announceNvda(el('#b'))?.language).toBe('en');
   });
 });

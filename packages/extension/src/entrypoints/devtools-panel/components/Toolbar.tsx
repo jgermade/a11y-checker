@@ -2,6 +2,7 @@ import { ENGINES, ENGINE_IDS } from '../../../lib/engines.js';
 import { REPORT_FORMATS, type ReportFormat } from '../../../lib/export.js';
 import {
   GROUP_BY_OPTIONS,
+  NVDA_LANGUAGE_OPTIONS,
   PROFILE_OPTIONS,
   WCAG_LEVEL_OPTIONS,
   WCAG_VERSION_OPTIONS,
@@ -80,6 +81,23 @@ export function Toolbar(props: ToolbarProps) {
             ))}
           </select>
         </label>
+        {settings.profile === 'nvda' && (
+          <label>
+            NVDA language
+            <select
+              value={settings.nvdaLanguage}
+              onChange={(e) => {
+                set({ nvdaLanguage: valueOf(e) as Settings['nvdaLanguage'] });
+              }}
+            >
+              {NVDA_LANGUAGE_OPTIONS.map(({ value, label }) => (
+                <option key={value} value={value} lang={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <label>
           <input
             type="checkbox"

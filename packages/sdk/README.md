@@ -122,6 +122,9 @@ for (const issue of result.issues) {
 }
 ```
 
+With `nvdaLanguage: 'es'`, announcements use NVDA's Spanish wording
+(`NVDA: "botón" (sin nombre)`, `encabezado, nivel 2, Precios`).
+
 The announcement is computed from the accessibility tree by
 [`@a11y-checker/screen-reader`](../screen-reader), so it is a model of NVDA's speech,
 not a recording. Every reporter shows it.

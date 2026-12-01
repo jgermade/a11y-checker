@@ -28,6 +28,9 @@ npx a11y-checker http://localhost:3000 --engines axe,ibm,native --wcag 2.1 \
 
 # What NVDA users need: screen reader issues only, with what NVDA announces
 npx a11y-checker https://example.com --profile nvda --engines axe,native
+
+# The same, with NVDA's Spanish wording ("botón", "casilla de verificación, sin marcar")
+npx a11y-checker https://example.com --profile nvda --nvda-language es
 ```
 
 Run `a11y-checker --help` for every option.

@@ -34,6 +34,8 @@ export type NodeTarget = string[][];
 export interface ScreenReaderAnnouncement {
   /** Screen reader the speech is modeled on. */
   reader: 'nvda';
+  /** Language of the speech: NVDA's English or Spanish wording. */
+  language: 'en' | 'es';
   /** ARIA role of the element (`null` when it has none). */
   role: string | null;
   /** Accessible name. Empty when the element has none. */

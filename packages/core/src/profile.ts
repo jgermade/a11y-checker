@@ -14,6 +14,11 @@ export type Profile = 'nvda';
 
 export const PROFILES: readonly Profile[] = ['nvda'];
 
+/** Languages of the NVDA announcements: NVDA's own English and Spanish wording. */
+export type NvdaLanguage = 'en' | 'es';
+
+export const NVDA_LANGUAGES: readonly NvdaLanguage[] = ['en', 'es'];
+
 /**
  * WCAG success criteria whose failures affect screen reader users. Criteria about
  * what is seen (contrast, color, reflow, spacing, target size, focus appearance) or
@@ -81,8 +86,10 @@ export function affectsScreenReaders(issue: Issue): boolean {
  * formatAnnouncement(node.screenReader) // 'NVDA: "button" (no name)'
  */
 export function formatAnnouncement(announcement: ScreenReaderAnnouncement): string {
-  if (announcement.silent) return 'NVDA: (not announced)';
-  return `NVDA: "${announcement.speech}"${announcement.missingName ? ' (no name)' : ''}`;
+  const es = announcement.language === 'es';
+  if (announcement.silent) return es ? 'NVDA: (no se anuncia)' : 'NVDA: (not announced)';
+  const noName = es ? ' (sin nombre)' : ' (no name)';
+  return `NVDA: "${announcement.speech}"${announcement.missingName ? noName : ''}`;
 }
 
 /** Reports whether an issue is relevant to a profile. Without a profile, every issue is. */

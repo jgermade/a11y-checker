@@ -1,4 +1,4 @@
-import type { Impact, Profile, WcagLevel, WcagVersion } from '@a11y-checker/core';
+import type { Impact, NvdaLanguage, Profile, WcagLevel, WcagVersion } from '@a11y-checker/core';
 import { parseArgs } from 'node:util';
 
 export type Format = 'text' | 'json' | 'sarif' | 'html';
@@ -12,6 +12,7 @@ export interface CliOptions {
   level: WcagLevel;
   bestPractices: boolean;
   profile?: Profile;
+  nvdaLanguage?: NvdaLanguage;
   engines: EngineName[];
   include: string[];
   exclude: string[];
@@ -45,6 +46,7 @@ Target
   --profile <name>        Report only what matters for a user agent. nvda: issues
                           that affect NVDA and other screen readers, with what NVDA
                           announces (implies --best-practices)
+  --nvda-language <lang>  Language of the NVDA announcements: en or es (default: en)
   --engines <list>        Engines, comma-separated: axe, ibm, native (default: axe)
 
 Scope
@@ -97,6 +99,7 @@ export function parseCliArgs(argv: readonly string[]): CliOptions {
         level: { type: 'string', default: 'AA' },
         'best-practices': { type: 'boolean', default: false },
         profile: { type: 'string' },
+        'nvda-language': { type: 'string' },
         engines: { type: 'string', default: 'axe' },
         include: { type: 'string', multiple: true, default: [] },
         exclude: { type: 'string', multiple: true, default: [] },
@@ -150,6 +153,9 @@ export function parseCliArgs(argv: readonly string[]): CliOptions {
     help: v.help,
     version: v.version,
   };
+  if (v['nvda-language'] !== undefined) {
+    options.nvdaLanguage = oneOf(v['nvda-language'], ['en', 'es'] as const, '--nvda-language');
+  }
   if (v.profile !== undefined) options.profile = oneOf(v.profile, ['nvda'] as const, '--profile');
   if (v.rules !== undefined) options.rules = list(v.rules);
   if (v.urls !== undefined) options.urlsFile = v.urls;

@@ -32,6 +32,29 @@ Examples of the speech it produces:
 | `<nav aria-label="Main menu">`                          | `Main menu, navigation landmark`       |
 | `<ul>` with 2 visible items                             | `list with 2 items`                    |
 
+## Spanish
+
+`announceNvda(element, { language: 'es' })` uses NVDA's Spanish wording, taken from
+NVDA's official Spanish translation (`source/locale/es/LC_MESSAGES/nvda.po` in
+[nvaccess/nvda](https://github.com/nvaccess/nvda)). In a check, pass
+`nvdaLanguage: 'es'` (CLI: `--nvda-language es`).
+
+| HTML                                            | English                                 | Spanish                                        |
+| ----------------------------------------------- | --------------------------------------- | ---------------------------------------------- |
+| `<a href="/">Inicio</a>`                        | `link, Inicio`                          | `enlace, Inicio`                               |
+| `<button>` with only an icon                    | `button`                                | `botón`                                        |
+| `<h2>Precios</h2>`                              | `heading, level 2, Precios`             | `encabezado, nivel 2, Precios`                 |
+| `<input type="checkbox">` labelled "Acepto"     | `check box, not checked, Acepto`        | `casilla de verificación, sin marcar, Acepto`  |
+| `<input required aria-invalid="true">` "Correo" | `edit, required, invalid entry, Correo` | `edición, requerido, entrada inválida, Correo` |
+| `<button aria-pressed="true">Negrita</button>`  | `toggle button, pressed, Negrita`       | `botón conmutador, pulsado, Negrita`           |
+| `<nav aria-label="Menú principal">`             | `Menú principal, navigation landmark`   | `Menú principal, navegación región`            |
+| `<ul>` with 2 items                             | `list with 2 items`                     | `lista con 2 elementos`                        |
+| `<table>` with 2 rows and 2 columns             | `table with 2 rows and 2 columns`       | `tabla con 2 filas y 2 columnas`               |
+
+The few role labels that the catalog does not have (such as `option`, `meter` or
+`timer`) are marked in `src/labels.ts`. The Spanish wording has not been checked
+against a real NVDA in Spanish yet; the NVDA workflow runs NVDA in English.
+
 ## Checked against real NVDA
 
 The optional **NVDA** workflow (`.github/workflows/nvda.yml`, started by hand from the

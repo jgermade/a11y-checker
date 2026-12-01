@@ -21,8 +21,10 @@ export {
   affectsScreenReaders,
   formatAnnouncement,
   isRelevantToProfile,
+  NVDA_LANGUAGES,
   PROFILES,
   SCREEN_READER_CRITERIA,
+  type NvdaLanguage,
   type Profile,
 } from './profile.js';
 export { hasLayoutSupport } from './environment.js';

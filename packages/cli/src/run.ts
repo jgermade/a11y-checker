@@ -33,6 +33,7 @@ export function toCheckConfig(options: CliOptions): CheckConfig {
   // Without the flag, leave the default to the profile (best practices on for nvda).
   if (options.bestPractices || !options.profile) config.bestPractices = options.bestPractices;
   if (options.profile) config.profile = options.profile;
+  if (options.nvdaLanguage) config.nvdaLanguage = options.nvdaLanguage;
   if (options.rules && config.rules) config.rules.include = options.rules;
   return config;
 }

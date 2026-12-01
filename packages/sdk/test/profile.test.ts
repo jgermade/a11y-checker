@@ -14,6 +14,7 @@ describe('profile nvda', () => {
     const button = result.issues.find((i) => i.ruleId === 'button-name');
     expect(button?.nodes[0]?.screenReader).toEqual({
       reader: 'nvda',
+      language: 'en',
       role: 'button',
       name: '',
       speech: 'button',
@@ -21,6 +22,14 @@ describe('profile nvda', () => {
       missingName: true,
     });
     expect(toText(result)).toContain('NVDA: "button" (no name)');
+  });
+
+  it('announces in Spanish with nvdaLanguage: es', async () => {
+    document.body.innerHTML = '<main id="fixture"><button id="no-name"></button></main>';
+    const result = await check({ include: ['#fixture'], profile: 'nvda', nvdaLanguage: 'es' });
+    const node = result.issues.find((i) => i.ruleId === 'button-name')?.nodes[0];
+    expect(node?.screenReader).toMatchObject({ language: 'es', speech: 'botón' });
+    expect(toText(result)).toContain('NVDA: "botón" (sin nombre)');
   });
 
   it('leaves out visual-only issues', async () => {

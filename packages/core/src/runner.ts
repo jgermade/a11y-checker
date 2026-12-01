@@ -25,7 +25,10 @@ export interface RunOptions {
    * it fills `IssueNode.screenReader` on violation and incomplete nodes. Return
    * `null` for elements that are not announced on their own (like `<html>`).
    */
-  announce?: (element: Element) => ScreenReaderAnnouncement | null;
+  announce?: (
+    element: Element,
+    options: { language: ResolvedConfig['nvdaLanguage'] },
+  ) => ScreenReaderAnnouncement | null;
 }
 
 export interface CheckResult {
@@ -136,7 +139,11 @@ export async function runCheck(options: RunOptions): Promise<CheckResult> {
   }
   const merged = config.dedupe ? mergeDuplicates(issues, ids, resolveInDocument(doc)) : issues;
   merged.sort(compareIssues);
-  if (config.profile === 'nvda' && options.announce) annotate(merged, doc, options.announce);
+  if (config.profile === 'nvda' && options.announce) {
+    const announce = options.announce;
+    const language = config.nvdaLanguage;
+    annotate(merged, doc, (element) => announce(element, { language }));
+  }
 
   return {
     url: doc.URL,

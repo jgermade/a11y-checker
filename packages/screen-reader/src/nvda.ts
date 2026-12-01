@@ -1,82 +1,13 @@
-// A model of what NVDA says for an element in browse mode, with Chrome, in English, at
-// default verbosity. It is computed from the accessibility tree (role, name, states
-// and description), so it shows what NVDA *can* say: if the role or name is missing
-// here, it is missing for NVDA too. Wording follows NVDA's English role and state
-// labels; exact phrasing, punctuation and order can differ between NVDA versions.
-import type { ScreenReaderAnnouncement } from '@a11y-checker/core';
+// A model of what NVDA says for an element in browse mode, with Chrome, at default
+// verbosity, in English or Spanish. It is computed from the accessibility tree (role,
+// name, states and description), so it shows what NVDA *can* say: if the role or name
+// is missing here, it is missing for NVDA too. Wording follows NVDA's role and state
+// labels (labels.ts); exact phrasing, punctuation and order can differ between NVDA
+// versions.
+import type { NvdaLanguage, ScreenReaderAnnouncement } from '@a11y-checker/core';
 import { a11y } from '@a11y-checker/engine-native';
 import { computeAccessibleDescription } from 'dom-accessibility-api';
-
-/** NVDA's English labels for ARIA roles. Roles not listed are not announced. */
-const ROLE_LABELS: Record<string, string> = {
-  alert: 'alert',
-  alertdialog: 'alert dialog',
-  application: 'application',
-  article: 'article',
-  banner: 'banner landmark',
-  blockquote: 'block quote',
-  button: 'button',
-  cell: '',
-  checkbox: 'check box',
-  columnheader: 'column header',
-  combobox: 'combo box',
-  complementary: 'complementary landmark',
-  contentinfo: 'content info landmark',
-  definition: 'definition',
-  dialog: 'dialog',
-  document: 'document',
-  feed: 'feed',
-  figure: 'figure',
-  form: 'form landmark',
-  grid: 'table',
-  gridcell: '',
-  group: 'grouping',
-  heading: 'heading',
-  img: 'graphic',
-  image: 'graphic',
-  link: 'link',
-  list: 'list',
-  listbox: 'list',
-  listitem: '',
-  log: 'log',
-  main: 'main landmark',
-  marquee: 'marquee',
-  math: 'math',
-  menu: 'menu',
-  menubar: 'menu bar',
-  menuitem: 'menu item',
-  menuitemcheckbox: 'check menu item',
-  menuitemradio: 'radio menu item',
-  meter: 'meter',
-  navigation: 'navigation landmark',
-  note: 'note',
-  option: 'option',
-  progressbar: 'progress bar',
-  radio: 'radio button',
-  radiogroup: 'grouping',
-  region: 'region',
-  row: 'row',
-  rowheader: 'row header',
-  search: 'search landmark',
-  searchbox: 'edit',
-  separator: 'separator',
-  slider: 'slider',
-  spinbutton: 'spin button',
-  status: 'status bar',
-  switch: 'toggle button',
-  tab: 'tab',
-  table: 'table',
-  tablist: 'tab control',
-  tabpanel: 'property page',
-  term: 'term',
-  textbox: 'edit',
-  timer: 'timer',
-  toolbar: 'tool bar',
-  tooltip: 'tool tip',
-  tree: 'tree view',
-  treegrid: 'tree view',
-  treeitem: 'tree view item',
-};
+import { LABELS, type Labels } from './labels.js';
 
 const LANDMARKS = new Set([
   'banner',
@@ -138,15 +69,6 @@ const NOT_ANNOUNCED = new Set([
   'noscript',
   'template',
 ]);
-
-const CURRENT: Record<string, string> = {
-  page: 'current page',
-  step: 'current step',
-  location: 'current location',
-  date: 'current date',
-  time: 'current time',
-  true: 'current',
-};
 
 const normalize = (text: string) => text.replace(/\s+/g, ' ').trim();
 const truncate = (text: string, max = 150) =>
@@ -220,45 +142,52 @@ function isExpanded(element: Element): boolean | null {
   return null;
 }
 
-function states(element: Element, role: string): string[] {
+function states(element: Element, role: string, labels: Labels): string[] {
   const result: string[] = [];
+  const state = labels.states;
   const isTextField = role === 'textbox' || role === 'searchbox' || role === 'combobox';
 
   if (role === 'button' && aria(element, 'pressed')) {
     const pressed = aria(element, 'pressed');
     result.push(
-      pressed === 'true' ? 'pressed' : pressed === 'mixed' ? 'half pressed' : 'not pressed',
+      pressed === 'true'
+        ? state.pressed
+        : pressed === 'mixed'
+          ? state.halfPressed
+          : state.notPressed,
     );
   }
   if (['checkbox', 'radio', 'menuitemcheckbox', 'menuitemradio', 'switch'].includes(role)) {
     const checked = isChecked(element);
-    if (role === 'switch') result.push(checked === 'true' ? 'pressed' : 'not pressed');
-    else if (checked === 'mixed') result.push('half checked');
-    else if (checked === 'true') result.push('checked');
-    else if (role === 'checkbox' || role === 'radio') result.push('not checked');
+    if (role === 'switch') result.push(checked === 'true' ? state.pressed : state.notPressed);
+    else if (checked === 'mixed') result.push(state.halfChecked);
+    else if (checked === 'true') result.push(state.checked);
+    else if (role === 'checkbox' || role === 'radio') result.push(state.notChecked);
   }
   const expanded = isExpanded(element);
-  if (expanded !== null) result.push(expanded ? 'expanded' : 'collapsed');
+  if (expanded !== null) result.push(expanded ? state.expanded : state.collapsed);
   const popup = aria(element, 'haspopup');
-  if (popup === 'true' || popup === 'menu') result.push('submenu');
-  else if (popup === 'dialog') result.push('opens dialog');
-  if (aria(element, 'selected') === 'true') result.push('selected');
+  if (popup === 'true' || popup === 'menu') result.push(state.subMenu);
+  else if (popup === 'dialog') result.push(state.opensDialog);
+  if (aria(element, 'selected') === 'true') result.push(state.selected);
   const current = aria(element, 'current');
-  if (current && current !== 'false') result.push(CURRENT[current] ?? 'current');
+  if (current && current !== 'false') {
+    result.push(labels.current[current] ?? labels.current.true ?? '');
+  }
   if ((isTextField && element.localName === 'textarea') || aria(element, 'multiline') === 'true') {
-    result.push('multi line');
+    result.push(state.multiLine);
   }
   if (element.matches(':disabled') || aria(element, 'disabled') === 'true') {
-    result.push('unavailable');
+    result.push(state.unavailable);
   }
   if (element.hasAttribute('readonly') || aria(element, 'readonly') === 'true') {
-    if (isTextField || role === 'spinbutton' || role === 'grid') result.push('read only');
+    if (isTextField || role === 'spinbutton' || role === 'grid') result.push(state.readOnly);
   }
   if (element.hasAttribute('required') || aria(element, 'required') === 'true') {
-    result.push('required');
+    result.push(state.required);
   }
   const invalid = aria(element, 'invalid');
-  if (invalid && invalid !== 'false') result.push('invalid entry');
+  if (invalid && invalid !== 'false') result.push(state.invalidEntry);
   return result;
 }
 
@@ -279,25 +208,37 @@ function value(element: Element, role: string): string {
   return '';
 }
 
-function roleLabel(element: Element, role: string, name: string): string {
+function roleLabel(element: Element, role: string, name: string, labels: Labels): string {
   if (role === 'region' && !name) return ''; // An unnamed region is not a landmark.
   if (role === 'form' && !name) return '';
-  if (role === 'button' && aria(element, 'pressed')) return 'toggle button';
+  if (role === 'button' && aria(element, 'pressed')) return labels.toggleButton;
   // Checked against real NVDA 2025 with Chrome (nvda/ workflow).
   const popup = aria(element, 'haspopup');
-  if (role === 'button' && (popup === 'true' || popup === 'menu')) return 'menu button';
-  if (role === 'heading') return `heading, level ${headingLevel(element)}`;
-  if (role === 'list') return `list with ${ownedCount(element, 'listitem', 'list')} items`;
-  if (role === 'listbox') return `list with ${ownedCount(element, 'option', 'listbox')} items`;
+  if (role === 'button' && (popup === 'true' || popup === 'menu')) return labels.menuButton;
+  if (role === 'heading') return labels.heading(headingLevel(element));
+  if (role === 'list') return labels.list(ownedCount(element, 'listitem', 'list'));
+  if (role === 'listbox') return labels.list(ownedCount(element, 'option', 'listbox'));
   if (role === 'table' || role === 'grid' || role === 'treegrid') {
     const { rows, columns } = tableSize(element);
-    return `table with ${rows} rows and ${columns} columns`;
+    return labels.table(rows, columns);
   }
-  return ROLE_LABELS[role] ?? '';
+  const landmark = labels.landmarks[role];
+  if (landmark) return labels.landmark(landmark);
+  return labels.roles[role] ?? '';
 }
 
-const silent = (role: string | null, name = ''): ScreenReaderAnnouncement => ({
+export interface AnnounceOptions {
+  /** NVDA's language: `'en'` (default) or `'es'`. */
+  language?: NvdaLanguage;
+}
+
+const silent = (
+  language: NvdaLanguage,
+  role: string | null,
+  name = '',
+): ScreenReaderAnnouncement => ({
   reader: 'nvda',
+  language,
   role,
   name,
   speech: '',
@@ -306,17 +247,26 @@ const silent = (role: string | null, name = ''): ScreenReaderAnnouncement => ({
 });
 
 /**
- * What NVDA announces for an element in browse mode (with Chrome, in English).
+ * What NVDA announces for an element in browse mode (with Chrome), in English or, with
+ * `{ language: 'es' }`, in Spanish.
  * Returns `null` for document-level elements that are never announced on their own,
  * like `<html>`, `<head>` or `<meta>`.
  *
  * @example
  * announceNvda(document.querySelector('h2')) // { speech: 'heading, level 2, Prices', … }
  * announceNvda(document.querySelector('button.icon')) // { speech: 'button', missingName: true, … }
+ * announceNvda(document.querySelector('h2'), { language: 'es' }) // { speech: 'encabezado, nivel 2, Precios', … }
  */
-export function announceNvda(element: Element): ScreenReaderAnnouncement | null {
+export function announceNvda(
+  element: Element,
+  options: AnnounceOptions = {},
+): ScreenReaderAnnouncement | null {
+  const language = options.language ?? 'en';
+  const labels = LABELS[language];
   if (NOT_ANNOUNCED.has(element.localName)) return null;
-  if (a11y.isProgrammaticallyHidden(element)) return silent(a11y.semanticRole(element));
+  if (a11y.isProgrammaticallyHidden(element)) {
+    return silent(language, a11y.semanticRole(element));
+  }
 
   const role = a11y.semanticRole(element);
   const name = a11y.accessibleName(element);
@@ -324,18 +274,26 @@ export function announceNvda(element: Element): ScreenReaderAnnouncement | null 
   const textOnly = () => {
     const text = truncate(normalize(element.textContent));
     return text
-      ? { reader: 'nvda' as const, role, name, speech: text, silent: false, missingName: false }
-      : silent(role, name);
+      ? {
+          reader: 'nvda' as const,
+          language,
+          role,
+          name,
+          speech: text,
+          silent: false,
+          missingName: false,
+        }
+      : silent(language, role, name);
   };
   if (!role || role === 'none' || role === 'presentation' || role === 'generic') return textOnly();
 
-  const label = roleLabel(element, role, name);
+  const label = roleLabel(element, role, name, labels);
   if (!label && !name && !NAME_REQUIRED.has(role)) return textOnly();
   const parts: string[] = [];
   const nameFirst = NAME_FIRST.has(role);
   if (nameFirst && name) parts.push(name);
   if (label) parts.push(label);
-  parts.push(...states(element, role));
+  parts.push(...states(element, role, labels));
   if (!nameFirst && name) parts.push(truncate(name));
   const current = value(element, role);
   if (current && current !== name) parts.push(truncate(current));
@@ -344,5 +302,5 @@ export function announceNvda(element: Element): ScreenReaderAnnouncement | null 
 
   const speech = parts.join(', ');
   const missingName = NAME_REQUIRED.has(role) && !name;
-  return { reader: 'nvda', role, name, speech, silent: speech === '', missingName };
+  return { reader: 'nvda', language, role, name, speech, silent: speech === '', missingName };
 }
