@@ -32,7 +32,7 @@ type Nvda = Parameters<Parameters<typeof test>[2]>[0]['nvda'];
  */
 async function readCase(page: Page, nvda: Nvda, move: 'line' | 'single'): Promise<string[] | null> {
   let log: string[] = [];
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     await nvda.navigateToWebContent();
     // Put the system focus on the start link, so NVDA reads the page in browse mode.
     await page.locator('#start').focus();
@@ -79,7 +79,11 @@ for (const speechCase of CASES) {
       `<!doctype html><html lang="en"><head><title>${speechCase.id}</title></head>` +
         // The start marker is a link: without anything focusable before the case,
         // NVDA starts in Chrome's address bar instead of the page.
-        `<body><p><a id="start" href="#start">${START}</a></p>${speechCase.html}<p>${END}</p></body></html>`,
+        // The end marker is a link too: navigateToWebContent() clicks the middle of
+        // the body and presses Tab, which leaves the page for Chrome's toolbar ("Tab
+        // Search") when nothing focusable follows the click.
+        `<body><p><a id="start" href="#start">${START}</a></p>${speechCase.html}` +
+        `<p><a id="end" href="#end">${END}</a></p></body></html>`,
     );
     await page.addScriptTag({ path: SDK_BUNDLE });
     const predicted = await page.evaluate(

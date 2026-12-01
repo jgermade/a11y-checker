@@ -7,7 +7,7 @@ export default withGuidepup({
   testMatch: '*.spec.ts',
   reporter: [['list']],
   timeout: 3 * 60 * 1000,
-  retries: 2,
+  retries: 1,
   outputDir: '../../../node_modules/.cache/a11y-nvda-results',
   projects: [{ name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } }],
 });

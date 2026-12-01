@@ -87,6 +87,15 @@ describe('announceNvda', () => {
     expect(speech('#current')).toBe('link, current page, Home');
     expect(speech('#tab')).toBe('tab, selected, Overview');
     expect(speech('#summary')).toMatch(/collapsed, More$/);
+    render(`
+      <button id="switch" role="switch" aria-checked="true">Wi-Fi</button>
+      <label>Volume <input id="range" type="range" value="30"></label>
+    `);
+    expect(speech('#switch')).toBe('switch, on, Wi-Fi');
+    expect(speech('#range')).toBe('slider, Volume, 30');
+    expect(announceNvda(el('#switch'), { language: 'es' })?.speech).toBe(
+      'conmutador, activado, Wi-Fi',
+    );
   });
 
   it('announces landmarks with the name first', () => {

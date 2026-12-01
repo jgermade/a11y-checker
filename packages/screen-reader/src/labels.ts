@@ -23,6 +23,9 @@ export interface Labels {
     halfChecked: string;
     expanded: string;
     collapsed: string;
+    /** Switches (checked against real NVDA: "switch, on"). */
+    on: string;
+    off: string;
     subMenu: string;
     opensDialog: string;
     selected: string;
@@ -82,7 +85,7 @@ const EN: Labels = {
     slider: 'slider',
     spinbutton: 'spin button',
     status: 'status bar',
-    switch: 'toggle button',
+    switch: 'switch',
     tab: 'tab',
     tablist: 'tab control',
     tabpanel: 'property page',
@@ -120,6 +123,8 @@ const EN: Labels = {
     halfChecked: 'half checked',
     expanded: 'expanded',
     collapsed: 'collapsed',
+    on: 'on',
+    off: 'off',
     subMenu: 'submenu',
     opensDialog: 'opens dialog',
     selected: 'selected',
@@ -183,7 +188,7 @@ const ES: Labels = {
     slider: 'deslizador',
     spinbutton: 'botón Giratorio',
     status: 'barra de estado',
-    switch: 'botón conmutador',
+    switch: 'conmutador',
     tab: 'pestaña',
     tablist: 'lista de pestañas',
     tabpanel: 'página de propiedades',
@@ -222,6 +227,8 @@ const ES: Labels = {
     halfChecked: 'semimarcado',
     expanded: 'expandido',
     collapsed: 'contraído',
+    on: 'activado',
+    off: 'desactivado',
     subMenu: 'submenú',
     opensDialog: 'abre diálogo',
     selected: 'seleccionado',

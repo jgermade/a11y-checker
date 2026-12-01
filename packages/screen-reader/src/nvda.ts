@@ -159,7 +159,8 @@ function states(element: Element, role: string, labels: Labels): string[] {
   }
   if (['checkbox', 'radio', 'menuitemcheckbox', 'menuitemradio', 'switch'].includes(role)) {
     const checked = isChecked(element);
-    if (role === 'switch') result.push(checked === 'true' ? state.pressed : state.notPressed);
+    // Checked against real NVDA: "switch, on" / "conmutador, activado".
+    if (role === 'switch') result.push(checked === 'true' ? state.on : state.off);
     else if (checked === 'mixed') result.push(state.halfChecked);
     else if (checked === 'true') result.push(state.checked);
     else if (role === 'checkbox' || role === 'radio') result.push(state.notChecked);
@@ -203,7 +204,11 @@ function value(element: Element, role: string): string {
     return normalize(select.selectedOptions[0]?.textContent ?? '');
   }
   if (['slider', 'progressbar', 'meter', 'spinbutton', 'scrollbar'].includes(role)) {
-    return aria(element, 'valuetext') || aria(element, 'valuenow') || '';
+    const ariaValue = aria(element, 'valuetext') || aria(element, 'valuenow');
+    if (ariaValue) return ariaValue;
+    // A native range input: NVDA reads its value ("Volume, slider, 30").
+    if (element.localName === 'input') return (element as HTMLInputElement).value;
+    return '';
   }
   return '';
 }
