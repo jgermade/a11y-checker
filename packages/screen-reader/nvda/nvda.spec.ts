@@ -82,7 +82,10 @@ for (const speechCase of CASES) {
         // The end marker is a link too: navigateToWebContent() clicks the middle of
         // the body and presses Tab, which leaves the page for Chrome's toolbar ("Tab
         // Search") when nothing focusable follows the click.
-        `<body><p><a id="start" href="#start">${START}</a></p>${speechCase.html}` +
+        // An empty block first, so that the click of navigateToWebContent() (in the
+        // middle of the body) lands on it, not on the case (it opened a <details>).
+        `<body><div style="height: 3000px"></div>` +
+        `<p><a id="start" href="#start">${START}</a></p>${speechCase.html}` +
         `<p><a id="end" href="#end">${END}</a></p></body></html>`,
     );
     await page.addScriptTag({ path: SDK_BUNDLE });

@@ -20,8 +20,12 @@ const LANDMARKS = new Set([
   'search',
 ]);
 
-/** Roles NVDA announces as "<name> <role>" rather than "<role> <name>". */
-const NAME_FIRST = new Set([...LANDMARKS, 'dialog', 'alertdialog', 'group', 'radiogroup']);
+/**
+ * Roles NVDA announces as "<name> <role>" rather than "<role> <name>". Checked against
+ * real NVDA: landmarks ("Main menu, navigation landmark") and progress bars ("Upload,
+ * progress bar, 40"), but not dialogs ("dialog, Settings").
+ */
+const NAME_FIRST = new Set([...LANDMARKS, 'group', 'radiogroup', 'progressbar']);
 
 /** Roles that need an accessible name to be usable (WAI-ARIA "name required"). */
 const NAME_REQUIRED = new Set([

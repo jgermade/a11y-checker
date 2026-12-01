@@ -152,7 +152,7 @@ export const CASES: readonly SpeechCase[] = [
   { id: 'separator', html: '<p>Above</p><hr id="t"><p>Below</p>', selector: '#t' },
   {
     id: 'textarea',
-    html: '<label for="t">Notes</label> <textarea id="t"></textarea>',
+    html: '<label>Notes <textarea id="t"></textarea></label>',
     selector: '#t',
     move: 'single',
   },

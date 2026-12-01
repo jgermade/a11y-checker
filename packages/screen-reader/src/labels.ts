@@ -43,7 +43,8 @@ const plural = (count: number, one: string, many: string) => (count === 1 ? one 
 
 const EN: Labels = {
   roles: {
-    alert: 'alert',
+    // Browse mode reads an alert's text without its role (checked against real NVDA).
+    alert: '',
     alertdialog: 'alert dialog',
     application: 'application',
     article: 'article',
@@ -146,7 +147,7 @@ const EN: Labels = {
 
 const ES: Labels = {
   roles: {
-    alert: 'alerta',
+    alert: '',
     alertdialog: 'diálogo', // Not in the catalog: NVDA reports alert dialogs as dialogs.
     application: 'aplicación',
     article: 'artículo',

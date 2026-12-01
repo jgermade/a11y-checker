@@ -96,6 +96,16 @@ describe('announceNvda', () => {
     expect(announceNvda(el('#switch'), { language: 'es' })?.speech).toBe(
       'conmutador, activado, Wi-Fi',
     );
+    render(`
+      <div id="alert" role="alert">Saved</div>
+      <div id="dialog" role="dialog" aria-label="Settings"><p>Body</p></div>
+      <div id="progress" role="progressbar" aria-label="Upload" aria-valuenow="40"></div>
+    `);
+    // Checked against real NVDA: no role for alerts in browse mode, role first for
+    // dialogs, name first for progress bars.
+    expect(speech('#alert')).toBe('Saved');
+    expect(speech('#dialog')).toBe('dialog, Settings');
+    expect(speech('#progress')).toBe('Upload, progress bar, 40');
   });
 
   it('announces landmarks with the name first', () => {
