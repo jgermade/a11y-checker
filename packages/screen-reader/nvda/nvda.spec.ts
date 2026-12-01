@@ -42,16 +42,21 @@ async function readCase(page: Page, nvda: Nvda, move: 'line' | 'single'): Promis
         (phrase) => phrase.trim() !== '' && !phrase.includes(START) && !phrase.includes(END),
       );
     let reachedEnd = false;
-    for (let step = 0; step < (move === 'single' ? 1 : 12); step++) {
+    for (let step = 0; step < (move === 'single' ? 3 : 12); step++) {
       await nvda.next();
       if ((await nvda.lastSpokenPhrase()).includes(END)) {
         reachedEnd = true;
         break;
       }
+      // A form field is read as one line: wait for its speech and stop as soon as
+      // NVDA said something, because more arrow keys would change the field's value
+      // once NVDA switches to focus mode. NVDA can still be on the start line after the
+      // first arrow; then it says nothing new and the next arrow reaches the field.
+      if (move === 'single') {
+        await page.waitForTimeout(1000);
+        if ((await caseSpeech()).length > 0) break;
+      }
     }
-    // A form field is read as one line only: more arrow keys would change its value
-    // once NVDA switches to focus mode. Give the speech a moment to arrive.
-    if (move === 'single') await page.waitForTimeout(1000);
     log = await caseSpeech();
     const lost = log.some((phrase) =>
       /expanded list|address and search bar|tab search|lista.*expandid|barra de direcciones/i.test(
