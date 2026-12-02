@@ -8,6 +8,9 @@ name: NVDA
 
 on:
   workflow_dispatch:
+  # TEMPORARY: verifies the form field reads on the work branch.
+  push:
+    branches: [claude/nice-mccarthy-tp8bg5]
 
 permissions:
   contents: read

@@ -6,11 +6,15 @@ export interface SpeechCase {
   /** The element whose announcement is predicted. */
   selector: string;
   /**
-   * How NVDA reads the case: `line` reads line by line (down arrow) up to the end
-   * marker; `single` reads one line only, for form fields, where more arrow keys
-   * would change the field's value once NVDA switches to focus mode.
+   * How NVDA reads the case: `line` (default) reads line by line (down arrow) from the
+   * start marker to the end marker; `focus` moves the focus to the element (or to
+   * `focus`) and records what NVDA announces, as when a user tabs to it. Form fields
+   * use `focus`: arrowing onto them switches NVDA to focus mode, where the arrows stop
+   * reading.
    */
-  move?: 'line' | 'single';
+  move?: 'line' | 'focus';
+  /** With `move: 'focus'`: the element to focus, when it is not `selector`. */
+  focus?: string;
 }
 
 export const CASES: readonly SpeechCase[] = [
@@ -39,7 +43,7 @@ export const CASES: readonly SpeechCase[] = [
     id: 'textbox-required',
     html: '<label for="t">Email</label> <input id="t" type="email" required>',
     selector: '#t',
-    move: 'single',
+    move: 'focus',
   },
   {
     id: 'toggle-button',
@@ -76,6 +80,7 @@ export const CASES: readonly SpeechCase[] = [
     id: 'radio',
     html: '<fieldset><legend>Size</legend><label><input id="t" type="radio" name="s" checked> Small</label> <label><input type="radio" name="s"> Large</label></fieldset>',
     selector: '#t',
+    move: 'focus',
   },
   {
     id: 'checkbox-mixed',
@@ -126,6 +131,7 @@ export const CASES: readonly SpeechCase[] = [
     id: 'tabs',
     html: '<div role="tablist" aria-label="Sections"><button id="t" role="tab" aria-selected="true">Overview</button><button role="tab" aria-selected="false">Specs</button></div>',
     selector: '#t',
+    move: 'focus',
   },
   {
     id: 'details',
@@ -147,6 +153,9 @@ export const CASES: readonly SpeechCase[] = [
     id: 'search-landmark',
     html: '<form id="t" role="search" aria-label="Site"><input aria-label="Query"></form>',
     selector: '#t',
+    // The landmark is announced when the focus enters it.
+    move: 'focus',
+    focus: '#t input',
   },
   { id: 'main-landmark', html: '<main id="t"><p>Content</p></main>', selector: '#t' },
   { id: 'separator', html: '<p>Above</p><hr id="t"><p>Below</p>', selector: '#t' },
@@ -154,24 +163,24 @@ export const CASES: readonly SpeechCase[] = [
     id: 'textarea',
     html: '<label>Notes <textarea id="t"></textarea></label>',
     selector: '#t',
-    move: 'single',
+    move: 'focus',
   },
   {
     id: 'readonly',
     html: '<label>Code <input id="t" readonly value="X1"></label>',
     selector: '#t',
-    move: 'single',
+    move: 'focus',
   },
   {
     id: 'slider',
     html: '<label>Volume <input id="t" type="range" value="30"></label>',
     selector: '#t',
-    move: 'single',
+    move: 'focus',
   },
   {
     id: 'select',
     html: '<label>Country <select id="t"><option>Spain</option><option>France</option></select></label>',
     selector: '#t',
-    move: 'single',
+    move: 'focus',
   },
 ];

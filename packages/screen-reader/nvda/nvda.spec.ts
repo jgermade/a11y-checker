@@ -25,45 +25,59 @@ test.use({
 type Page = Parameters<Parameters<typeof test>[2]>[0]['page'];
 type Nvda = Parameters<Parameters<typeof test>[2]>[0]['nvda'];
 
+const isLost = (log: string[]) =>
+  log.some((phrase) =>
+    /expanded list|address and search bar|tab search|lista.*expandid|barra de direcciones/i.test(
+      phrase,
+    ),
+  );
+
 /**
- * Reads the case with NVDA from the start link and returns what it said in between
- * the markers. NVDA sometimes starts in Chrome's address bar ("expanded list"); then
- * the end marker is never reached, and the read is tried again.
+ * Reads the case with NVDA and returns what it said in between the markers, or `null`
+ * when NVDA could not read it.
+ *
+ * - `line`: from the start link, line by line (down arrow) up to the end marker. When
+ *   NVDA reaches the end marker without saying anything, that silence is the result
+ *   (NVDA skips the element). NVDA sometimes starts in Chrome's toolbar ("Tab
+ *   Search"); then the end marker is never reached, and the read is tried again.
+ * - `focus`: Playwright moves the focus to the element, and the result is what NVDA
+ *   announces for the focus change, as when a user tabs to it. Arrowing onto a form
+ *   field switches NVDA to focus mode, where the arrows stop reading.
  */
-async function readCase(page: Page, nvda: Nvda, move: 'line' | 'single'): Promise<string[] | null> {
+async function readCase(
+  page: Page,
+  nvda: Nvda,
+  speechCase: (typeof CASES)[number],
+): Promise<string[] | null> {
+  const move = speechCase.move ?? 'line';
   let log: string[] = [];
   for (let attempt = 0; attempt < 2; attempt++) {
     await nvda.navigateToWebContent();
     // Put the system focus on the start link, so NVDA reads the page in browse mode.
     await page.locator('#start').focus();
+    await page.waitForTimeout(500);
     await nvda.clearSpokenPhraseLog();
     const caseSpeech = async () =>
       (await nvda.spokenPhraseLog()).filter(
         (phrase) => phrase.trim() !== '' && !phrase.includes(START) && !phrase.includes(END),
       );
+    if (move === 'focus') {
+      await page.locator(speechCase.focus ?? speechCase.selector).focus();
+      await page.waitForTimeout(1500);
+      log = await caseSpeech();
+      if (log.length > 0 && !isLost(log)) return log;
+      continue;
+    }
     let reachedEnd = false;
-    for (let step = 0; step < (move === 'single' ? 3 : 12); step++) {
+    for (let step = 0; step < 12; step++) {
       await nvda.next();
       if ((await nvda.lastSpokenPhrase()).includes(END)) {
         reachedEnd = true;
         break;
       }
-      // A form field is read as one line: wait for its speech and stop as soon as
-      // NVDA said something, because more arrow keys would change the field's value
-      // once NVDA switches to focus mode. NVDA can still be on the start line after the
-      // first arrow; then it says nothing new and the next arrow reaches the field.
-      if (move === 'single') {
-        await page.waitForTimeout(1000);
-        if ((await caseSpeech()).length > 0) break;
-      }
     }
     log = await caseSpeech();
-    const lost = log.some((phrase) =>
-      /expanded list|address and search bar|tab search|lista.*expandid|barra de direcciones/i.test(
-        phrase,
-      ),
-    );
-    if ((reachedEnd || move === 'single') && !lost && log.length > 0) return log;
+    if (reachedEnd && !isLost(log)) return log;
   }
   // Fail, so Playwright retries the case in a fresh browser (which usually works).
   // The last retry reports the case as not read instead of failing the run.
@@ -107,7 +121,7 @@ for (const speechCase of CASES) {
       { selector: speechCase.selector, language: LANGUAGE },
     );
 
-    const log = await readCase(page, nvda, speechCase.move ?? 'line');
+    const log = await readCase(page, nvda, speechCase);
     const comparison = log
       ? compareSpeech(predicted, log)
       : { match: false, missing: [], spoken: '', notRead: true };
