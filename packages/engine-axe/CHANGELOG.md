@@ -1,5 +1,13 @@
 # @a11y-checker/engine-axe
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [8b789ff]
+- Updated dependencies [8b789ff]
+  - @a11y-checker/core@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes

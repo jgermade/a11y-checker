@@ -1,5 +1,20 @@
 # @a11y-checker/playwright
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [58eace7]
+- Updated dependencies [58eace7]
+- Updated dependencies [8b789ff]
+- Updated dependencies [58eace7]
+- Updated dependencies [8b789ff]
+- Updated dependencies [8b789ff]
+  - @a11y-checker/engine-native@0.2.1
+  - @a11y-checker/core@0.2.1
+  - @a11y-checker/sdk@0.2.1
+  - @a11y-checker/engine-ibm@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes
