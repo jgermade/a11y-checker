@@ -15,14 +15,18 @@ A DevTools panel for Chrome and Firefox that checks the inspected page against W
   that frame.
 - **Results** are split into violations and items that need manual review. They can be
   grouped by impact, rule or WCAG criterion, and each one links to the WCAG criterion,
-  the W3C ACT rules and the rule documentation.
+  the W3C ACT rules and the rule documentation. The impact counters (critical, serious,
+  moderate, minor) filter the list; critical is filled and the other levels are
+  outlined, each in its own tone.
 - **Highlight** marks an element in the page. **Inspect** (in DevTools only) opens the
   element in the Elements panel.
 - **Engines**: axe-core (default), IBM Equal Access, and a11y-checker's own ACT rules, in
   any combination. Issues that several engines report on the same element are merged and
   credited to each of them, and results can be filtered by engine.
-- **Settings**: WCAG version and level, best practices, engines, and whether to show items
-  that need review. Settings are saved.
+- **Settings**: WCAG version and level, best practices, engines, grouping, frames, and
+  whether to show items that need review. They live in a collapsible _Settings_ section
+  under the always-visible row (Check page, profile, export), with a one-line summary
+  such as "WCAG 2.2 AA · axe-core · all frames". Settings are saved.
 - **Export** to JSON, SARIF 2.1.0 or a standalone HTML report.
 - The panel warns when the page has changed since the last check, and when some frames
   could not be checked (for example, sandboxed frames).

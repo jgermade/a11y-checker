@@ -86,6 +86,14 @@ async function runCheck(panel: Page) {
 
 const targets = (panel: Page) => panel.locator('.node-target code').allTextContents();
 
+/** Opens the collapsible settings section of the panel, if it is closed. */
+async function openSettings(panel: Page) {
+  const settings = panel.locator('details.settings');
+  if (!(await settings.evaluate((d) => (d as HTMLDetailsElement).open))) {
+    await settings.locator('summary').click();
+  }
+}
+
 describe('browser extension', () => {
   it('checks every frame of the page, including cross-origin ones', async () => {
     const { site, tabId } = await openSite();
@@ -120,6 +128,7 @@ describe('browser extension', () => {
   it('checks only the frames chosen in the frame picker', async () => {
     const { site, tabId } = await openSite();
     const panel = await openPanel(tabId);
+    await openSettings(panel);
     const picker = panel.getByRole('group', { name: 'Frames' });
     await expect.poll(() => picker.isVisible()).toBe(true);
     expect(await picker.getByRole('radio', { name: 'All frames (4)' }).isChecked()).toBe(true);
@@ -182,8 +191,10 @@ describe('browser extension', () => {
     const sarif = JSON.parse(await readFile(path, 'utf8')) as { runs: { results: unknown[] }[] };
     expect(sarif.runs[0]?.results.length).toBeGreaterThan(0);
 
+    await openSettings(panel);
     await panel.getByLabel('Level').selectOption('AAA');
     await panel.reload();
+    await openSettings(panel);
     await expect.poll(() => panel.getByLabel('Level').inputValue()).toBe('AAA');
     await panel.getByLabel('Level').selectOption('AA');
 
@@ -200,6 +211,7 @@ describe('browser extension', () => {
   it('runs axe-core and IBM Equal Access together and merges their results', async () => {
     const { site, tabId } = await openSite();
     const panel = await openPanel(tabId);
+    await openSettings(panel);
     await panel.getByRole('checkbox', { name: 'IBM Equal Access' }).check();
     await runCheck(panel);
 
@@ -241,6 +253,7 @@ describe('browser extension', () => {
       const panel = await openPanel(tabId);
       await panel.emulateMedia({ colorScheme });
       // With both engines, so merged results and the engine filter are checked too.
+      await openSettings(panel);
       await panel.getByRole('checkbox', { name: 'IBM Equal Access' }).check();
       await runCheck(panel);
       await panel.evaluate(() => {

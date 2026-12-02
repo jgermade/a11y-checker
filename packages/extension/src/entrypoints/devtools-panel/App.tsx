@@ -59,7 +59,7 @@ function statusMessage(state: State): string {
         state.selectedFrames === null
           ? ''
           : ` in ${state.selectedFrames} selected ${state.selectedFrames === 1 ? 'frame' : 'frames'}`;
-      return `Check complete: ${parts.join(', ')}${scope} (${formatDuration(state.result.duration)}).`;
+      return `Check complete: ${parts.join(', ')}${scope}.`;
     }
   }
 }
@@ -194,17 +194,28 @@ export function App({ host }: { host: PanelHost }) {
           onRun={() => void run()}
           canExport={done !== null}
           onExport={download}
-        />
-        <FramePicker
-          frames={frames}
-          selected={selectedFrames}
-          onChange={setSelectedFrames}
-          onRefresh={() => void loadFrames()}
-        />
+          frameSummary={
+            frames.length < 2
+              ? null
+              : selectedFrames === null
+                ? 'all frames'
+                : selectedFrames.length === 0
+                  ? 'no frame selected'
+                  : `${selectedFrames.length} of ${frames.length} frames`
+          }
+        >
+          <FramePicker
+            frames={frames}
+            selected={selectedFrames}
+            onChange={setSelectedFrames}
+            onRefresh={() => void loadFrames()}
+          />
+        </Toolbar>
       </header>
       <main>
         <p role="status" class={`status status-${state.status}`}>
           {statusMessage(state)}
+          {done && <span class="duration"> {formatDuration(done.result.duration)}</span>}
         </p>
         {done?.stale && (
           <p class="notice">The page has changed since this check. Run it again to update.</p>
