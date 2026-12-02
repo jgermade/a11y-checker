@@ -9,7 +9,9 @@ name: Release
 #    uploads the built packages. The build must follow the bump because the packages
 #    embed their own version.
 # 3. publish: fast-forwards `main` to the release commit, publishes the built packages
-#    to npm and pushes the version tags.
+#    to npm, pushes the version tags and creates the GitHub release `vX.Y.Z`, with the
+#    changelog entries as notes and the builds attached: the browser extension zips
+#    (Chrome, Firefox, sources), the npm tarballs and the standalone IIFE bundles.
 #
 # Publishing uses npm trusted publishing (OIDC): no npm token is stored in GitHub.
 # Every public @a11y-checker package must have a trusted publisher on npmjs.com with
@@ -101,7 +103,7 @@ jobs:
     # Must match the environment configured in the npm trusted publishers.
     environment: production
     permissions:
-      contents: write # push main and the tags
+      contents: write # push main and the tags, create the GitHub release
       id-token: write # npm trusted publishing (OIDC)
     steps:
       - uses: actions/checkout@v4
@@ -144,3 +146,27 @@ jobs:
 
       - name: Push the version tags
         run: git push origin --tags
+
+      # The extension zips built by build.yml for the release commit.
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-extension
+          path: release-assets
+
+      - name: Pack the npm tarballs and the IIFE bundles
+        run: node scripts/release-assets.mjs release-assets
+
+      # On a re-run the release already exists: its files are replaced.
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+          SHA: ${{ needs.version.outputs.sha }}
+        run: |
+          node scripts/release-notes.mjs "$VERSION" > release-notes.md
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release upload "v$VERSION" release-assets/* --clobber
+          else
+            gh release create "v$VERSION" release-assets/* \
+              --title "v$VERSION" --notes-file release-notes.md --target "$SHA"
+          fi

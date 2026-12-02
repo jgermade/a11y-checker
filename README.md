@@ -33,6 +33,18 @@ of the NVDA screen reader, and what NVDA announces for each failing element.
 
 Requires Node 22+ and pnpm (via Corepack: `corepack enable`).
 
+The Makefile has shortcuts (`make help` lists them all):
+
+```bash
+make install      # install dependencies from the lockfile
+make build        # build every package
+make test         # every test suite (unit, browser, e2e)
+make up           # local development: rebuild packages on change and run the extension
+                  # with hot reload in Chrome (make up BROWSER=firefox for Firefox)
+```
+
+Or with pnpm directly:
+
 ```bash
 pnpm install
 pnpm build        # build all packages
@@ -70,6 +82,11 @@ bump: `patch`, `minor` or `major`. The workflow:
 2. Calls `.github/workflows/build.yml` on the release commit to test and build it.
 3. Fast-forwards `main` to the "Release vX.Y.Z" commit, publishes the built packages to
    npm and pushes the version tags.
+4. Creates the GitHub release `vX.Y.Z`. Its notes are the changelog entries of that
+   version (`scripts/release-notes.mjs`). Its files are the browser extension zips
+   (Chrome, Firefox and the sources archive for AMO), the npm tarball of every package
+   and the standalone IIFE bundles of the SDK and the engines
+   (`scripts/release-assets.mjs`).
 
 `build.yml` also runs on every push, as the regular CI.
 
