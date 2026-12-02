@@ -53,9 +53,9 @@ NVDA's official Spanish translation (`source/locale/es/LC_MESSAGES/nvda.po` in
 
 The few role labels that the catalog does not have (such as `option`, `meter` or
 `timer`) are marked in `src/labels.ts`. The NVDA workflow also runs NVDA in Spanish:
-on 2026-12-01, all 27 cases that NVDA read matched (for example "casilla de
-verificación, sin marcar", "botón de menú, contraído, submenú", "conmutador,
-activado", "navegación región").
+on 2026-12-02, all 36 cases matched (for example "casilla de verificación, sin
+marcar", "botón de menú, contraído, submenú", "conmutador, activado", "navegación
+región", "Small, botón de opción, marcado, 1 de 2").
 
 ## Checked against real NVDA
 
@@ -68,18 +68,19 @@ table, and the `nvda-speech-en` and `nvda-speech-es` artifacts the raw results. 
 punctuation and case: quick navigation says "Prices, heading, level 2" where reading
 line by line says "heading level 2 Prices".
 
-On 2026-12-01 (NVDA from Guidepup 0.40, Chrome on Windows Server 2022), with 36
-cases, **every case NVDA read matched**: 28 of 28 in English and 27 of 27 in
-Spanish. Real NVDA led to these model fixes: "menu button" for buttons with a menu
-popup, no "blank" for empty fields in browse mode, "switch, on" for switches, the
-value of range inputs, alerts read as their text, role first for dialogs and name
-first for progress bars. NVDA also reads the URL of a link with no name ("link, blank
-number x").
+On 2026-12-02 (NVDA from Guidepup 0.40, Chrome on Windows Server 2022), **all 36
+cases matched, in English and in Spanish**. Real NVDA led to these model fixes:
+"menu button" for buttons with a menu popup, no "blank" for empty fields in browse
+mode, "switch, on" for switches, the value of range inputs, alerts read as their
+text, role first for dialogs, name first for progress bars, and images without a name
+skipped (NVDA says nothing for `<img>` without alt). NVDA also reads the URL of a link
+with no name ("link, blank number x").
 
-Automating NVDA is not fully reliable: cases that NVDA cannot read (it ends up outside
-the page, or on a form field in focus mode) are reported as "not read" and never fail
-the run. In the last run these were the text fields, the select, the slider, the
-tabs, the search landmark with a field, and the image without alt.
+Most cases are read line by line from a start marker; form fields, radio buttons and
+tabs are reached with NVDA's own Tab, as a user tabbing (arrowing onto a field
+switches NVDA to focus mode, where the arrows stop reading). Automating NVDA is not
+fully reliable: a case NVDA cannot read is retried and, if it still fails, reported
+as "not read", never failing the run.
 
 To run it locally on Windows: `npx @guidepup/setup setup`, then
 `npx @guidepup/setup install nvda` in this folder, build the SDK, and
