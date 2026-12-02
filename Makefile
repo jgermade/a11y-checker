@@ -8,7 +8,7 @@ SHELL := /bin/bash
 # Branch that `make publish` is allowed to run from.
 PUBLISH_BRANCH ?= main
 
-.PHONY: help node-version install check publish publish-dry-run extension
+.PHONY: help node-version install build test up check publish publish-dry-run extension
 
 help: ## List the available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -18,6 +18,19 @@ node-version: ## Check that Node meets the root package.json "engines" minimum
 
 install: node-version ## Install dependencies from the lockfile
 	pnpm install --frozen-lockfile
+
+build: install ## Build every package
+	pnpm build
+
+test: install ## Run all tests (unit, browser, e2e; e2e builds first). Browsers: pnpm exec playwright install
+	pnpm test
+
+up: build ## Local development: rebuild the packages on change, run the extension with hot reload (BROWSER=firefox)
+	@# Libraries rebuild with tsdown --watch; the extension runs WXT's dev server, which
+	@# opens the browser with the extension loaded. Ctrl+C stops everything.
+	@trap 'kill 0' EXIT; \
+	pnpm -r --parallel --stream --filter '!@a11y-checker/extension' dev & \
+	pnpm --filter @a11y-checker/extension $(if $(filter firefox,$(BROWSER)),dev:firefox,dev)
 
 check: install ## Run format check, lint, typecheck, build and tests
 	pnpm format:check

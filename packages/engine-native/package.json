@@ -27,6 +27,7 @@
   ],
   "scripts": {
     "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsdown",
+    "dev": "tsdown --watch",
     "typecheck": "tsc --noEmit",
     "fetch:act": "node scripts/fetch-act-testcases.mjs",
     "fetch:languages": "node scripts/fetch-language-subtags.mjs",
