@@ -87,7 +87,12 @@ export function affectsScreenReaders(issue: Issue): boolean {
  */
 export function formatAnnouncement(announcement: ScreenReaderAnnouncement): string {
   const es = announcement.language === 'es';
-  if (announcement.silent) return es ? 'NVDA: (no se anuncia)' : 'NVDA: (not announced)';
+  if (announcement.silent) {
+    if (announcement.missingName) {
+      return es ? 'NVDA: (no se anuncia: sin nombre)' : 'NVDA: (not announced: no name)';
+    }
+    return es ? 'NVDA: (no se anuncia)' : 'NVDA: (not announced)';
+  }
   const noName = es ? ' (sin nombre)' : ' (no name)';
   return `NVDA: "${announcement.speech}"${announcement.missingName ? noName : ''}`;
 }

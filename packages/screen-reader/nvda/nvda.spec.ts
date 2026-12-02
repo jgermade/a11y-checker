@@ -40,9 +40,11 @@ const isLost = (log: string[]) =>
  *   NVDA reaches the end marker without saying anything, that silence is the result
  *   (NVDA skips the element). NVDA sometimes starts in Chrome's toolbar ("Tab
  *   Search"); then the end marker is never reached, and the read is tried again.
- * - `focus`: Playwright moves the focus to the element, and the result is what NVDA
- *   announces for the focus change, as when a user tabs to it. Arrowing onto a form
- *   field switches NVDA to focus mode, where the arrows stop reading.
+ * - `focus`: NVDA presses Tab from the start link, and the result is what NVDA
+ *   announces for the new focus, as when a user tabs to the element. Arrowing onto a
+ *   form field switches NVDA to focus mode, where the arrows stop reading. (Guidepup
+ *   only captures speech that follows its own commands, so a focus moved by Playwright
+ *   records nothing.)
  */
 async function readCase(
   page: Page,
@@ -62,9 +64,16 @@ async function readCase(
         (phrase) => phrase.trim() !== '' && !phrase.includes(START) && !phrase.includes(END),
       );
     if (move === 'focus') {
-      await page.locator(speechCase.focus ?? speechCase.selector).focus();
-      await page.waitForTimeout(1500);
+      await nvda.perform(nvda.keyboardCommands.readNextFocusableItem);
+      await page.waitForTimeout(1000);
       log = await caseSpeech();
+      // Tab must have reached the case's element (or the one in `focus`).
+      const target = speechCase.focus ?? speechCase.selector;
+      const reached = await page.evaluate(
+        (selector) => document.activeElement?.matches(selector) ?? false,
+        target,
+      );
+      if (!reached) continue;
       if (log.length > 0 && !isLost(log)) return log;
       continue;
     }

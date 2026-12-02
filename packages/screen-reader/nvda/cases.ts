@@ -7,8 +7,8 @@ export interface SpeechCase {
   selector: string;
   /**
    * How NVDA reads the case: `line` (default) reads line by line (down arrow) from the
-   * start marker to the end marker; `focus` moves the focus to the element (or to
-   * `focus`) and records what NVDA announces, as when a user tabs to it. Form fields
+   * start marker to the end marker; `focus` presses Tab from the start marker (to the
+   * element, or to `focus`) and records what NVDA announces, as a user tabbing. Form fields
    * use `focus`: arrowing onto them switches NVDA to focus mode, where the arrows stop
    * reading.
    */

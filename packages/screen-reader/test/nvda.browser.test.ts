@@ -149,6 +149,16 @@ describe('announceNvda', () => {
     }
   });
 
+  it('is silent for images without a name, as real NVDA', () => {
+    render('<img id="noalt" src="data:,">');
+    expect(announceNvda(el('#noalt'))).toMatchObject({
+      role: 'img',
+      speech: '',
+      silent: true,
+      missingName: true,
+    });
+  });
+
   it('returns null for document-level elements', () => {
     expect(announceNvda(document.documentElement)).toBeNull();
     expect(announceNvda(document.body)).toBeNull();

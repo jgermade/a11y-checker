@@ -296,6 +296,12 @@ export function announceNvda(
   };
   if (!role || role === 'none' || role === 'presentation' || role === 'generic') return textOnly();
 
+  // NVDA skips images without a name in browse mode (checked against real NVDA: it
+  // says nothing for <img> without alt).
+  if ((role === 'img' || role === 'image') && !name) {
+    return { ...silent(language, role), missingName: true };
+  }
+
   const label = roleLabel(element, role, name, labels);
   if (!label && !name && !NAME_REQUIRED.has(role)) return textOnly();
   const parts: string[] = [];

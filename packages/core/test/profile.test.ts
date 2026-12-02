@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { affectsScreenReaders, isIssueInScope, resolveConfig } from '../src/index.js';
+import {
+  affectsScreenReaders,
+  formatAnnouncement,
+  isIssueInScope,
+  resolveConfig,
+} from '../src/index.js';
 import { makeIssue } from './helpers.js';
 
 describe('affectsScreenReaders', () => {
@@ -53,5 +58,21 @@ describe('profile nvda', () => {
     const included = resolveConfig({ profile: 'nvda', rules: { include: ['color-contrast'] } });
     const contrast = makeIssue({ ruleId: 'color-contrast', wcag: ['1.4.3'] });
     expect(isIssueInScope(contrast, included)).toBe(true);
+  });
+});
+
+describe('formatAnnouncement', () => {
+  const base = { reader: 'nvda' as const, role: 'img', name: '', speech: '' };
+  it('says when an element is skipped because it has no name', () => {
+    const skipped = { ...base, silent: true, missingName: true };
+    expect(formatAnnouncement({ ...skipped, language: 'en' })).toBe(
+      'NVDA: (not announced: no name)',
+    );
+    expect(formatAnnouncement({ ...skipped, language: 'es' })).toBe(
+      'NVDA: (no se anuncia: sin nombre)',
+    );
+    expect(formatAnnouncement({ ...base, silent: true, missingName: false, language: 'en' })).toBe(
+      'NVDA: (not announced)',
+    );
   });
 });
