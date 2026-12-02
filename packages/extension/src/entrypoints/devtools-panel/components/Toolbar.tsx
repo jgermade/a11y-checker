@@ -11,6 +11,7 @@ import {
   type GroupBy,
   type Settings,
 } from '../../../lib/settings.js';
+import { Select } from './Select.js';
 
 interface ToolbarProps {
   settings: Settings;
@@ -65,7 +66,7 @@ export function Toolbar(props: ToolbarProps) {
         </button>
         <label>
           Profile
-          <select
+          <Select
             value={settings.profile}
             onChange={(e) => {
               set({ profile: valueOf(e) as Settings['profile'] });
@@ -76,12 +77,12 @@ export function Toolbar(props: ToolbarProps) {
                 {label}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         {settings.profile === 'nvda' && (
           <label>
             NVDA language
-            <select
+            <Select
               value={settings.nvdaLanguage}
               onChange={(e) => {
                 set({ nvdaLanguage: valueOf(e) as Settings['nvdaLanguage'] });
@@ -92,7 +93,7 @@ export function Toolbar(props: ToolbarProps) {
                   {label}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
         )}
         <div role="group" aria-labelledby="export-label" class="export">
@@ -128,7 +129,7 @@ export function Toolbar(props: ToolbarProps) {
             <legend>Target</legend>
             <label>
               WCAG
-              <select
+              <Select
                 value={settings.wcagVersion}
                 onChange={(e) => {
                   set({ wcagVersion: valueOf(e) as Settings['wcagVersion'] });
@@ -139,11 +140,11 @@ export function Toolbar(props: ToolbarProps) {
                     {v}
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
             <label>
               Level
-              <select
+              <Select
                 value={settings.wcagLevel}
                 onChange={(e) => {
                   set({ wcagLevel: valueOf(e) as Settings['wcagLevel'] });
@@ -154,7 +155,7 @@ export function Toolbar(props: ToolbarProps) {
                     {l}
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
             <label>
               <input
@@ -214,7 +215,7 @@ export function Toolbar(props: ToolbarProps) {
 
           <label class="group-by">
             Group by
-            <select
+            <Select
               value={settings.groupBy}
               onChange={(e) => {
                 set({ groupBy: valueOf(e) as GroupBy });
@@ -225,7 +226,7 @@ export function Toolbar(props: ToolbarProps) {
                   {o.label}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
 
           {props.children}
