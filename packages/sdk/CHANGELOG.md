@@ -1,5 +1,15 @@
 # @a11y-checker/sdk
 
+## 0.2.4
+
+### Patch Changes
+
+- Maintenance release.
+- Updated dependencies
+  - @a11y-checker/core@0.2.4
+  - @a11y-checker/engine-axe@0.2.4
+  - @a11y-checker/screen-reader@0.2.4
+
 ## 0.2.3
 
 ### Patch Changes
