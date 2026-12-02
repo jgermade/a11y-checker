@@ -1,5 +1,11 @@
 # @a11y-checker/core
 
+## 0.2.2
+
+### Patch Changes
+
+- Maintenance release.
+
 ## 0.2.1
 
 ### Patch Changes

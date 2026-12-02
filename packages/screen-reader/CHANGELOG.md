@@ -1,5 +1,14 @@
 # @a11y-checker/screen-reader
 
+## 0.2.2
+
+### Patch Changes
+
+- Maintenance release.
+- Updated dependencies
+  - @a11y-checker/core@0.2.2
+  - @a11y-checker/engine-native@0.2.2
+
 ## 0.2.1
 
 ### Patch Changes

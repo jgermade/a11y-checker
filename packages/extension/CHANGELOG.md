@@ -1,5 +1,15 @@
 # @a11y-checker/extension
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies
+  - @a11y-checker/core@0.2.2
+  - @a11y-checker/engine-ibm@0.2.2
+  - @a11y-checker/engine-native@0.2.2
+  - @a11y-checker/sdk@0.2.2
+
 ## 0.2.1
 
 ### Patch Changes
