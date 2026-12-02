@@ -117,6 +117,34 @@ describe('browser extension', () => {
     await site.close();
   });
 
+  it('checks only the frames chosen in the frame picker', async () => {
+    const { site, tabId } = await openSite();
+    const panel = await openPanel(tabId);
+    const picker = panel.getByRole('group', { name: 'Frames' });
+    await expect.poll(() => picker.isVisible()).toBe(true);
+    expect(await picker.getByRole('radio', { name: 'All frames (4)' }).isChecked()).toBe(true);
+
+    await picker.getByRole('radio', { name: 'Only these frames' }).check();
+    const list = picker.getByRole('list', { name: 'Frames to check' });
+    expect(await list.getByRole('checkbox').count()).toBe(4);
+    // Keep only the cross-origin frame.
+    await list.getByRole('checkbox', { name: /^Top document: Test site/ }).uncheck();
+    await list.getByRole('checkbox', { name: /^Same origin/ }).uncheck();
+    await list.getByRole('checkbox', { name: /^Sandboxed/ }).uncheck();
+    await runCheck(panel);
+
+    expect(await panel.getByRole('status').first().textContent()).toMatch(
+      /^Check complete: 1 violation, \d+ to review in 1 selected frame/,
+    );
+    expect(await targets(panel)).toEqual(['#cross → #cross-img']);
+
+    // With no frame selected, nothing can be checked.
+    await list.getByRole('checkbox', { name: /^Cross origin/ }).uncheck();
+    expect(await panel.getByRole('button', { name: 'Check page' }).isDisabled()).toBe(true);
+    await panel.close();
+    await site.close();
+  });
+
   it('highlights a node in the page', async () => {
     const { site, tabId } = await openSite();
     const panel = await openPanel(tabId);

@@ -166,6 +166,32 @@ legend {
   font-weight: 600;
 }
 
+.frames {
+  margin-top: 0.5rem;
+}
+
+.frame-list {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frame-list li {
+  margin: 0.125rem 0;
+}
+
+.frame-url {
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.frame-hint {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+}
+
 .export {
   display: inline-flex;
   align-items: center;

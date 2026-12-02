@@ -14,6 +14,8 @@ interface ToolbarProps {
   settings: Settings;
   onSettingsChange: (settings: Settings) => void;
   running: boolean;
+  /** False when nothing can be checked (no frame selected). */
+  canRun: boolean;
   onRun: () => void;
   canExport: boolean;
   onExport: (format: ReportFormat) => void;
@@ -30,7 +32,12 @@ export function Toolbar(props: ToolbarProps) {
 
   return (
     <div class="toolbar">
-      <button type="button" class="primary" onClick={props.onRun} disabled={props.running}>
+      <button
+        type="button"
+        class="primary"
+        onClick={props.onRun}
+        disabled={props.running || !props.canRun}
+      >
         {props.running ? 'Checking…' : 'Check page'}
       </button>
 

@@ -2,9 +2,11 @@ import type { CheckResult, NodeTarget } from '@a11y-checker/core';
 import { useEffect, useState } from 'preact/hooks';
 import { browser } from 'wxt/browser';
 import { buildReport, type ReportFormat } from '../../lib/export.js';
+import type { PageFrame } from '../../lib/frames.js';
 import type {
   CheckResponse,
   FrameCoverage,
+  FramesResponse,
   HighlightResponse,
   Request,
 } from '../../lib/messages.js';
@@ -14,6 +16,7 @@ import {
   toCheckConfig,
   type Settings,
 } from '../../lib/settings.js';
+import { FramePicker } from './components/FramePicker.js';
 import { Results } from './components/Results.js';
 import { Toolbar } from './components/Toolbar.js';
 import type { PanelHost } from './host.js';
@@ -21,7 +24,14 @@ import type { PanelHost } from './host.js';
 type State =
   | { status: 'idle' }
   | { status: 'running' }
-  | { status: 'done'; result: CheckResult; frames: FrameCoverage; stale: boolean }
+  | {
+      status: 'done';
+      result: CheckResult;
+      frames: FrameCoverage;
+      stale: boolean;
+      /** Number of frames the results were limited to, or `null` for every frame. */
+      selectedFrames: number | null;
+    }
   | { status: 'error'; error: string };
 
 const SETTINGS_KEY = 'settings';
@@ -45,7 +55,11 @@ function statusMessage(state: State): string {
       if (state.result.config.outcomes.includes('incomplete')) {
         parts.push(`${incomplete} to review`);
       }
-      return `Check complete: ${parts.join(', ')} (${formatDuration(state.result.duration)}).`;
+      const scope =
+        state.selectedFrames === null
+          ? ''
+          : ` in ${state.selectedFrames} selected ${state.selectedFrames === 1 ? 'frame' : 'frames'}`;
+      return `Check complete: ${parts.join(', ')}${scope} (${formatDuration(state.result.duration)}).`;
     }
   }
 }
@@ -56,6 +70,28 @@ export function App({ host }: { host: PanelHost }) {
   // the meantime would be overwritten by the stored values when they arrive.
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [state, setState] = useState<State>({ status: 'idle' });
+  // Frames of the inspected page, and the selected ones (`null`: every frame).
+  const [frames, setFrames] = useState<PageFrame[]>([]);
+  const [selectedFrames, setSelectedFrames] = useState<string[] | null>(null);
+
+  const loadFrames = async () => {
+    if (host.tabId === null) return;
+    try {
+      const response = await send<FramesResponse>({ type: 'frames', tabId: host.tabId });
+      const list = response.ok ? response.frames : [];
+      setFrames(list);
+      // Keep the selected frames that are still there.
+      setSelectedFrames((current) =>
+        current === null ? null : current.filter((key) => list.some((f) => f.key === key)),
+      );
+    } catch {
+      setFrames([]);
+    }
+  };
+
+  useEffect(() => {
+    void loadFrames();
+  }, [host]);
 
   useEffect(() => {
     browser.storage.local
@@ -69,6 +105,11 @@ export function App({ host }: { host: PanelHost }) {
       });
     host.onNavigated(() => {
       setState((current) => (current.status === 'done' ? { ...current, stale: true } : current));
+      // A new page has other frames: go back to every frame.
+      setSelectedFrames(null);
+      setFrames([]);
+      // The new document may still be loading its frames.
+      setTimeout(() => void loadFrames(), 1000);
     });
   }, [host]);
 
@@ -86,10 +127,17 @@ export function App({ host }: { host: PanelHost }) {
         tabId: host.tabId,
         config: toCheckConfig(settings),
         engines: settings.engines,
+        frames: selectedFrames,
       });
       setState(
         response.ok
-          ? { status: 'done', result: response.result, frames: response.frames, stale: false }
+          ? {
+              status: 'done',
+              result: response.result,
+              frames: response.frames,
+              stale: false,
+              selectedFrames: selectedFrames === null ? null : selectedFrames.length,
+            }
           : { status: 'error', error: response.error },
       );
     } catch (error) {
@@ -142,9 +190,16 @@ export function App({ host }: { host: PanelHost }) {
           settings={settings}
           onSettingsChange={updateSettings}
           running={state.status === 'running'}
+          canRun={selectedFrames === null || selectedFrames.length > 0}
           onRun={() => void run()}
           canExport={done !== null}
           onExport={download}
+        />
+        <FramePicker
+          frames={frames}
+          selected={selectedFrames}
+          onChange={setSelectedFrames}
+          onRefresh={() => void loadFrames()}
         />
       </header>
       <main>

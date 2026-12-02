@@ -1,6 +1,13 @@
 import type { CheckConfig, CheckResult, NodeTarget } from '@a11y-checker/core';
 import { browser } from 'wxt/browser';
 import { ENGINES, type EngineId } from './engines.js';
+import {
+  filterResultByFrames,
+  frameKeysForPaths,
+  framePathOf,
+  listFrames,
+  type PageFrame,
+} from './frames.js';
 import { locateNode } from './locate.js';
 import type { FrameCoverage } from './messages.js';
 
@@ -72,15 +79,46 @@ async function runInPage(
 
 const SAME_ORIGIN = '<same_origin>';
 
+/** Lists the frames of a tab, for the frame picker (see `listFrames`). */
+export async function listTabFrames(tabId: number): Promise<PageFrame[]> {
+  const [top] = await browser.scripting.executeScript({
+    target: { tabId, frameIds: [0] },
+    func: listFrames,
+  });
+  return top?.result ?? [];
+}
+
+/** Keeps only the results of the selected frames (keys of `listFrames`). */
+async function keepFrames(
+  tabId: number,
+  result: CheckResult,
+  selected: readonly string[],
+): Promise<CheckResult> {
+  const paths = [
+    ...new Set(result.issues.flatMap((issue) => issue.nodes.map((n) => framePathOf(n.target)))),
+  ];
+  const [top] = await browser.scripting.executeScript({
+    target: { tabId, frameIds: [0] },
+    func: frameKeysForPaths,
+    args: [paths.map((path) => JSON.parse(path) as string[][])],
+  });
+  const keys = top?.result ?? [];
+  const keyOfPath = new Map(paths.map((path, i) => [path, keys[i] ?? null]));
+  return filterResultByFrames(result, selected, keyOfPath);
+}
+
 /**
  * Checks a tab: injects the engine into every frame that does not have it yet, lets
  * the frames of this tab exchange results across origins for the duration of the
  * check, runs the check from the top frame, and restores the same-origin default.
+ * With `selectedFrames`, only the results of those frames are kept: every frame is
+ * still checked, because axe-core needs to run in each frame.
  */
 export async function checkTab(
   tabId: number,
   config: CheckConfig,
   engines: readonly EngineId[],
+  selectedFrames: readonly string[] | null = null,
 ): Promise<{ result: CheckResult; frames: FrameCoverage }> {
   // Remove any highlight first, so it is not part of the check.
   await highlightInTab(tabId, null);
@@ -133,8 +171,9 @@ export async function checkTab(
     const outcome = topResult?.result;
     if (!outcome) throw new Error('The check did not return a result.');
     if ('error' in outcome) throw new Error(outcome.error);
+    const full = JSON.parse(outcome.json) as CheckResult;
     return {
-      result: JSON.parse(outcome.json) as CheckResult,
+      result: selectedFrames ? await keepFrames(tabId, full, selectedFrames) : full,
       frames: {
         total: 1 + frames.reduce((sum, f) => sum + f.childFrames, 0),
         // Frames with an opaque origin (e.g. sandboxed) get the engine injected, but

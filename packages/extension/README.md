@@ -7,6 +7,12 @@ A DevTools panel for Chrome and Firefox that checks the inspected page against W
 
 - **Check page**: checks the whole page, including shadow DOM and iframes, both
   same-origin and cross-origin.
+- **Frames**: when the page has iframes, the panel lists them (with nested same-origin
+  frames and frames inside shadow DOM) and can limit the results to the chosen ones:
+  _All frames_, or _Only these frames_ with a checkbox per frame. Every frame is still
+  checked, because axe-core needs to run in each one; only the results are filtered.
+  Frames nested inside a cross-origin frame cannot be listed: their results belong to
+  that frame.
 - **Results** are split into violations and items that need manual review. They can be
   grouped by impact, rule or WCAG criterion, and each one links to the WCAG criterion,
   the W3C ACT rules and the rule documentation.
