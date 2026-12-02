@@ -10,10 +10,12 @@
   --focus: #0b57d0;
   --notice-bg: #fef7e0;
   --notice-border: #b06000;
+  /* Severity scale: critical is filled, the others outlined, each in its own tone. */
   --critical: #a50e0e;
-  --serious: #b3261e;
+  --critical-fg: #ffffff;
+  --serious: #c5221f;
   --moderate: #8a4f00;
-  --minor: #3c4043;
+  --minor: #5f6368;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -29,10 +31,11 @@
     --focus: #8ab4f8;
     --notice-bg: #3c2f00;
     --notice-border: #fdd663;
-    --critical: #f6aea9;
-    --serious: #f6aea9;
+    --critical: #f28b82;
+    --critical-fg: #202124;
+    --serious: #fcad70;
     --moderate: #fdd663;
-    --minor: #dadce0;
+    --minor: #bdc1c6;
   }
 }
 
@@ -48,10 +51,11 @@
   --focus: #8ab4f8;
   --notice-bg: #3c2f00;
   --notice-border: #fdd663;
-  --critical: #f6aea9;
-  --serious: #f6aea9;
+  --critical: #f28b82;
+  --critical-fg: #202124;
+  --serious: #fcad70;
   --moderate: #fdd663;
-  --minor: #dadce0;
+  --minor: #bdc1c6;
 }
 
 * {
@@ -137,14 +141,66 @@ button.primary {
   font-weight: 600;
 }
 
-.toolbar {
+.toolbar-main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
 }
 
-.toolbar label {
+.settings {
+  margin-top: 0.375rem;
+}
+
+.settings > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-height: 24px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.settings > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings > summary::before {
+  content: '▸';
+  color: var(--muted);
+}
+
+.settings[open] > summary::before {
+  content: '▾';
+}
+
+.settings-title {
+  font-weight: 600;
+}
+
+.settings-summary {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+}
+
+.hint {
+  color: var(--muted);
+}
+
+.toolbar label,
+.settings-body label {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -166,6 +222,32 @@ legend {
   font-weight: 600;
 }
 
+.frames {
+  margin: 0;
+}
+
+.frame-list {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frame-list li {
+  margin: 0.125rem 0;
+}
+
+.frame-url {
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.frame-hint {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+}
+
 .export {
   display: inline-flex;
   align-items: center;
@@ -180,6 +262,12 @@ legend {
 .status {
   margin: 0.5rem 0;
   font-weight: 600;
+}
+
+.duration {
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 12px;
 }
 
 .notice {
@@ -202,10 +290,42 @@ ul.notice {
   list-style: none;
 }
 
-.summary li {
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.125rem 0.5rem;
+.summary-chip {
+  min-height: 28px;
+  border-color: currentColor;
+  background: var(--bg);
+}
+
+.summary-chip.impact-critical:not(:disabled) {
+  background: var(--critical);
+  border-color: var(--critical);
+  color: var(--critical-fg);
+}
+
+/* Disabled chips (no violations) stay readable, only quieter. */
+.summary-chip:disabled {
+  border-color: var(--border);
+  color: var(--muted);
+  opacity: 1;
+}
+
+.summary-chip[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px currentColor;
+}
+
+.summary-chip.impact-critical[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--critical);
+}
+
+.link-button {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 h2 {
@@ -233,8 +353,31 @@ h3 {
 }
 
 .issue summary {
-  padding: 0.25rem 0.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
   cursor: pointer;
+  list-style: none;
+}
+
+.issue summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The marker and the badge keep their column; the title wraps in its own. */
+.marker::before {
+  content: '▸';
+  color: var(--muted);
+}
+
+.issue details[open] > summary .marker::before {
+  content: '▾';
+}
+
+.issue-title {
+  flex: 1;
+  min-width: 0;
 }
 
 .issue-body {
@@ -244,15 +387,25 @@ h3 {
 
 .count {
   color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .badge {
   display: inline-block;
+  flex: none;
   border: 1px solid currentColor;
   border-radius: 3px;
   padding: 0 0.25rem;
   font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
+}
+
+.badge.impact-critical {
+  background: var(--critical);
+  border-color: var(--critical);
+  color: var(--critical-fg);
 }
 
 .impact-critical {
@@ -289,9 +442,23 @@ h3 {
   padding: 0.5rem 0;
 }
 
+.node-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
 .node-target {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.node-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
 .node-actions {
@@ -299,7 +466,6 @@ h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 0.5rem;
-  margin: 0.25rem 0;
 }
 
 .engines {
@@ -317,6 +483,7 @@ h3 {
 }
 
 .not-found {
+  margin: 0.25rem 0 0;
   color: var(--muted);
 }
 

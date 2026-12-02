@@ -3,6 +3,7 @@ import {
   formatTarget,
   SUCCESS_CRITERIA,
   type CheckResult,
+  type Impact,
   type Issue,
   type IssueNode,
   type NodeTarget,
@@ -28,6 +29,7 @@ const SECTIONS: readonly { outcome: Outcome; title: string }[] = [
 ];
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const IMPACTS: readonly Impact[] = ['critical', 'serious', 'moderate', 'minor'];
 const ENGINE_LIST = new Intl.ListFormat('en', { type: 'conjunction' });
 
 /** Issues reported by an engine, directly or as a merged duplicate. */
@@ -42,9 +44,14 @@ function reportedBy(issue: Issue, engine: string): boolean {
 export function Results(props: ResultsProps) {
   const { result } = props;
   const [engineFilter, setEngineFilter] = useState('all');
+  const [impactFilter, setImpactFilter] = useState<Impact | null>(null);
   const engines = result.engines.map((e) => e.id);
   const filter = engines.includes(engineFilter) ? engineFilter : 'all';
-  const visible = (issue: Issue) => filter === 'all' || reportedBy(issue, filter);
+  const counts = result.summary.violationsByImpact;
+  // A filter on an impact with no violations (after a new check) shows everything.
+  const impact = impactFilter && counts[impactFilter] > 0 ? impactFilter : null;
+  const visible = (issue: Issue) =>
+    (filter === 'all' || reportedBy(issue, filter)) && (impact === null || issue.impact === impact);
   return (
     <>
       {engines.length > 1 && (
@@ -68,13 +75,33 @@ export function Results(props: ResultsProps) {
         </p>
       )}
       <h2 class="visually-hidden">Summary</h2>
-      <ul class="summary">
-        {(['critical', 'serious', 'moderate', 'minor'] as const).map((impact) => (
-          <li key={impact} class={`impact-${impact}`}>
-            <strong>{result.summary.violationsByImpact[impact]}</strong> {impact}
-          </li>
+      <div class="summary" role="group" aria-label="Show only issues with this impact">
+        {IMPACTS.map((level) => (
+          <button
+            key={level}
+            type="button"
+            class={`summary-chip impact-${level}`}
+            aria-pressed={impact === level}
+            disabled={counts[level] === 0}
+            onClick={() => {
+              setImpactFilter(impact === level ? null : level);
+            }}
+          >
+            <strong>{counts[level]}</strong> {level}
+          </button>
         ))}
-      </ul>
+        {impact && (
+          <button
+            type="button"
+            class="link-button"
+            onClick={() => {
+              setImpactFilter(null);
+            }}
+          >
+            Show all impacts
+          </button>
+        )}
+      </div>
       {SECTIONS.filter(({ outcome }) => result.config.outcomes.includes(outcome)).map(
         ({ outcome, title }) => {
           const issues = result.issues.filter((i) => i.outcome === outcome && visible(i));
@@ -113,9 +140,13 @@ function IssueItem({ issue, ...props }: ResultsProps & { issue: Issue }) {
     <li class="issue">
       <details>
         <summary>
-          {issue.impact && <span class={`badge impact-${issue.impact}`}>{issue.impact}</span>}{' '}
-          <span class="issue-title">{issue.help}</span>{' '}
-          <span class="count">({plural(issue.nodes.length, 'element', 'elements')})</span>
+          <span class="marker" aria-hidden="true" />
+          {/* Grouped by impact, the group heading already says it. */}
+          {issue.impact && props.groupBy !== 'impact' && (
+            <span class={`badge impact-${issue.impact}`}>{issue.impact}</span>
+          )}
+          <span class="issue-title">{issue.help}</span>
+          <span class="count">{plural(issue.nodes.length, 'element', 'elements')}</span>
         </summary>
         <div class="issue-body">
           <p>{issue.description}</p>
@@ -210,30 +241,35 @@ function NodeItem({
 
   return (
     <li class="node">
-      <p class="node-target">
-        <code>{selector}</code>
-        {node.engines && node.engines.length > 1 && (
-          <span class="engines">
-            {' '}
-            (reported by {ENGINE_LIST.format(node.engines.map(engineLabel))})
-          </span>
-        )}
-      </p>
-      <div class="node-actions">
-        <button type="button" onClick={act(onHighlight)}>
-          Highlight<span class="visually-hidden"> {selector}</span>
-        </button>
-        {canInspect && (
-          <button type="button" onClick={act(onInspect)}>
-            Inspect<span class="visually-hidden"> {selector}</span>
+      <div class="node-head">
+        <span class="node-label" aria-hidden="true">
+          Element
+        </span>
+        <p class="node-target">
+          <code>{selector}</code>
+          {node.engines && node.engines.length > 1 && (
+            <span class="engines">
+              {' '}
+              (reported by {ENGINE_LIST.format(node.engines.map(engineLabel))})
+            </span>
+          )}
+        </p>
+        <div class="node-actions">
+          <button type="button" onClick={act(onHighlight)}>
+            Highlight<span class="visually-hidden"> {selector}</span>
           </button>
-        )}
-        {notFound && (
-          <span role="status" class="not-found">
-            Element not found. The page may have changed.
-          </span>
-        )}
+          {canInspect && (
+            <button type="button" onClick={act(onInspect)}>
+              Inspect<span class="visually-hidden"> {selector}</span>
+            </button>
+          )}
+        </div>
       </div>
+      {notFound && (
+        <p role="status" class="not-found">
+          Element not found. The page may have changed.
+        </p>
+      )}
       <pre>
         <code>{node.html}</code>
       </pre>

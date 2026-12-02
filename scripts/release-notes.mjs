@@ -60,6 +60,26 @@ for (const dir of readdirSync(packagesDir).sort()) {
 const lines = [...changes].map(
   ([text, packages]) => `- ${text}\n\n  _${packages.map((name) => `\`${name}\``).join(', ')}_`,
 );
-console.log(
-  lines.length > 0 ? lines.join('\n\n') : `Release ${version}. See the package changelogs.`,
-);
+
+// The browser extension is not on npm, so it gets its own section with the files.
+const extension = `## Browser extension
+
+Download the extension for your browser from the files below:
+
+- **Chrome** (and Edge, Brave…): \`a11y-checker-extension-${version}-chrome.zip\`. Unzip it,
+  open \`chrome://extensions\`, enable _Developer mode_, choose _Load unpacked_ and select
+  the unzipped folder.
+- **Firefox**: \`a11y-checker-extension-${version}-firefox.zip\`. Open
+  \`about:debugging#/runtime/this-firefox\`, choose _Load Temporary Add-on_ and select
+  the zip.
+- \`a11y-checker-extension-${version}-sources.zip\` is the source archive that Firefox
+  Add-ons (AMO) asks for.
+
+Then open DevTools on any page and select the **a11y-checker** panel.
+
+The npm packages are also attached as tarballs (\`a11y-checker-<package>-${version}.tgz\`),
+with the standalone browser bundles (\`*.iife.js\`).`;
+
+const changelog =
+  lines.length > 0 ? lines.join('\n\n') : `Release ${version}. See the package changelogs.`;
+console.log(`${extension}\n\n## Changes\n\n${changelog}`);

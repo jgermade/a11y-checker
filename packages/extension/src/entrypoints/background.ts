@@ -1,19 +1,28 @@
 import { browser } from 'wxt/browser';
 import { defineBackground } from 'wxt/utils/define-background';
-import { checkTab, highlightInTab } from '../lib/check-tab.js';
+import { checkTab, highlightInTab, listTabFrames } from '../lib/check-tab.js';
 import {
   isRequest,
   type CheckResponse,
+  type FramesResponse,
   type HighlightResponse,
   type Request,
 } from '../lib/messages.js';
 
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
-async function handle(request: Request): Promise<CheckResponse | HighlightResponse> {
+async function handle(
+  request: Request,
+): Promise<CheckResponse | HighlightResponse | FramesResponse> {
   try {
     if (request.type === 'check') {
-      return { ok: true, ...(await checkTab(request.tabId, request.config, request.engines)) };
+      return {
+        ok: true,
+        ...(await checkTab(request.tabId, request.config, request.engines, request.frames)),
+      };
+    }
+    if (request.type === 'frames') {
+      return { ok: true, frames: await listTabFrames(request.tabId) };
     }
     return { ok: true, found: await highlightInTab(request.tabId, request.target) };
   } catch (error) {

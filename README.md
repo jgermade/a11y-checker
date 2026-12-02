@@ -82,11 +82,12 @@ bump: `patch`, `minor` or `major`. The workflow:
 2. Calls `.github/workflows/build.yml` on the release commit to test and build it.
 3. Fast-forwards `main` to the "Release vX.Y.Z" commit, publishes the built packages to
    npm and pushes the version tags.
-4. Creates the GitHub release `vX.Y.Z`. Its notes are the changelog entries of that
-   version (`scripts/release-notes.mjs`). Its files are the browser extension zips
-   (Chrome, Firefox and the sources archive for AMO), the npm tarball of every package
-   and the standalone IIFE bundles of the SDK and the engines
-   (`scripts/release-assets.mjs`).
+4. Creates the GitHub release `vX.Y.Z`. Its notes start with how to install the
+   browser extension, followed by the changelog entries of that version
+   (`scripts/release-notes.mjs`). Its files are the browser extension zips
+   (`a11y-checker-extension-X.Y.Z-chrome.zip`, `-firefox.zip` and the `-sources.zip`
+   archive for AMO), the npm tarball of every package and the standalone IIFE bundles
+   of the SDK and the engines (`scripts/release-assets.mjs`).
 
 `build.yml` also runs on every push, as the regular CI.
 
