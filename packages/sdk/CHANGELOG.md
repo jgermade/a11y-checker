@@ -1,5 +1,13 @@
 # @a11y-checker/sdk
 
+## 0.2.3
+
+### Patch Changes
+
+- @a11y-checker/core@0.2.3
+  - @a11y-checker/engine-axe@0.2.3
+  - @a11y-checker/screen-reader@0.2.3
+
 ## 0.2.2
 
 ### Patch Changes

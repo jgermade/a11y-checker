@@ -1,5 +1,16 @@
 # @a11y-checker/extension
 
+## 0.2.3
+
+### Patch Changes
+
+- 37775e9: Frame picker in the DevTools panel: when the page has iframes, choose to check _All frames_ or _Only these frames_ (top document, nested same-origin frames and frames inside shadow DOM, each with a checkbox). Results, the summary and exported reports only include the chosen frames.
+- 37775e9: Panel redesign for more room and clearer priorities: a compact header (Check page, profile, export) with the other settings in a collapsible Settings section and a one-line summary; a distinct severity scale (critical filled, serious, moderate and minor outlined in their own tones, also in dark mode); impact counters that filter the results; issue rows with the title in its own column and the element count on the right, without the impact badge when grouped by impact; and each element's selector and actions on one row.
+- @a11y-checker/core@0.2.3
+  - @a11y-checker/engine-ibm@0.2.3
+  - @a11y-checker/engine-native@0.2.3
+  - @a11y-checker/sdk@0.2.3
+
 ## 0.2.2
 
 ### Patch Changes
