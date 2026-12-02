@@ -54,6 +54,11 @@ async function readCase(
   const move = speechCase.move ?? 'line';
   let log: string[] = [];
   for (let attempt = 0; attempt < 2; attempt++) {
+    // A focused field from an earlier attempt would take navigateToWebContent()'s
+    // Ctrl+Home (it moved a range input to its minimum).
+    await page.evaluate(() => {
+      (document.activeElement as HTMLElement | null)?.blur();
+    });
     await nvda.navigateToWebContent();
     // Put the system focus on the start link, so NVDA reads the page in browse mode.
     await page.locator('#start').focus();
@@ -64,7 +69,9 @@ async function readCase(
         (phrase) => phrase.trim() !== '' && !phrase.includes(START) && !phrase.includes(END),
       );
     if (move === 'focus') {
-      await nvda.perform(nvda.keyboardCommands.readNextFocusableItem);
+      // capture: true keeps every phrase: NVDA announces the group first ("Size,
+      // grouping") and then the element ("radio button, checked, Small").
+      await nvda.perform(nvda.keyboardCommands.readNextFocusableItem, { capture: true });
       await page.waitForTimeout(1000);
       log = await caseSpeech();
       // Tab must have reached the case's element (or the one in `focus`).
