@@ -9,74 +9,68 @@ interface FramePickerProps {
   onRefresh: () => void;
 }
 
-const checkedOf = (event: Event) => (event.currentTarget as HTMLInputElement).checked;
+/** Option text: indented by depth (no-break spaces), with the top document named. */
+function optionText(frame: PageFrame): string {
+  const indent = '\u00a0\u00a0\u00a0'.repeat(frame.depth);
+  const label = frame.depth === 0 ? `Top document: ${frame.label}` : frame.label;
+  return `${indent}${label}${frame.crossOrigin ? ' (other origin)' : ''}`;
+}
 
-/** Chooses which frames of the page the check reports. Hidden when there are none. */
+/**
+ * Chooses which frames of the page the check reports, in a multiple select: every
+ * frame is selected by default. Hidden when the page has no frames.
+ */
 export function FramePicker({ frames, selected, onChange, onRefresh }: FramePickerProps) {
   if (frames.length < 2) return null;
-  const only = selected !== null;
+  const isSelected = (key: string) => selected === null || selected.includes(key);
+  const count = selected === null ? frames.length : selected.length;
 
   return (
-    <fieldset class="frames">
-      <legend>Frames</legend>
-      <label>
-        <input
-          type="radio"
-          name="frame-scope"
-          checked={!only}
-          onChange={() => {
+    <div class="frames">
+      <label for="frame-select" class="frames-label">
+        Frames
+      </label>
+      <select
+        id="frame-select"
+        multiple
+        size={Math.min(frames.length, 6)}
+        aria-describedby="frame-help"
+        onChange={(event) => {
+          const keys = Array.from(event.currentTarget.selectedOptions, (option) => option.value);
+          // Every frame selected is the same as no restriction.
+          onChange(keys.length === frames.length ? null : keys);
+        }}
+      >
+        {frames.map((frame) => (
+          <option
+            key={frame.key}
+            value={frame.key}
+            selected={isSelected(frame.key)}
+            title={frame.url}
+          >
+            {optionText(frame)}
+          </option>
+        ))}
+      </select>
+      <p id="frame-help" class="hint">
+        {count === 0
+          ? 'Select at least one frame to run a check.'
+          : `${count} of ${frames.length} selected. Ctrl or ⌘ + click to choose several.`}
+      </p>
+      <div class="frames-actions">
+        <button
+          type="button"
+          disabled={selected === null}
+          onClick={() => {
             onChange(null);
           }}
-        />
-        All frames ({frames.length})
-      </label>
-      <label>
-        <input
-          type="radio"
-          name="frame-scope"
-          checked={only}
-          onChange={() => {
-            onChange(frames.map((frame) => frame.key));
-          }}
-        />
-        Only these frames
-      </label>
-      <button type="button" onClick={onRefresh}>
-        Refresh frame list
-      </button>
-      {only && (
-        <ul class="frame-list" aria-label="Frames to check">
-          {frames.map((frame) => (
-            <li key={frame.key} style={{ paddingInlineStart: `${frame.depth * 1.25}rem` }}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={selected.includes(frame.key)}
-                  onChange={(event) => {
-                    const on = checkedOf(event);
-                    // Keep the list order (top document first).
-                    onChange(
-                      frames
-                        .map((f) => f.key)
-                        .filter((key) => (key === frame.key ? on : selected.includes(key))),
-                    );
-                  }}
-                />
-                {frame.depth === 0 ? `Top document: ${frame.label}` : frame.label}
-                <span class="frame-url">
-                  {frame.crossOrigin ? ' · other origin' : ''}
-                  {frame.url && frame.url !== frame.label ? ` · ${frame.url}` : ''}
-                </span>
-              </label>
-            </li>
-          ))}
-        </ul>
-      )}
-      {only && selected.length === 0 && (
-        <p class="frame-hint" role="status">
-          Select at least one frame to run a check.
-        </p>
-      )}
-    </fieldset>
+        >
+          Select all frames
+        </button>
+        <button type="button" onClick={onRefresh}>
+          Refresh frame list
+        </button>
+      </div>
+    </div>
   );
 }

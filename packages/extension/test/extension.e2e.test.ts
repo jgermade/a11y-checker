@@ -129,17 +129,15 @@ describe('browser extension', () => {
     const { site, tabId } = await openSite();
     const panel = await openPanel(tabId);
     await openSettings(panel);
-    const picker = panel.getByRole('group', { name: 'Frames' });
+    const picker = panel.getByRole('listbox', { name: 'Frames' });
     await expect.poll(() => picker.isVisible()).toBe(true);
-    expect(await picker.getByRole('radio', { name: 'All frames (4)' }).isChecked()).toBe(true);
+    // Every frame is selected by default.
+    expect(await picker.locator('option').count()).toBe(4);
+    expect(await picker.evaluate((s) => (s as HTMLSelectElement).selectedOptions.length)).toBe(4);
 
-    await picker.getByRole('radio', { name: 'Only these frames' }).check();
-    const list = picker.getByRole('list', { name: 'Frames to check' });
-    expect(await list.getByRole('checkbox').count()).toBe(4);
     // Keep only the cross-origin frame.
-    await list.getByRole('checkbox', { name: /^Top document: Test site/ }).uncheck();
-    await list.getByRole('checkbox', { name: /^Same origin/ }).uncheck();
-    await list.getByRole('checkbox', { name: /^Sandboxed/ }).uncheck();
+    const cross = await picker.locator('option', { hasText: 'Cross origin' }).getAttribute('value');
+    await picker.selectOption([cross ?? '']);
     await runCheck(panel);
 
     expect(await panel.getByRole('status').first().textContent()).toMatch(
@@ -148,7 +146,7 @@ describe('browser extension', () => {
     expect(await targets(panel)).toEqual(['#cross → #cross-img']);
 
     // With no frame selected, nothing can be checked.
-    await list.getByRole('checkbox', { name: /^Cross origin/ }).uncheck();
+    await picker.selectOption([]);
     expect(await panel.getByRole('button', { name: 'Check page' }).isDisabled()).toBe(true);
     await panel.close();
     await site.close();

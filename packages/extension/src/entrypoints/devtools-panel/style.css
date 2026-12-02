@@ -13,9 +13,11 @@
   /* Severity scale: critical is filled, the others outlined, each in its own tone. */
   --critical: #a50e0e;
   --critical-fg: #ffffff;
-  --serious: #c5221f;
+  --serious: #b93c05;
   --moderate: #8a4f00;
   --minor: #5f6368;
+  /* Selectors and HTML of the checked page. */
+  --code: #8430ce;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,6 +38,7 @@
     --serious: #fcad70;
     --moderate: #fdd663;
     --minor: #bdc1c6;
+    --code: #d7aefb;
   }
 }
 
@@ -56,6 +59,7 @@
   --serious: #fcad70;
   --moderate: #fdd663;
   --minor: #bdc1c6;
+  --code: #d7aefb;
 }
 
 * {
@@ -79,6 +83,7 @@ header {
   top: 0;
   z-index: 1;
   background: var(--surface);
+  border-top: 3px solid var(--accent);
   border-bottom: 1px solid var(--border);
   padding: 0.5rem 0.75rem;
 }
@@ -223,29 +228,103 @@ legend {
 }
 
 .frames {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.frames-label {
+  font-weight: 600;
+}
+
+#frame-select {
+  width: min(32rem, 100%);
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+#frame-select option {
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+}
+
+#frame-select option:checked {
+  background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+  color: var(--fg);
+}
+
+.frames .hint {
   margin: 0;
 }
 
-.frame-list {
-  flex-basis: 100%;
-  margin: 0;
+.frames-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Customizable select (where supported): the panel's own button and picker. */
+.select,
+.select::picker(select) {
+  appearance: base-select;
+}
+
+.select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 26px;
+  padding: 0.125rem 0.375rem 0.125rem 0.5rem;
+  border-radius: 6px;
+}
+
+.select:hover {
+  border-color: var(--accent);
+}
+
+.select > .select-button {
+  min-height: 0;
   padding: 0;
-  list-style: none;
+  border: 0;
+  background: none;
+  color: inherit;
 }
 
-.frame-list li {
-  margin: 0.125rem 0;
+.select::picker-icon {
+  color: var(--accent);
+  transition: rotate 0.15s;
 }
 
-.frame-url {
-  color: var(--muted);
-  word-break: break-all;
+.select:open::picker-icon {
+  rotate: 180deg;
 }
 
-.frame-hint {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--muted);
+.select::picker(select) {
+  margin-top: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+}
+
+.select option {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.select option:hover,
+.select option:focus-visible {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+
+.select option:checked {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.select option::checkmark {
+  color: var(--accent);
 }
 
 .export {
@@ -346,10 +425,52 @@ h3 {
   list-style: none;
 }
 
+.group-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.group-heading[class*='impact-']::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
 .issue {
   border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
   border-radius: 4px;
   margin: 0.25rem 0;
+}
+
+/* A stripe in the impact's color, and a light tint of it on the row. */
+.issue-critical {
+  border-left-color: var(--critical);
+}
+.issue-serious {
+  border-left-color: var(--serious);
+}
+.issue-moderate {
+  border-left-color: var(--moderate);
+}
+.issue-minor {
+  border-left-color: var(--minor);
+}
+
+.issue-critical > details > summary {
+  background: color-mix(in srgb, var(--critical) 7%, var(--bg));
+}
+.issue-serious > details > summary {
+  background: color-mix(in srgb, var(--serious) 7%, var(--bg));
+}
+.issue-moderate > details > summary {
+  background: color-mix(in srgb, var(--moderate) 7%, var(--bg));
+}
+.issue-minor > details > summary {
+  background: color-mix(in srgb, var(--minor) 7%, var(--bg));
 }
 
 .issue summary {
@@ -432,6 +553,12 @@ h3 {
   font-weight: 600;
 }
 
+.rule-id {
+  padding: 0 0.25rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+
 .meta dd {
   margin: 0;
   overflow-wrap: anywhere;
@@ -452,6 +579,24 @@ h3 {
 .node-target {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.node-target code {
+  color: var(--code);
+  font-weight: 600;
+}
+
+.node-action {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--bg));
+  color: var(--accent);
+}
+
+.node-action:hover {
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+
+.node pre {
+  border-left: 3px solid var(--code);
 }
 
 .node-label {
