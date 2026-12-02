@@ -1,0 +1,62 @@
+name: NVDA
+
+# Optional, manual check of the NVDA speech model against real NVDA.
+# Runs NVDA with Chrome on Windows (through Guidepup), in English and in Spanish,
+# reads each case in packages/screen-reader/nvda/cases.ts, and compares what NVDA
+# says with announceNvda() in the same language. Differences are reported in the job summary; they do not fail the
+# run. Start it from the Actions tab ("Run workflow").
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nvda:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [en, es]
+    name: NVDA (${{ matrix.language }})
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install and configure NVDA for automation
+        run: npx --yes @guidepup/setup@0.29.3 setup --ci
+
+      # The version of NVDA comes from the installed @guidepup/guidepup.
+      - name: Download NVDA
+        working-directory: packages/screen-reader
+        run: npx --yes @guidepup/setup@0.29.3 install nvda
+
+      - name: Build the SDK bundle (it includes announceNvda)
+        run: pnpm --filter "@a11y-checker/sdk..." build
+
+      - name: Compare NVDA's speech with announceNvda()
+        run: pnpm --filter @a11y-checker/screen-reader nvda
+        env:
+          NVDA_LANGUAGE: ${{ matrix.language }}
+
+      - name: Write the comparison to the job summary
+        if: always()
+        shell: bash
+        run: node packages/screen-reader/nvda/report.mjs ${{ matrix.language }} >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nvda-speech-${{ matrix.language }}
+          path: packages/screen-reader/nvda/results/${{ matrix.language }}/
+          if-no-files-found: warn

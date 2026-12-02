@@ -5,6 +5,7 @@ import {
   isHtmlElement,
   isIncludedInAccessibilityTree,
   isProgrammaticallyHidden,
+  isSvgElement,
   semanticRole,
 } from '../a11y.js';
 import { actUrl, defineRule, failed, passed, type NativeRule } from '../rule.js';
@@ -151,4 +152,106 @@ export const iframeName: NativeRule = defineRule({
     }
   },
   expectation: (target) => named(target, 'iframe'),
+});
+
+export const menuitemName: NativeRule = defineRule({
+  id: 'menuitem-name',
+  actRuleIds: ['m6b1q3'],
+  wcag: ['4.1.2'],
+  impact: 'serious',
+  description: 'Menu items have a non-empty accessible name.',
+  help: 'Give menu items a text label, or an aria-label when they only show an icon',
+  helpUrl: actUrl('m6b1q3'),
+  *applicability({ document }) {
+    for (const element of composedElements(document)) {
+      if (!isHtmlElement(element)) continue;
+      if (semanticRole(element) === 'menuitem' && isIncludedInAccessibilityTree(element)) {
+        yield element;
+      }
+    }
+  },
+  expectation: (target) => named(target, 'menu item'),
+});
+
+const SVG_NAMED_ROLES = new Set(['img', 'graphics-document', 'graphics-symbol']);
+
+/** The name of an SVG element: aria-labelledby or aria-label, or its <title> child. */
+function svgName(element: Element): string {
+  const hasAria = ['aria-labelledby', 'aria-label'].some(
+    (name) => (element.getAttribute(name) ?? '').trim() !== '',
+  );
+  if (hasAria) {
+    const name = accessibleName(element);
+    if (name) return name;
+  }
+  for (const child of element.children) {
+    if (child.localName === 'title') return child.textContent.replace(/\s+/g, ' ').trim();
+  }
+  return '';
+}
+
+export const svgImgName: NativeRule = defineRule({
+  id: 'svg-img-name',
+  actRuleIds: ['7d6734'],
+  wcag: ['1.1.1'],
+  impact: 'serious',
+  description: 'SVG elements with an image role have a non-empty accessible name.',
+  help: 'Give SVG images a <title> child or an aria-label',
+  helpUrl: actUrl('7d6734'),
+  *applicability({ document }) {
+    for (const element of composedElements(document)) {
+      if (!isSvgElement(element)) continue;
+      const role = (element.getAttribute('role') ?? '').trim().toLowerCase().split(/\s+/)[0] ?? '';
+      if (SVG_NAMED_ROLES.has(role) && isIncludedInAccessibilityTree(element)) yield element;
+    }
+  },
+  expectation(target) {
+    const name = svgName(target);
+    return name
+      ? passed(`The SVG element has the accessible name "${name}".`)
+      : failed('The SVG element has no accessible name (no <title> child or aria-label).');
+  },
+});
+
+/** File extensions of images, audio and video, for objects without a type attribute. */
+const MEDIA_EXTENSION =
+  /\.(apng|avif|bmp|gif|ico|jpe?g|png|svg|webp|aac|flac|m4a|mp3|oga|ogg|opus|wav|weba|m4v|mov|mp4|mpe?g|ogv|webm)(?:[?#]|$)/i;
+
+/** An object that renders an image, audio or video. */
+function rendersNonTextContent(object: Element): boolean {
+  const type = (object.getAttribute('type') ?? '').trim().toLowerCase();
+  if (type) return /^(image|audio|video)\//.test(type);
+  return MEDIA_EXTENSION.test((object.getAttribute('data') ?? '').trim());
+}
+
+export const objectAlt: NativeRule = defineRule({
+  id: 'object-alt',
+  actRuleIds: ['8fc3b6'],
+  wcag: ['1.1.1'],
+  impact: 'serious',
+  description:
+    'Object elements that show an image, audio or video have a non-empty accessible name.',
+  help: 'Give the object a title, aria-label or aria-labelledby that describes it',
+  helpUrl: actUrl('8fc3b6'),
+  *applicability({ document }) {
+    for (const element of composedElements(document)) {
+      if (element.localName !== 'object' || !isHtmlElement(element)) continue;
+      if (element.hasAttribute('role')) continue;
+      if (rendersNonTextContent(element) && isIncludedInAccessibilityTree(element)) {
+        yield element;
+      }
+    }
+  },
+  expectation(target) {
+    // Fallback content is not shown when the object renders, so it does not name it.
+    const hasAria = ['aria-labelledby', 'aria-label'].some(
+      (name) => (target.getAttribute(name) ?? '').trim() !== '',
+    );
+    const name =
+      (hasAria ? accessibleName(target) : '') ||
+      (target.getAttribute('title') ?? '').replace(/\s+/g, ' ').trim();
+    return name
+      ? passed(`The object has the accessible name "${name}".`)
+      : failed('The object has no accessible name (no title, aria-label or aria-labelledby).');
+  },
 });

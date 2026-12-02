@@ -3,14 +3,39 @@ import { ariaHiddenFocus, roleValid } from './aria.js';
 import { ariaAllowedAttr, ariaRequiredAttr, ariaValidAttrValue } from './aria-attributes.js';
 import { autocompleteValid, headingName } from './content.js';
 import { colorContrast, colorContrastEnhanced } from './contrast.js';
+import { frameFocusableContent } from './frames.js';
 import { labelInName } from './label-in-name.js';
 import { metaRefresh, metaRefreshNoException, metaViewport } from './meta.js';
-import { buttonName, formFieldName, iframeName, imageName, linkName } from './names.js';
-import { tdHeadersAttr } from './tables.js';
+import {
+  buttonName,
+  formFieldName,
+  iframeName,
+  imageName,
+  linkName,
+  menuitemName,
+  objectAlt,
+  svgImgName,
+} from './names.js';
+import {
+  ariaRequiredChildren,
+  ariaRequiredParent,
+  nestedInteractive,
+  presentationRoleConflict,
+} from './structure.js';
+import { tdHeadersAttr, thHasDataCells } from './tables.js';
 import { documentTitle, elementLangValid, htmlHasLang, htmlLangValid } from './page.js';
 
 export {
   ariaAllowedAttr,
+  ariaRequiredChildren,
+  ariaRequiredParent,
+  frameFocusableContent,
+  menuitemName,
+  nestedInteractive,
+  objectAlt,
+  presentationRoleConflict,
+  svgImgName,
+  thHasDataCells,
   ariaHiddenFocus,
   ariaRequiredAttr,
   ariaValidAttrValue,
@@ -60,4 +85,13 @@ export const RULES: readonly NativeRule[] = [
   tdHeadersAttr,
   colorContrast,
   colorContrastEnhanced,
+  ariaRequiredParent,
+  ariaRequiredChildren,
+  menuitemName,
+  svgImgName,
+  objectAlt,
+  presentationRoleConflict,
+  nestedInteractive,
+  thHasDataCells,
+  frameFocusableContent,
 ];

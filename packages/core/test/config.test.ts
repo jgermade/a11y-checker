@@ -10,8 +10,18 @@ describe('resolveConfig', () => {
       exclude: [],
       outcomes: ['violation', 'incomplete'],
       bestPractices: false,
+      profile: null,
+      nvdaLanguage: 'en',
       dedupe: true,
     });
+  });
+
+  it('turns best practices on by default with a profile', () => {
+    expect(resolveConfig({ profile: 'nvda' })).toMatchObject({
+      profile: 'nvda',
+      bestPractices: true,
+    });
+    expect(resolveConfig({ profile: 'nvda', bestPractices: false }).bestPractices).toBe(false);
   });
 
   it('keeps valid values and removes duplicates', () => {
@@ -38,6 +48,8 @@ describe('resolveConfig', () => {
     [{ rules: { exclude: [''] } }, 'rules.exclude must be an array of non-empty strings'],
     [{ bestPractices: 'yes' }, 'bestPractices must be a boolean'],
     [{ dedupe: 1 }, 'dedupe must be a boolean'],
+    [{ profile: 'jaws' }, "profile must be one of 'nvda'"],
+    [{ nvdaLanguage: 'fr' }, "nvdaLanguage must be one of 'en', 'es'"],
   ])('rejects %j', (input, message) => {
     expect(() => resolveConfig(input as unknown as CheckConfig)).toThrow(ConfigError);
     expect(() => resolveConfig(input as unknown as CheckConfig)).toThrow(message);

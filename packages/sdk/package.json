@@ -48,7 +48,8 @@
   },
   "dependencies": {
     "@a11y-checker/core": "workspace:^",
-    "@a11y-checker/engine-axe": "workspace:^"
+    "@a11y-checker/engine-axe": "workspace:^",
+    "@a11y-checker/screen-reader": "workspace:^"
   },
   "repository": {
     "type": "git",

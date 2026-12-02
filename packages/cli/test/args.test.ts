@@ -94,7 +94,22 @@ describe('parseCliArgs', () => {
     });
   });
 
+  it('passes the profile and leaves best practices to it', () => {
+    const options = parseCliArgs(['--profile', 'nvda', 'a.test']);
+    expect(options.profile).toBe('nvda');
+    const config = toCheckConfig(options);
+    expect(config.profile).toBe('nvda');
+    expect(config).not.toHaveProperty('bestPractices');
+  });
+
+  it('passes the language of the NVDA announcements', () => {
+    const options = parseCliArgs(['--profile', 'nvda', '--nvda-language', 'es', 'a.test']);
+    expect(toCheckConfig(options)).toMatchObject({ profile: 'nvda', nvdaLanguage: 'es' });
+  });
+
   it.each([
+    [['--nvda-language', 'fr'], '--nvda-language must be one of: en, es (got "fr")'],
+    [['--profile', 'jaws'], '--profile must be one of: nvda (got "jaws")'],
     [['--wcag', '3.0'], '--wcag must be one of: 2.0, 2.1, 2.2 (got "3.0")'],
     [['--engines', 'pa11y'], '--engines must be one of: axe, ibm, native'],
     [['--engines', ','], '--engines needs at least one engine'],

@@ -10,6 +10,7 @@ import {
   type RunOptions,
 } from '@a11y-checker/core';
 import { createAxeEngine } from '@a11y-checker/engine-axe';
+import { announceNvda } from '@a11y-checker/screen-reader';
 
 export interface CheckOptions extends CheckConfig {
   /** Engines to run. Default: axe-core. */
@@ -50,7 +51,11 @@ export function createChecker(options: CheckOptions = {}): Checker {
   return {
     engines: engines.map(({ id, version }) => ({ id, version })),
     check(overrides = {}) {
-      const run: RunOptions = { engines, config: mergeConfig(config, overrides) };
+      const run: RunOptions = {
+        engines,
+        config: mergeConfig(config, overrides),
+        announce: announceNvda,
+      };
       if (doc) run.document = doc;
       return runCheck(run);
     },

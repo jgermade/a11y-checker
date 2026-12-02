@@ -1,4 +1,5 @@
 import {
+  formatAnnouncement,
   formatTarget,
   IMPACTS,
   type CheckResult,
@@ -54,6 +55,7 @@ export function formatIssues(issues: readonly Issue[], options: TextReportOption
       ];
       const nodes = issue.nodes.slice(0, maxNodes).map((node) => {
         const parts = [`    • ${formatTarget(node.target)}`, `      ${truncate(node.html, 120)}`];
+        if (node.screenReader) parts.push(`      ${formatAnnouncement(node.screenReader)}`);
         if (node.message) parts.push(indent(node.message, '      '));
         return parts.join('\n');
       });
@@ -74,7 +76,9 @@ export function toText(result: CheckResult, options: TextReportOptions = {}): st
   const engines = result.engines.map((e) => `${e.id} ${e.version}`).join(', ');
   const header = [
     `Accessibility check of ${result.url}`,
-    `WCAG ${result.config.wcag.version} ${result.config.wcag.level} · ${engines}`,
+    `WCAG ${result.config.wcag.version} ${result.config.wcag.level}${
+      result.config.profile ? ` · profile ${result.config.profile}` : ''
+    } · ${engines}`,
     `${outcomes.violation} ${outcomes.violation === 1 ? 'violation' : 'violations'}${
       impacts ? ` (${impacts})` : ''
     }, ${outcomes.incomplete} to review`,

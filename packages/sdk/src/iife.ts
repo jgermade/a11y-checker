@@ -1,6 +1,7 @@
 // Entry point of the self-contained IIFE bundle (`window.A11yChecker`).
 export {
   allowFrameOrigins,
+  announceNvda,
   ALL_ORIGINS,
   check,
   createAxeEngine,
