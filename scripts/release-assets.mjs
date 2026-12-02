@@ -1,11 +1,21 @@
 // Collects the files attached to a GitHub release into a directory:
+// - the browser extension zips, already in the directory (from build.yml), renamed
+//   so the extension is recognizable: a11y-checker-0.3.0-chrome.zip →
+//   a11y-checker-extension-0.3.0-chrome.zip (also firefox and sources);
 // - the npm tarball of every public package (`pnpm pack`, as published);
 // - the standalone browser bundles (IIFE) of the SDK and the engines.
 // The packages must be built first (their dist/ folders are packed).
 //
 // Usage: node scripts/release-assets.mjs <output-dir>
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+} from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const out = process.argv[2];
@@ -17,6 +27,18 @@ const outDir = resolve(out);
 mkdirSync(outDir, { recursive: true });
 
 const packagesDir = resolve('packages');
+
+// WXT names the zips after the extension's name ("a11y-checker"), like the SDK bundle.
+for (const file of readdirSync(outDir)) {
+  const match = /^a11y-checker-(\d[^-]*(?:-[^-]+)*?)-(chrome|firefox|sources)\.zip$/.exec(file);
+  if (match) {
+    renameSync(
+      join(outDir, file),
+      join(outDir, `a11y-checker-extension-${match[1]}-${match[2]}.zip`),
+    );
+  }
+}
+
 const BUNDLES = [
   'sdk/dist/a11y-checker.iife.js',
   'engine-native/dist/engine-native.iife.js',
