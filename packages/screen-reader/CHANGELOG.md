@@ -1,5 +1,12 @@
 # @a11y-checker/screen-reader
 
+## 0.2.5
+
+### Patch Changes
+
+- @a11y-checker/core@0.2.5
+  - @a11y-checker/engine-native@0.2.5
+
 ## 0.2.4
 
 ### Patch Changes

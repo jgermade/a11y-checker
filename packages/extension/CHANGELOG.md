@@ -1,5 +1,15 @@
 # @a11y-checker/extension
 
+## 0.2.5
+
+### Patch Changes
+
+- cb79db8: Panel: a one-line header (Check page, profile, Export as a button with a format select, and a Settings button whose panel floats over the results); selects styled with customizable select (`<selectedcontent>`, `appearance: base-select`) where supported (Chrome), native elsewhere (Firefox); Engines and Frames as dropdowns of checkboxes; more color (impact stripes and tints on issues, colored group headings, selectors and HTML in their own tone); and the Highlight and Inspect buttons always at the start of each element's row.
+- @a11y-checker/core@0.2.5
+  - @a11y-checker/engine-ibm@0.2.5
+  - @a11y-checker/engine-native@0.2.5
+  - @a11y-checker/sdk@0.2.5
+
 ## 0.2.4
 
 ### Patch Changes

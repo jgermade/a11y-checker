@@ -1,5 +1,11 @@
 # @a11y-checker/engine-axe
 
+## 0.2.5
+
+### Patch Changes
+
+- @a11y-checker/core@0.2.5
+
 ## 0.2.4
 
 ### Patch Changes
