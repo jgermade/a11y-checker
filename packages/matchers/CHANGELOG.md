@@ -1,5 +1,13 @@
 # @a11y-checker/matchers
 
+## 0.2.4
+
+### Patch Changes
+
+- Maintenance release.
+- Updated dependencies
+  - @a11y-checker/sdk@0.2.4
+
 ## 0.2.3
 
 ### Patch Changes
