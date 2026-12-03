@@ -7,9 +7,9 @@ A DevTools panel for Chrome and Firefox that checks the inspected page against W
 
 - **Check page**: checks the whole page, including shadow DOM and iframes, both
   same-origin and cross-origin.
-- **Frames**: when the page has iframes, the panel lists them (with nested same-origin
-  frames and frames inside shadow DOM) and can limit the results to the chosen ones:
-  _All frames_, or _Only these frames_ with a checkbox per frame. Every frame is still
+- **Frames**: when the page has iframes, Settings has a Frames dropdown with a checkbox
+  per frame (nested same-origin frames and frames inside shadow DOM included), all
+  checked by default, to limit the results to the chosen ones. Every frame is still
   checked, because axe-core needs to run in each one; only the results are filtered.
   Frames nested inside a cross-origin frame cannot be listed: their results belong to
   that frame.
@@ -23,10 +23,10 @@ A DevTools panel for Chrome and Firefox that checks the inspected page against W
 - **Engines**: axe-core (default), IBM Equal Access, and a11y-checker's own ACT rules, in
   any combination. Issues that several engines report on the same element are merged and
   credited to each of them, and results can be filtered by engine.
-- **Settings**: WCAG version and level, best practices, engines, grouping, frames, and
-  whether to show items that need review. They live in a collapsible _Settings_ section
-  under the always-visible row (Check page, profile, export), with a one-line summary
-  such as "WCAG 2.2 AA · axe-core · all frames". Settings are saved.
+- **Header**: one line with Check page, the profile, Export (a button with a format
+  select) and Settings, followed by a summary such as "WCAG 2.2 AA · axe-core · all
+  frames". Settings (WCAG version and level, best practices, needs review, engines,
+  grouping and frames) open in a panel over the results. Settings are saved.
 - **Export** to JSON, SARIF 2.1.0 or a standalone HTML report.
 - The panel warns when the page has changed since the last check, and when some frames
   could not be checked (for example, sandboxed frames).

@@ -14,6 +14,7 @@ import { useState } from 'preact/hooks';
 import { engineLabel } from '../../../lib/engines.js';
 import { groupIssues } from '../../../lib/group.js';
 import type { GroupBy } from '../../../lib/settings.js';
+import { Select } from './Select.js';
 
 interface ResultsProps {
   result: CheckResult;
@@ -58,7 +59,7 @@ export function Results(props: ResultsProps) {
         <p class="filter">
           <label>
             Show issues from
-            <select
+            <Select
               value={filter}
               onChange={(e) => {
                 setEngineFilter(e.currentTarget.value);
@@ -70,7 +71,7 @@ export function Results(props: ResultsProps) {
                   {engineLabel(id)}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
         </p>
       )}
@@ -116,7 +117,14 @@ export function Results(props: ResultsProps) {
               ) : (
                 groupIssues(issues, props.groupBy).map((group) => (
                   <section key={group.key} class="group" aria-labelledby={`${id}-${group.key}`}>
-                    <h3 id={`${id}-${group.key}`}>
+                    <h3
+                      id={`${id}-${group.key}`}
+                      class={
+                        props.groupBy === 'impact'
+                          ? `group-heading impact-${group.key}`
+                          : 'group-heading'
+                      }
+                    >
                       {group.label} ({group.issues.length})
                     </h3>
                     <ul class="issues">
@@ -137,7 +145,7 @@ export function Results(props: ResultsProps) {
 
 function IssueItem({ issue, ...props }: ResultsProps & { issue: Issue }) {
   return (
-    <li class="issue">
+    <li class={issue.impact ? `issue issue-${issue.impact}` : 'issue'}>
       <details>
         <summary>
           <span class="marker" aria-hidden="true" />
@@ -153,7 +161,7 @@ function IssueItem({ issue, ...props }: ResultsProps & { issue: Issue }) {
           <dl class="meta">
             <dt>Rule</dt>
             <dd>
-              <code>{issue.ruleId}</code> ({engineLabel(issue.engine)})
+              <code class="rule-id">{issue.ruleId}</code> ({engineLabel(issue.engine)})
               {issue.helpUrl && (
                 <>
                   {' · '}
@@ -241,7 +249,18 @@ function NodeItem({
 
   return (
     <li class="node">
+      {/* The actions come first, so they are in the same place for every element. */}
       <div class="node-head">
+        <div class="node-actions">
+          <button type="button" class="node-action" onClick={act(onHighlight)}>
+            Highlight<span class="visually-hidden"> {selector}</span>
+          </button>
+          {canInspect && (
+            <button type="button" class="node-action" onClick={act(onInspect)}>
+              Inspect<span class="visually-hidden"> {selector}</span>
+            </button>
+          )}
+        </div>
         <span class="node-label" aria-hidden="true">
           Element
         </span>
@@ -254,16 +273,6 @@ function NodeItem({
             </span>
           )}
         </p>
-        <div class="node-actions">
-          <button type="button" onClick={act(onHighlight)}>
-            Highlight<span class="visually-hidden"> {selector}</span>
-          </button>
-          {canInspect && (
-            <button type="button" onClick={act(onInspect)}>
-              Inspect<span class="visually-hidden"> {selector}</span>
-            </button>
-          )}
-        </div>
       </div>
       {notFound && (
         <p role="status" class="not-found">

@@ -1,4 +1,5 @@
 import type { PageFrame } from '../../../lib/frames.js';
+import { CheckDropdown } from './CheckDropdown.js';
 
 interface FramePickerProps {
   /** Frames of the page, top document first. */
@@ -9,74 +10,72 @@ interface FramePickerProps {
   onRefresh: () => void;
 }
 
-const checkedOf = (event: Event) => (event.currentTarget as HTMLInputElement).checked;
+/** What the dropdown button says: the current choice. */
+export function frameChoice(frames: PageFrame[], selected: string[] | null): string {
+  if (selected === null) return `All frames (${frames.length})`;
+  if (selected.length === 0) return 'No frame selected';
+  if (selected.length === 1) {
+    const frame = frames.find((f) => f.key === selected[0]);
+    if (frame) return frame.depth === 0 ? 'Top document' : frame.label;
+  }
+  return `${selected.length} of ${frames.length} frames`;
+}
 
-/** Chooses which frames of the page the check reports. Hidden when there are none. */
+/**
+ * Chooses which frames of the page the check reports, in one line: a dropdown with a
+ * checkbox per frame (every frame by default) and a button to reload the list.
+ * Hidden when the page has no frames.
+ */
 export function FramePicker({ frames, selected, onChange, onRefresh }: FramePickerProps) {
   if (frames.length < 2) return null;
-  const only = selected !== null;
+  const keys = frames.map((f) => f.key);
 
   return (
-    <fieldset class="frames">
-      <legend>Frames</legend>
-      <label>
-        <input
-          type="radio"
-          name="frame-scope"
-          checked={!only}
-          onChange={() => {
-            onChange(null);
-          }}
-        />
-        All frames ({frames.length})
-      </label>
-      <label>
-        <input
-          type="radio"
-          name="frame-scope"
-          checked={only}
-          onChange={() => {
-            onChange(frames.map((frame) => frame.key));
-          }}
-        />
-        Only these frames
-      </label>
-      <button type="button" onClick={onRefresh}>
-        Refresh frame list
+    <div class="frames">
+      <CheckDropdown
+        id="frames"
+        label="Frames"
+        listLabel="Frames to check"
+        summary={frameChoice(frames, selected)}
+        summaryWarning={selected?.length === 0}
+        options={frames.map((frame) => ({
+          value: frame.key,
+          depth: frame.depth,
+          title: frame.url,
+          label: (
+            <>
+              {frame.depth === 0 ? `Top document: ${frame.label}` : frame.label}
+              {frame.crossOrigin && <span class="frame-origin"> · other origin</span>}
+            </>
+          ),
+        }))}
+        selected={selected ?? keys}
+        onChange={(next) => {
+          // Every frame selected is the same as no restriction.
+          onChange(next.length === keys.length ? null : next);
+        }}
+        actions={
+          <button
+            type="button"
+            class="link-button"
+            disabled={selected === null}
+            onClick={() => {
+              onChange(null);
+            }}
+          >
+            Select all frames
+          </button>
+        }
+      />
+      <button
+        type="button"
+        class="icon-button"
+        onClick={onRefresh}
+        aria-label="Refresh frame list"
+        title="Refresh frame list"
+      >
+        ↻
       </button>
-      {only && (
-        <ul class="frame-list" aria-label="Frames to check">
-          {frames.map((frame) => (
-            <li key={frame.key} style={{ paddingInlineStart: `${frame.depth * 1.25}rem` }}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={selected.includes(frame.key)}
-                  onChange={(event) => {
-                    const on = checkedOf(event);
-                    // Keep the list order (top document first).
-                    onChange(
-                      frames
-                        .map((f) => f.key)
-                        .filter((key) => (key === frame.key ? on : selected.includes(key))),
-                    );
-                  }}
-                />
-                {frame.depth === 0 ? `Top document: ${frame.label}` : frame.label}
-                <span class="frame-url">
-                  {frame.crossOrigin ? ' · other origin' : ''}
-                  {frame.url && frame.url !== frame.label ? ` · ${frame.url}` : ''}
-                </span>
-              </label>
-            </li>
-          ))}
-        </ul>
-      )}
-      {only && selected.length === 0 && (
-        <p class="frame-hint" role="status">
-          Select at least one frame to run a check.
-        </p>
-      )}
-    </fieldset>
+    </div>
   );
 }

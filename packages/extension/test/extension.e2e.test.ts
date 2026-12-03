@@ -86,12 +86,20 @@ async function runCheck(panel: Page) {
 
 const targets = (panel: Page) => panel.locator('.node-target code').allTextContents();
 
-/** Opens the collapsible settings section of the panel, if it is closed. */
-async function openSettings(panel: Page) {
-  const settings = panel.locator('details.settings');
-  if (!(await settings.evaluate((d) => (d as HTMLDetailsElement).open))) {
-    await settings.locator('summary').click();
+/** Opens a `<details>` dropdown of the panel, if it is closed. */
+async function openDetails(details: ReturnType<Page['locator']>) {
+  if (!(await details.evaluate((d) => (d as HTMLDetailsElement).open))) {
+    await details.locator('summary').first().click();
   }
+}
+
+/** Opens the Settings panel. */
+const openSettings = (panel: Page) => openDetails(panel.locator('details.settings'));
+
+/** Opens Settings and one of its dropdowns (Engines or Frames). */
+async function openDropdown(panel: Page, label: 'Engines' | 'Frames') {
+  await openSettings(panel);
+  await openDetails(panel.locator('.check-dropdown', { hasText: label }).locator('details'));
 }
 
 describe('browser extension', () => {
@@ -129,17 +137,19 @@ describe('browser extension', () => {
     const { site, tabId } = await openSite();
     const panel = await openPanel(tabId);
     await openSettings(panel);
-    const picker = panel.getByRole('group', { name: 'Frames' });
-    await expect.poll(() => picker.isVisible()).toBe(true);
-    expect(await picker.getByRole('radio', { name: 'All frames (4)' }).isChecked()).toBe(true);
+    const dropdown = panel.locator('.check-dropdown', { hasText: 'Frames' }).locator('details');
+    await expect.poll(() => dropdown.isVisible()).toBe(true);
+    expect(await dropdown.locator('summary').textContent()).toBe('All frames (4)');
+    await openDropdown(panel, 'Frames');
+    const list = panel.getByRole('group', { name: 'Frames to check' });
+    // Every frame is checked by default.
+    expect(await list.getByRole('checkbox', { checked: true }).count()).toBe(4);
 
-    await picker.getByRole('radio', { name: 'Only these frames' }).check();
-    const list = picker.getByRole('list', { name: 'Frames to check' });
-    expect(await list.getByRole('checkbox').count()).toBe(4);
     // Keep only the cross-origin frame.
     await list.getByRole('checkbox', { name: /^Top document: Test site/ }).uncheck();
     await list.getByRole('checkbox', { name: /^Same origin/ }).uncheck();
     await list.getByRole('checkbox', { name: /^Sandboxed/ }).uncheck();
+    expect(await dropdown.locator('summary').textContent()).toBe('Cross origin');
     await runCheck(panel);
 
     expect(await panel.getByRole('status').first().textContent()).toMatch(
@@ -148,7 +158,9 @@ describe('browser extension', () => {
     expect(await targets(panel)).toEqual(['#cross → #cross-img']);
 
     // With no frame selected, nothing can be checked.
+    await openDropdown(panel, 'Frames');
     await list.getByRole('checkbox', { name: /^Cross origin/ }).uncheck();
+    expect(await dropdown.locator('summary').textContent()).toBe('No frame selected');
     expect(await panel.getByRole('button', { name: 'Check page' }).isDisabled()).toBe(true);
     await panel.close();
     await site.close();
@@ -184,7 +196,10 @@ describe('browser extension', () => {
 
     const [download] = await Promise.all([
       panel.waitForEvent('download'),
-      panel.getByRole('button', { name: 'SARIF' }).click(),
+      panel
+        .getByLabel('Report format')
+        .selectOption('sarif')
+        .then(() => panel.getByRole('button', { name: 'Export' }).click()),
     ]);
     expect(download.suggestedFilename()).toMatch(/^a11y-report-site\.test-.*\.sarif$/);
     const path = await download.path();
@@ -211,7 +226,7 @@ describe('browser extension', () => {
   it('runs axe-core and IBM Equal Access together and merges their results', async () => {
     const { site, tabId } = await openSite();
     const panel = await openPanel(tabId);
-    await openSettings(panel);
+    await openDropdown(panel, 'Engines');
     await panel.getByRole('checkbox', { name: 'IBM Equal Access' }).check();
     await runCheck(panel);
 
@@ -229,6 +244,7 @@ describe('browser extension', () => {
     expect(await panel.locator('.issue-title').count()).toBeGreaterThanOrEqual(ibmOnly);
 
     // The native engine merges into the same issue too.
+    await openDropdown(panel, 'Engines');
     await panel.getByRole('checkbox', { name: 'a11y-checker (ACT rules)' }).check();
     await runCheck(panel);
     await expect
@@ -236,6 +252,7 @@ describe('browser extension', () => {
       .toEqual([
         '#main-img (reported by axe-core, IBM Equal Access, and a11y-checker (ACT rules))',
       ]);
+    await openDropdown(panel, 'Engines');
     await panel.getByRole('checkbox', { name: 'a11y-checker (ACT rules)' }).uncheck();
 
     // With only axe-core left, its checkbox is disabled: one engine must stay enabled.
@@ -253,7 +270,7 @@ describe('browser extension', () => {
       const panel = await openPanel(tabId);
       await panel.emulateMedia({ colorScheme });
       // With both engines, so merged results and the engine filter are checked too.
-      await openSettings(panel);
+      await openDropdown(panel, 'Engines');
       await panel.getByRole('checkbox', { name: 'IBM Equal Access' }).check();
       await runCheck(panel);
       await panel.evaluate(() => {
