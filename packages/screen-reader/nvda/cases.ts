@@ -187,6 +187,12 @@ export const CASES: readonly SpeechCase[] = [
   },
   // Whole passages, for readNvda() (2026-12-22).
   {
+    id: 'reading-numbered-list',
+    html: '<div id="t"><ol start="3"><li>Boil</li><li>Pour</li></ol><ul style="list-style: none"><li>Plain</li></ul><p>After the lists</p></div>',
+    selector: '#t',
+    reading: true,
+  },
+  {
     id: 'reading-list',
     html: '<div id="t"><ul><li>Tea</li><li><a href="#x">Coffee</a></li></ul><p>After the list</p></div>',
     selector: '#t',

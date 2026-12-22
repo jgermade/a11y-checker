@@ -45,8 +45,8 @@ readNvda(document).map((line) => line.speech);
 //   'main landmark',
 //   'heading, level 1, Prices',
 //   'list with 2 items',
-//   'Tea',
-//   'link, Coffee',
+//   'bullet Tea',
+//   'bullet link, Coffee',
 //   'out of list',
 //   'button, Buy' ]
 ```
@@ -100,6 +100,9 @@ mode, "switch, on" for switches, the value of range inputs, alerts read as their
 text, role first for dialogs, name first for progress bars, and images without a name
 skipped (NVDA says nothing for `<img>` without alt). NVDA also reads the URL of a link
 with no name ("link, blank number x").
+
+On 2026-12-22, four whole passages (lists, tables, headings with links, block quotes and
+regions) also matched `readNvda()` in both languages, in the same order.
 
 Most cases are read line by line from a start marker; form fields, radio buttons and
 tabs are reached with NVDA's own Tab, as a user tabbing (arrowing onto a field

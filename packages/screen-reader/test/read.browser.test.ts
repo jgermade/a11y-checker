@@ -64,8 +64,8 @@ describe('readNvda', () => {
         <section><p>The end</p></section>`),
     ).toEqual([
       'list with 2 items',
-      'Tea',
-      'link, Coffee',
+      'bullet Tea',
+      'bullet link, Coffee',
       'out of list',
       'block quote',
       'To be or not to be',
@@ -81,7 +81,29 @@ describe('readNvda', () => {
   });
 
   it('says nothing about leaving a container at the end', () => {
-    expect(speech('<ul><li>Tea</li></ul>')).toEqual(['list with 1 item', 'Tea']);
+    expect(speech('<ul><li>Tea</li></ul>')).toEqual(['list with 1 item', 'bullet Tea']);
+  });
+
+  it('reads the marker of each list item', () => {
+    expect(
+      speech(`
+        <ol start="3"><li>Boil</li><li value="7">Pour</li><li><p>Wait</p><p>Drink</p></li></ol>
+        <ul style="list-style: none"><li>Plain</li></ul>
+        <ul lang="es"><li>Fin</li></ul>`),
+    ).toEqual([
+      'list with 3 items',
+      '3. Boil',
+      '7. Pour',
+      '8. Wait',
+      'Drink',
+      'out of list',
+      'list with 1 item',
+      'Plain',
+      'out of list',
+      'list with 1 item',
+      // NVDA names symbols in the language of the content.
+      'viñeta Fin',
+    ]);
   });
 
   it('reads headings and links together with what they contain', () => {
@@ -198,7 +220,7 @@ describe('readNvda', () => {
       'principal región',
       'encabezado, nivel 1, Precios',
       'lista con 1 elemento',
-      'Té',
+      'viñeta Té',
       'fuera de lista',
       'tabla con 1 fila y 1 columna',
       'fila 1, columna 1, 2 €',

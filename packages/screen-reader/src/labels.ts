@@ -17,6 +17,8 @@ export interface Labels {
   column(number: number): string;
   /** Leaving a list, a table and other containers. */
   outOf(role: string): string;
+  /** Markers of unordered lists, by `list-style-type` (NVDA's names for •, ◦ and ▪). */
+  bullets: Record<string, string>;
   toggleButton: string;
   menuButton: string;
   states: {
@@ -122,6 +124,7 @@ const EN: Labels = {
   row: (number) => `row ${number}`,
   column: (number) => `column ${number}`,
   outOf: (role) => `out of ${role}`,
+  bullets: { disc: 'bullet', circle: 'white bullet', square: 'black square' },
   toggleButton: 'toggle button',
   menuButton: 'menu button',
   states: {
@@ -230,6 +233,7 @@ const ES: Labels = {
   row: (number) => `fila ${number}`,
   column: (number) => `columna ${number}`,
   outOf: (role) => `fuera de ${role}`,
+  bullets: { disc: 'viñeta', circle: 'viñeta blanca', square: 'cuadrado negro' },
   toggleButton: 'botón conmutador',
   menuButton: 'botón de menú',
   states: {

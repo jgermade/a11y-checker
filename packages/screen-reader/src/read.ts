@@ -186,6 +186,31 @@ function cellPositions(table: Element): Map<Element, CellPosition> {
   return positions;
 }
 
+/** The number of an item in its list, counting `start`, `value` and `reversed`. */
+function itemNumber(item: Element): number {
+  const list = item.parentElement;
+  const items = Array.from(list?.children ?? []).filter((child) => child.localName === 'li');
+  const reversed = list?.hasAttribute('reversed') ?? false;
+  let number = Number(list?.getAttribute('start') ?? (reversed ? items.length : 1));
+  for (const child of items) {
+    if (child.hasAttribute('value')) number = (child as HTMLLIElement).value;
+    if (child === item) break;
+    number += reversed ? -1 : 1;
+  }
+  return number;
+}
+
+/** What NVDA says for the marker of a list item, or `''`. */
+function listMarker(item: Element, style: CSSStyleDeclaration, lang: string, labels: Labels) {
+  if (item.localName !== 'li' || style.display !== 'list-item') return '';
+  const type = style.listStyleType;
+  if (type === 'decimal') return `${itemNumber(item)}.`;
+  // NVDA names symbols in the language of the content, not in its own.
+  const primary = lang.toLowerCase().split('-')[0];
+  const names = primary === 'en' || primary === 'es' ? LABELS[primary] : labels;
+  return names.bullets[type] ?? '';
+}
+
 /** Children in the flat tree: shadow content, and what is assigned to each slot. */
 function flatChildren(element: Element): Node[] {
   if (element.localName === 'slot') {
@@ -232,6 +257,8 @@ class Reader {
   private textPosition: Position | null = null;
   /** The row and column to say before the next line. */
   private coordinates: string[] = [];
+  /** The marker of a list item, to say at the start of its first line. */
+  private marker = '';
   /** "Out of ..." lines, said when there is something after them. */
   private exits: NvdaReading[] = [];
   private table: TableContext | null = null;
@@ -280,6 +307,8 @@ class Reader {
       this.endText();
       position.block = element;
     }
+    const marker = listMarker(element, style, position.lang, this.labels);
+    if (marker) this.marker = marker;
     // (The children of something that is `visibility: hidden` can be visible.)
     if (style.visibility === 'visible') this.enter(element, position);
     else this.visibleChildren(element, position);
@@ -515,8 +544,11 @@ class Reader {
   ): void {
     let { speech } = reading;
     if (speech || !reading.missingName) {
-      speech = [...this.coordinates, speech].filter(Boolean).join(', ');
+      speech = [...this.coordinates, [this.marker, speech].filter(Boolean).join(' ')]
+        .filter(Boolean)
+        .join(', ');
       this.coordinates = [];
+      this.marker = '';
     }
     this.readings.push(...this.exits.splice(0), {
       missingName: false,
