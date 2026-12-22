@@ -12,6 +12,9 @@ name: Release
 #    to npm, pushes the version tags and creates the GitHub release `vX.Y.Z`, with the
 #    changelog entries as notes and the builds attached: the browser extension zips
 #    (Chrome, Firefox, sources), the npm tarballs and the standalone IIFE bundles.
+# 4. stores: sends the extension to the Chrome Web Store and Firefox Add-ons (stores.yml).
+#    Everything else is already published by then: if a store fails, re-run the failed
+#    jobs, or run the "Extension stores" workflow later.
 #
 # Publishing uses npm trusted publishing (OIDC): no npm token is stored in GitHub.
 # Every public @a11y-checker package must have a trusted publisher on npmjs.com with
@@ -170,3 +173,15 @@ jobs:
             gh release create "v$VERSION" release-assets/* \
               --title "v$VERSION" --notes-file release-notes.md --target "$SHA"
           fi
+
+  stores:
+    needs: [version, publish]
+    permissions:
+      contents: read
+      id-token: write # identity for Google (OIDC)
+    uses: ./.github/workflows/stores.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      dry_run: false
+    # For the secrets of the `production` environment.
+    secrets: inherit
