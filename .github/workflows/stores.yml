@@ -1,0 +1,196 @@
+name: Extension stores
+
+# Sends a released version of the browser extension to the Chrome Web Store and to
+# Firefox Add-ons (AMO), for review. Each store publishes it once it is approved.
+#
+# - release.yml calls it after each release.
+# - Run it by hand from the Actions tab, on `main`, to check the credentials (a dry run, the
+#   default) or to send a version again.
+#
+# The zips are the ones attached to the GitHub release, so the stores get the files that
+# passed the tests. A store without its settings is skipped with a warning.
+#
+# Settings, in the GitHub environment `production` (how to get them is in
+# packages/extension/README.md, "Publishing"):
+# - Chrome, variables: CHROME_EXTENSION_ID, CHROME_PUBLISHER_ID, CHROME_SERVICE_ACCOUNT and
+#   CHROME_WORKLOAD_IDENTITY_PROVIDER. No key is stored: GitHub proves its identity to
+#   Google (OIDC) and gets a token that lasts minutes.
+# - Firefox, secrets: FIREFOX_JWT_ISSUER and FIREFOX_JWT_SECRET.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released version to send, such as 0.3.0 (empty for the latest)
+        type: string
+        required: false
+        default: ''
+      dry_run:
+        description: Only check the credentials, without sending anything
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      dry_run:
+        type: boolean
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  chrome:
+    name: Chrome Web Store
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: read
+      id-token: write # identity for Google (OIDC)
+    steps:
+      - name: Check the settings
+        id: settings
+        env:
+          CHROME_EXTENSION_ID: ${{ vars.CHROME_EXTENSION_ID }}
+          CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
+          CHROME_SERVICE_ACCOUNT: ${{ vars.CHROME_SERVICE_ACCOUNT }}
+          CHROME_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.CHROME_WORKLOAD_IDENTITY_PROVIDER }}
+        run: |
+          missing=()
+          for name in CHROME_EXTENSION_ID CHROME_PUBLISHER_ID CHROME_SERVICE_ACCOUNT CHROME_WORKLOAD_IDENTITY_PROVIDER; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ "${#missing[@]}" -eq 0 ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=Chrome Web Store skipped::Missing variables: ${missing[*]}"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.settings.outputs.ready
+
+      - uses: pnpm/action-setup@v4
+        if: steps.settings.outputs.ready
+
+      - uses: actions/setup-node@v4
+        if: steps.settings.outputs.ready
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+        if: steps.settings.outputs.ready
+
+      - name: Download the zip of the release
+        if: steps.settings.outputs.ready
+        id: zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release download ${VERSION:+"v${VERSION#v}"} --dir "$RUNNER_TEMP/stores" \
+            --pattern 'a11y-checker-extension-*-chrome.zip'
+          zip="$(ls "$RUNNER_TEMP"/stores/*-chrome.zip)"
+          echo "path=$zip" >> "$GITHUB_OUTPUT"
+
+      - name: Get a token for the Chrome Web Store
+        if: steps.settings.outputs.ready
+        id: google
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.CHROME_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.CHROME_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          access_token_lifetime: 600s
+          create_credentials_file: false
+          export_environment_variables: false
+
+      - name: Send to the Chrome Web Store
+        if: steps.settings.outputs.ready
+        run: pnpm --filter @a11y-checker/extension exec wxt submit
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          CHROME_ZIP: ${{ steps.zip.outputs.path }}
+          CHROME_API_VERSION: v2
+          CHROME_EXTENSION_ID: ${{ vars.CHROME_EXTENSION_ID }}
+          CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
+          CHROME_SERVICE_ACCOUNT_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+          # A version still waiting for its review is replaced by this one.
+          CHROME_CANCEL_PENDING: 'true'
+
+  firefox:
+    name: Firefox Add-ons
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - name: Check the settings
+        id: settings
+        env:
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
+        run: |
+          missing=()
+          for name in FIREFOX_JWT_ISSUER FIREFOX_JWT_SECRET; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ "${#missing[@]}" -eq 0 ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=Firefox Add-ons skipped::Missing secrets: ${missing[*]}"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.settings.outputs.ready
+
+      - uses: pnpm/action-setup@v4
+        if: steps.settings.outputs.ready
+
+      - uses: actions/setup-node@v4
+        if: steps.settings.outputs.ready
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+        if: steps.settings.outputs.ready
+
+      # Mozilla's reviewers build the extension again from the sources.
+      - name: Download the zips of the release
+        if: steps.settings.outputs.ready
+        id: zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release download ${VERSION:+"v${VERSION#v}"} --dir "$RUNNER_TEMP/stores" \
+            --pattern 'a11y-checker-extension-*-firefox.zip' \
+            --pattern 'a11y-checker-extension-*-sources.zip'
+          zip="$(ls "$RUNNER_TEMP"/stores/*-firefox.zip)"
+          sources="$(ls "$RUNNER_TEMP"/stores/*-sources.zip)"
+          echo "path=$zip" >> "$GITHUB_OUTPUT"
+          echo "sources=$sources" >> "$GITHUB_OUTPUT"
+
+      - name: Write the notes for the reviewers
+        if: steps.settings.outputs.ready
+        run: node scripts/amo-metadata.mjs > "$RUNNER_TEMP/amo.json"
+
+      - name: Send to Firefox Add-ons
+        if: steps.settings.outputs.ready
+        run: pnpm --filter @a11y-checker/extension exec wxt submit
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          FIREFOX_ZIP: ${{ steps.zip.outputs.path }}
+          FIREFOX_SOURCES_ZIP: ${{ steps.zip.outputs.sources }}
+          FIREFOX_AMO_METADATA_FILE: ${{ runner.temp }}/amo.json
+          # The ID in wxt.config.ts.
+          FIREFOX_EXTENSION_ID: extension@a11y-checker.dev
+          FIREFOX_CHANNEL: listed
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}

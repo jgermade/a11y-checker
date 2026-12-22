@@ -88,6 +88,9 @@ bump: `patch`, `minor` or `major`. The workflow:
    (`a11y-checker-extension-X.Y.Z-chrome.zip`, `-firefox.zip` and the `-sources.zip`
    archive for AMO), the npm tarball of every package and the standalone IIFE bundles
    of the SDK and the engines (`scripts/release-assets.mjs`).
+5. Sends the browser extension to the Chrome Web Store and Firefox Add-ons for review
+   (`.github/workflows/stores.yml`). A store without its settings is skipped; see
+   [Publishing](packages/extension/README.md#publishing) in the extension's README.
 
 `build.yml` also runs on every push, as the regular CI.
 

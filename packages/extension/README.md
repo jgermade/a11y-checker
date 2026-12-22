@@ -115,18 +115,87 @@ CI also attaches them to every run as the `browser-extension` artifact. See
 
 ### Publishing
 
-Both stores take an upload through their developer dashboards:
+The first version goes up by hand; the **Release** workflow sends every later one.
+
+#### The first version, by hand
+
+Neither store can create an item through its API. Take the zips from the latest
+[GitHub release](https://github.com/jgermade/a11y-checker/releases):
 
 1. **Chrome Web Store** ([developer dashboard](https://chrome.google.com/webstore/devconsole)):
-   the first time, create a new item and upload `*-chrome.zip`; later versions use
-   _Package → Upload new package_. Fill in the listing and the permission
+   create a new item and upload `*-chrome.zip`. Fill in the listing and the permission
    justifications from [STORE.md](STORE.md), then submit for review. An _Unlisted_
    visibility keeps the beta reachable only through its link.
 2. **Firefox Add-ons** ([developer hub](https://addons.mozilla.org/developers/)):
-   _Submit a New Add-on_ (later, _Upload New Version_), upload `*-firefox.zip`, answer
+   _Submit a New Add-on_, distributed on the site, and upload `*-firefox.zip`. Answer
    that the add-on uses a build tool and upload `*-sources.zip`. The build steps for the
-   reviewers are in [STORE.md](STORE.md). _On your own_ distribution gives a signed
-   file without a public listing.
+   reviewers are in [STORE.md](STORE.md).
 
-Each new version needs a higher `version` than the one already in the store, so publish
-the extension after a release of the packages.
+#### Later versions, automatically
+
+The last job of the Release workflow calls `.github/workflows/stores.yml`, which sends
+the zips of the new GitHub release with `wxt submit`. Each store publishes the version
+once its review approves it. For Firefox it also sends the sources archive and the notes
+for the reviewers from [STORE.md](STORE.md). Changes to the listing are still made by
+hand in each dashboard.
+
+A store without its settings is skipped with a warning. If a store fails, npm, the GitHub
+release and the other store are not affected: re-run the failed job, or run the
+**Extension stores** workflow with the version. By default that workflow is a dry run,
+which checks the credentials and sends nothing.
+
+A version still waiting for its review in the Chrome Web Store is replaced by the new one.
+
+#### Settings
+
+They go in GitHub, in _Settings → Environments → production_. Limit that environment to
+the `main` branch (_Deployment branches and tags_).
+
+**Firefox**, as _secrets_, from the
+[API keys page](https://addons.mozilla.org/developers/addon/api/key/):
+
+- `FIREFOX_JWT_ISSUER`: the JWT issuer.
+- `FIREFOX_JWT_SECRET`: the JWT secret.
+
+**Chrome**, as _variables_. No key is stored: for each run, GitHub proves its identity to
+Google and gets a token that lasts ten minutes.
+
+- `CHROME_EXTENSION_ID`: the ID of the item in the developer dashboard.
+- `CHROME_PUBLISHER_ID`: in the dashboard, _Publisher → Settings_.
+- `CHROME_SERVICE_ACCOUNT`: the email of the service account created below.
+- `CHROME_WORKLOAD_IDENTITY_PROVIDER`: the name printed by the last command below.
+
+To create the last two, the publisher's Google account needs 2-step verification and a
+Google Cloud project. In [Cloud Shell](https://shell.cloud.google.com), with the ID of
+that project in the first line:
+
+```bash
+PROJECT_ID=my-project
+REPO=jgermade/a11y-checker
+ACCOUNT="chrome-web-store@$PROJECT_ID.iam.gserviceaccount.com"
+
+gcloud services enable chromewebstore.googleapis.com iamcredentials.googleapis.com \
+  sts.googleapis.com --project="$PROJECT_ID"
+gcloud iam service-accounts create chrome-web-store --project="$PROJECT_ID"
+
+# Trust only this repository's `main` branch, in the `production` environment.
+gcloud iam workload-identity-pools create github --project="$PROJECT_ID" --location=global
+gcloud iam workload-identity-pools providers create-oidc a11y-checker \
+  --project="$PROJECT_ID" --location=global --workload-identity-pool=github \
+  --issuer-uri=https://token.actions.githubusercontent.com \
+  --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository" \
+  --attribute-condition="assertion.repository == '$REPO' && assertion.ref == 'refs/heads/main' && assertion.environment == 'production'"
+
+POOL="$(gcloud iam workload-identity-pools describe github \
+  --project="$PROJECT_ID" --location=global --format='value(name)')"
+gcloud iam service-accounts add-iam-policy-binding "$ACCOUNT" --project="$PROJECT_ID" \
+  --role=roles/iam.workloadIdentityUser \
+  --member="principalSet://iam.googleapis.com/$POOL/attribute.repository/$REPO"
+
+echo "CHROME_SERVICE_ACCOUNT=$ACCOUNT"
+echo "CHROME_WORKLOAD_IDENTITY_PROVIDER=$POOL/providers/a11y-checker"
+```
+
+Then add the service account's email in the developer dashboard, under _Account_. Google
+may take some minutes to apply the changes. Run the **Extension stores** workflow as a dry
+run to check everything.
