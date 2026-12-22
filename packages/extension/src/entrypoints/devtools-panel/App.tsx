@@ -8,6 +8,7 @@ import type {
   FrameCoverage,
   FramesResponse,
   HighlightResponse,
+  ReadResponse,
   Request,
 } from '../../lib/messages.js';
 import {
@@ -17,9 +18,12 @@ import {
   type Settings,
 } from '../../lib/settings.js';
 import { FramePicker } from './components/FramePicker.js';
+import { ReaderToolbar } from './components/ReaderToolbar.js';
+import { Reading } from './components/Reading.js';
 import { Results } from './components/Results.js';
 import { Toolbar } from './components/Toolbar.js';
 import type { PanelHost } from './host.js';
+import { useReader } from './useReader.js';
 
 type State =
   | { status: 'idle' }
@@ -33,6 +37,13 @@ type State =
       selectedFrames: number | null;
     }
   | { status: 'error'; error: string };
+
+type View = 'issues' | 'reader';
+
+const VIEWS: readonly { value: View; label: string }[] = [
+  { value: 'issues', label: 'Issues' },
+  { value: 'reader', label: 'Screen reader' },
+];
 
 const SETTINGS_KEY = 'settings';
 
@@ -73,6 +84,24 @@ export function App({ host }: { host: PanelHost }) {
   // Frames of the inspected page, and the selected ones (`null`: every frame).
   const [frames, setFrames] = useState<PageFrame[]>([]);
   const [selectedFrames, setSelectedFrames] = useState<string[] | null>(null);
+  const [view, setView] = useState<View>('issues');
+
+  const highlight = async (target: NodeTarget | null) => {
+    if (host.tabId === null) return false;
+    const response = await send<HighlightResponse>({
+      type: 'highlight',
+      tabId: host.tabId,
+      target,
+    });
+    return response.ok && response.found;
+  };
+
+  const reader = useReader({
+    tabId: host.tabId,
+    settings,
+    send: (request) => send<ReadResponse>(request),
+    highlight,
+  });
 
   const loadFrames = async () => {
     if (host.tabId === null) return;
@@ -105,6 +134,7 @@ export function App({ host }: { host: PanelHost }) {
       });
     host.onNavigated(() => {
       setState((current) => (current.status === 'done' ? { ...current, stale: true } : current));
+      reader.markStale();
       // A new page has other frames: go back to every frame.
       setSelectedFrames(null);
       setFrames([]);
@@ -145,16 +175,6 @@ export function App({ host }: { host: PanelHost }) {
     }
   };
 
-  const highlight = async (target: NodeTarget) => {
-    if (host.tabId === null) return false;
-    const response = await send<HighlightResponse>({
-      type: 'highlight',
-      tabId: host.tabId,
-      target,
-    });
-    return response.ok && response.found;
-  };
-
   const download = (format: ReportFormat) => {
     if (state.status !== 'done') return;
     const file = buildReport(state.result, format);
@@ -186,63 +206,94 @@ export function App({ host }: { host: PanelHost }) {
     <>
       <header>
         <h1 class="visually-hidden">a11y-checker</h1>
-        <Toolbar
-          settings={settings}
-          onSettingsChange={updateSettings}
-          running={state.status === 'running'}
-          canRun={selectedFrames === null || selectedFrames.length > 0}
-          onRun={() => void run()}
-          canExport={done !== null}
-          onExport={download}
-          frameSummary={
-            frames.length < 2
-              ? null
-              : selectedFrames === null
-                ? 'all frames'
-                : selectedFrames.length === 0
-                  ? 'no frame selected'
-                  : `${selectedFrames.length} of ${frames.length} frames`
-          }
-        >
-          <FramePicker
-            frames={frames}
-            selected={selectedFrames}
-            onChange={setSelectedFrames}
-            onRefresh={() => void loadFrames()}
-          />
-        </Toolbar>
+        <div class="views" role="group" aria-label="View">
+          {VIEWS.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              class="view"
+              aria-pressed={view === value}
+              onClick={() => {
+                reader.stop();
+                setView(value);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {view === 'reader' ? (
+          <ReaderToolbar reader={reader} settings={settings} onSettingsChange={updateSettings} />
+        ) : (
+          <Toolbar
+            settings={settings}
+            onSettingsChange={updateSettings}
+            running={state.status === 'running'}
+            canRun={selectedFrames === null || selectedFrames.length > 0}
+            onRun={() => void run()}
+            canExport={done !== null}
+            onExport={download}
+            frameSummary={
+              frames.length < 2
+                ? null
+                : selectedFrames === null
+                  ? 'all frames'
+                  : selectedFrames.length === 0
+                    ? 'no frame selected'
+                    : `${selectedFrames.length} of ${frames.length} frames`
+            }
+          >
+            <FramePicker
+              frames={frames}
+              selected={selectedFrames}
+              onChange={setSelectedFrames}
+              onRefresh={() => void loadFrames()}
+            />
+          </Toolbar>
+        )}
       </header>
       <main>
-        <p role="status" class={`status status-${state.status}`}>
-          {statusMessage(state)}
-          {done && <span class="duration"> {formatDuration(done.result.duration)}</span>}
-        </p>
-        {done?.stale && (
-          <p class="notice">The page has changed since this check. Run it again to update.</p>
-        )}
-        {unchecked > 0 && (
-          <p class="notice">
-            {unchecked} {unchecked === 1 ? 'frame' : 'frames'} could not be checked (for example,
-            sandboxed frames or pages the extension cannot access).
-          </p>
-        )}
-        {done && done.result.errors.length > 0 && (
-          <ul class="notice">
-            {done.result.errors.map((error) => (
-              <li key={error.engine}>
-                Engine {error.engine} failed: {error.message}
-              </li>
-            ))}
-          </ul>
-        )}
-        {done && (
-          <Results
-            result={done.result}
-            groupBy={settings.groupBy}
+        {view === 'reader' ? (
+          <Reading
+            reader={reader}
             canInspect={host.canInspect}
             onHighlight={highlight}
             onInspect={(target) => host.inspect(target)}
           />
+        ) : (
+          <>
+            <p role="status" class={`status status-${state.status}`}>
+              {statusMessage(state)}
+              {done && <span class="duration"> {formatDuration(done.result.duration)}</span>}
+            </p>
+            {done?.stale && (
+              <p class="notice">The page has changed since this check. Run it again to update.</p>
+            )}
+            {unchecked > 0 && (
+              <p class="notice">
+                {unchecked} {unchecked === 1 ? 'frame' : 'frames'} could not be checked (for
+                example, sandboxed frames or pages the extension cannot access).
+              </p>
+            )}
+            {done && done.result.errors.length > 0 && (
+              <ul class="notice">
+                {done.result.errors.map((error) => (
+                  <li key={error.engine}>
+                    Engine {error.engine} failed: {error.message}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {done && (
+              <Results
+                result={done.result}
+                groupBy={settings.groupBy}
+                canInspect={host.canInspect}
+                onHighlight={highlight}
+                onInspect={(target) => host.inspect(target)}
+              />
+            )}
+          </>
         )}
       </main>
     </>

@@ -9,10 +9,13 @@ own engine, whose rules are W3C ACT rules validated against every official test 
 ([ACT benchmark](packages/engine-native/ACT-REPORT.md)). Issues that several engines
 report on the same element are merged. See the
 [current roadmap](ROADMAP/2026-11-26/overview.md) and the
-[NVDA plan](ROADMAP/2026-11-30/nvda.md).
+NVDA plans ([profile](ROADMAP/2026-11-30/nvda.md),
+[page reader](ROADMAP/2026-12-22/nvda-reader.md)).
 
 With `profile: 'nvda'` (CLI: `--profile nvda`), the report shows only what affects users
 of the NVDA screen reader, and what NVDA announces for each failing element.
+The [browser extension](packages/extension) also shows what NVDA says for the whole page, and
+reads it aloud.
 
 ## Packages
 
@@ -23,7 +26,7 @@ of the NVDA screen reader, and what NVDA announces for each failing element.
 | [`@a11y-checker/engine-axe`](packages/engine-axe)       | axe-core engine provider                                                     |
 | [`@a11y-checker/engine-ibm`](packages/engine-ibm)       | IBM Equal Access engine provider                                             |
 | [`@a11y-checker/engine-native`](packages/engine-native) | a11y-checker's own engine: W3C ACT rules, all official test cases consistent |
-| [`@a11y-checker/screen-reader`](packages/screen-reader) | What NVDA announces for an element (used by the `nvda` profile)              |
+| [`@a11y-checker/screen-reader`](packages/screen-reader) | What NVDA says for an element or for a whole page                            |
 | [`@a11y-checker/matchers`](packages/matchers)           | `toBeAccessible()` for Vitest and Jest                                       |
 | [`@a11y-checker/playwright`](packages/playwright)       | `checkA11y()` and `toBeAccessible()` for Playwright                          |
 | [`@a11y-checker/cypress`](packages/cypress)             | `cy.checkA11y()` for Cypress                                                 |

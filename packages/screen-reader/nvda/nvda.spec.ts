@@ -120,7 +120,7 @@ for (const speechCase of CASES) {
     );
     await page.addScriptTag({ path: SDK_BUNDLE });
     const predicted = await page.evaluate(
-      ({ selector, language }) => {
+      ({ selector, language, reading }) => {
         const api = (
           globalThis as unknown as {
             A11yChecker: {
@@ -128,13 +128,23 @@ for (const speechCase of CASES) {
                 element: Element,
                 options: { language: string },
               ): { speech: string } | null;
+              readNvda(element: Element, options: { language: string }): { speech: string }[];
             };
           }
         ).A11yChecker;
         const element = document.querySelector(selector);
-        return element ? (api.announceNvda(element, { language })?.speech ?? '') : '';
+        if (!element) return '';
+        if (reading) {
+          const lines = api.readNvda(element, { language }).map((line) => line.speech);
+          return lines.filter(Boolean).join(', ');
+        }
+        return api.announceNvda(element, { language })?.speech ?? '';
       },
-      { selector: speechCase.selector, language: LANGUAGE },
+      {
+        selector: speechCase.selector,
+        language: LANGUAGE,
+        reading: speechCase.reading ?? false,
+      },
     );
 
     const log = await readCase(page, nvda, speechCase);

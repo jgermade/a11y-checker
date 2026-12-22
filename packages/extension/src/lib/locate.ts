@@ -61,7 +61,9 @@ export function locateNode(target: NodeTarget | null, mode: 'highlight' | 'inspe
     return true;
   }
 
-  element.scrollIntoView({ block: 'center', inline: 'nearest' });
+  // The middle of something taller than the window would be far from where it starts.
+  const tall = element.getBoundingClientRect().height > window.innerHeight;
+  element.scrollIntoView({ block: tall ? 'start' : 'center', inline: 'nearest' });
   const rect = element.getBoundingClientRect();
   let left = rect.left;
   let top = rect.top;

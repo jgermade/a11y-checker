@@ -1,6 +1,6 @@
 # @a11y-checker/screen-reader
 
-What a screen reader announces for an element. It models **NVDA in browse mode, with
+What a screen reader says for an element, or for a whole page. It models **NVDA in browse mode, with
 Chrome, in English, at default verbosity**, from the accessibility tree: role, name,
 states, value and description.
 
@@ -31,6 +31,31 @@ Examples of the speech it produces:
 | `<input required aria-invalid="true">` labelled "Email" | `edit, required, invalid entry, Email` |
 | `<nav aria-label="Main menu">`                          | `Main menu, navigation landmark`       |
 | `<ul>` with 2 visible items                             | `list with 2 items`                    |
+
+## Reading a whole page
+
+`readNvda()` gives what NVDA says when it reads from top to bottom, one line at a time,
+with the element of each line:
+
+```ts
+import { readNvda } from '@a11y-checker/screen-reader';
+
+readNvda(document).map((line) => line.speech);
+// [ 'Shop, document',
+//   'main landmark',
+//   'heading, level 1, Prices',
+//   'list with 2 items',
+//   'bullet Tea',
+//   'bullet link, Coffee',
+//   'out of list',
+//   'button, Buy' ]
+```
+
+Each line also has its `kinds` (`heading`, `link`, `landmark`…), the language of the
+content (`lang`), `missingName`, and `unread` for frames of another origin, which cannot be
+read. Tables say the row, the column and their headers when they change. Open shadow roots
+and same-origin frames are read too. What is said on entering and leaving each element
+follows NVDA's source, at its default settings.
 
 ## Spanish
 
@@ -76,6 +101,9 @@ text, role first for dialogs, name first for progress bars, and images without a
 skipped (NVDA says nothing for `<img>` without alt). NVDA also reads the URL of a link
 with no name ("link, blank number x").
 
+On 2026-12-22, four whole passages (lists, tables, headings with links, block quotes and
+regions) also matched `readNvda()` in both languages, in the same order.
+
 Most cases are read line by line from a start marker; form fields, radio buttons and
 tabs are reached with NVDA's own Tab, as a user tabbing (arrowing onto a field
 switches NVDA to focus mode, where the arrows stop reading). Automating NVDA is not
@@ -90,8 +118,8 @@ To run it locally on Windows: `npx @guidepup/setup setup`, then
 
 - It is a model, not a recording. NVDA's wording changes between versions, languages and
   verbosity settings, and the order of the parts can differ.
-- It describes one element, as when NVDA moves to it. It does not model reading a whole
-  page, focus mode, or live region announcements.
+- It does not model focus mode, live region announcements or the shortcuts of controls. Some
+  lines are split differently: NVDA joins on one line the links and the text of a paragraph.
 - Use it to see what is **missing** (a role, a name, a state). If it is missing here, it
   is missing for NVDA too.
 

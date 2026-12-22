@@ -1,4 +1,4 @@
-import type { CheckConfig, CheckResult, NodeTarget } from '@a11y-checker/core';
+import type { CheckConfig, CheckResult, NodeTarget, NvdaLanguage } from '@a11y-checker/core';
 import { browser } from 'wxt/browser';
 import { ENGINES, type EngineId } from './engines.js';
 import {
@@ -10,6 +10,7 @@ import {
 } from './frames.js';
 import { locateNode } from './locate.js';
 import type { FrameCoverage } from './messages.js';
+import { MAX_LINES, readInPage, type PageReading } from './read.js';
 
 // The functions below are serialized and run inside the page's frames (in the
 // extension's isolated world). They must be self-contained.
@@ -191,6 +192,25 @@ export async function checkTab(
       })
       .catch(() => undefined);
   }
+}
+
+/** Reads the tab as NVDA would (its top frame, and the same-origin frames in it). */
+export async function readTab(tabId: number, language: NvdaLanguage): Promise<PageReading> {
+  const target = { tabId, frameIds: [0] };
+  await highlightInTab(tabId, null);
+  const [probe] = await browser.scripting.executeScript({ target, func: probeFrame });
+  if (!probe?.result?.loaded) {
+    await browser.scripting.executeScript({ target, files: [ENGINES[0].script] });
+  }
+  const [top] = await browser.scripting.executeScript({
+    target,
+    func: readInPage,
+    args: [language, MAX_LINES],
+  });
+  const outcome = top?.result;
+  if (!outcome) throw new Error('The page did not return a reading.');
+  if ('error' in outcome) throw new Error(outcome.error);
+  return outcome.reading;
 }
 
 /** Highlights a node in the tab's top frame, or removes the highlight (`null`). */
