@@ -52,7 +52,7 @@ jobs:
       - name: Write the comparison to the job summary
         if: always()
         shell: bash
-        run: node packages/screen-reader/nvda/report.mjs ${{ matrix.language }} >> "$GITHUB_STEP_SUMMARY"
+        run: node packages/screen-reader/nvda/report.mjs ${{ matrix.language }} | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         if: always()

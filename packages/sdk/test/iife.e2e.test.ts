@@ -72,6 +72,8 @@ describe.each(E2E_BROWSERS)('IIFE bundle (%s)', (browserName) => {
         'createAxeEngine',
         'createChecker',
         'formatTarget',
+        'getNodeTarget',
+        'readNvda',
         'toHTML',
         'toJSON',
         'toSARIF',

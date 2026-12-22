@@ -304,6 +304,7 @@ describe('browser extension', () => {
       'buttonNo name',
       'Same origin, frame',
       '(NVDA says nothing) #same → #same-imgNo name',
+      'out of frame',
       'Cross origin, frameNot read',
       'Sandboxed, frameNot read',
     ]);
@@ -376,6 +377,7 @@ describe('browser extension', () => {
       'heading, level 1, Test site',
       'button',
       'Same origin, frame',
+      'out of frame',
       'Cross origin, frame',
       'Sandboxed, frame',
     ]);
