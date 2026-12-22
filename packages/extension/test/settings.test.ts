@@ -28,7 +28,20 @@ describe('sanitizeSettings', () => {
       showIncomplete: true,
       groupBy: 'wcag',
       engines: ['axe', 'ibm'],
+      voices: {},
+      speechRate: 1,
+      followSpeech: true,
     });
+  });
+
+  it('keeps the settings of the voice', () => {
+    const voices = { es: 'urn:elena', en: 3, fr: 'urn:marie' };
+    expect(sanitizeSettings({ voices, speechRate: 1.5, followSpeech: false })).toMatchObject({
+      voices: { es: 'urn:elena' },
+      speechRate: 1.5,
+      followSpeech: false,
+    });
+    expect(sanitizeSettings({ speechRate: 40 }).speechRate).toBe(1);
   });
 
   it('never leaves the engine list empty', () => {

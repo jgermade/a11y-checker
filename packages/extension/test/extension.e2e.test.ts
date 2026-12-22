@@ -86,6 +86,13 @@ async function runCheck(panel: Page) {
 
 const targets = (panel: Page) => panel.locator('.node-target code').allTextContents();
 
+/** Opens the Screen reader view and reads the page. */
+async function openReader(panel: Page) {
+  await panel.getByRole('button', { name: 'Screen reader' }).click();
+  await panel.getByRole('button', { name: 'Read page' }).click();
+  await expect.poll(() => panel.getByRole('status').first().textContent()).toMatch(/^Page read/);
+}
+
 /** Opens a `<details>` dropdown of the panel, if it is closed. */
 async function openDetails(details: ReturnType<Page['locator']>) {
   if (!(await details.evaluate((d) => (d as HTMLDetailsElement).open))) {
@@ -100,6 +107,27 @@ const openSettings = (panel: Page) => openDetails(panel.locator('details.setting
 async function openDropdown(panel: Page, label: 'Engines' | 'Frames') {
   await openSettings(panel);
   await openDetails(panel.locator('.check-dropdown', { hasText: label }).locator('details'));
+}
+
+/** Checks the panel itself with the SDK, which must be loaded in it. */
+async function panelViolations(panel: Page) {
+  const json = await panel.evaluate(async () => {
+    const api = (
+      globalThis as unknown as {
+        A11yChecker: {
+          check(o: object): Promise<unknown>;
+          toJSON(r: unknown): string;
+        };
+      }
+    ).A11yChecker;
+    return api.toJSON(await api.check({ bestPractices: true }));
+  });
+  const result = JSON.parse(json) as {
+    issues: { outcome: string; ruleId: string; nodes: { target: string[][] }[] }[];
+  };
+  return result.issues
+    .filter((i) => i.outcome === 'violation')
+    .map((i) => [i.ruleId, i.nodes.map((n) => n.target)]);
 }
 
 describe('browser extension', () => {
@@ -262,6 +290,101 @@ describe('browser extension', () => {
     await site.close();
   });
 
+  it('shows what NVDA says when it reads the page, and highlights each line', async () => {
+    const { site, tabId } = await openSite();
+    const panel = await openPanel(tabId);
+    await openReader(panel);
+
+    const lines = panel.locator('.reading-speech');
+    expect(await lines.allTextContents()).toEqual([
+      'Test site, document',
+      'main landmark',
+      'heading, level 1, Test site',
+      '(NVDA says nothing) #main-imgNo name',
+      'buttonNo name',
+      'Same origin, frame',
+      '(NVDA says nothing) #same → #same-imgNo name',
+      'Cross origin, frameNot read',
+      'Sandboxed, frameNot read',
+    ]);
+    expect(await panel.locator('.notice').first().textContent()).toBe(
+      '2 frames could not be read, because they come from another origin.',
+    );
+
+    await panel.getByRole('button', { name: 'Highlight heading, level 1, Test site' }).click();
+    await expect.poll(() => site.locator('#a11y-checker-highlight').count()).toBe(1);
+
+    await panel.getByLabel('Show', { exact: true }).selectOption('unnamed');
+    expect(await lines.count()).toBe(3);
+
+    // Another language reads the page again.
+    await panel.getByLabel('Show', { exact: true }).selectOption('heading');
+    await panel.getByLabel('NVDA language').selectOption('es');
+    await expect.poll(() => lines.allTextContents()).toEqual(['encabezado, nivel 1, Test site']);
+    await panel.getByLabel('NVDA language').selectOption('en');
+    await panel.close();
+    await site.close();
+  });
+
+  it('reads the page aloud, and follows the voice in the page', async () => {
+    const { site, tabId } = await openSite();
+    const panel = await openPanel(tabId);
+    // CI has no voices: this one takes 50 ms for each line, and has no sound.
+    await panel.addInitScript(() => {
+      const spoken: string[] = [];
+      let timer = 0;
+      const voice = {
+        name: 'Test',
+        voiceURI: 'test',
+        lang: 'en-US',
+        localService: true,
+        default: true,
+      };
+      const synth = Object.assign(new EventTarget(), {
+        getVoices: () => [voice],
+        speak: (utterance: { text: string; onstart(): void; onend(): void }) => {
+          utterance.onstart();
+          spoken.push(utterance.text);
+          timer = window.setTimeout(() => {
+            utterance.onend();
+          }, 50);
+        },
+        cancel: () => {
+          clearTimeout(timer);
+        },
+      });
+      const utterance = function (this: { text: string }, text: string) {
+        this.text = text;
+      };
+      Object.defineProperty(window, 'speechSynthesis', { value: synth });
+      Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: utterance });
+      Object.assign(window, { spoken });
+    });
+    await panel.reload();
+    await openReader(panel);
+
+    await panel.getByRole('button', { name: 'Listen', exact: true }).click();
+    await expect.poll(() => site.locator('#a11y-checker-highlight').count()).toBe(1);
+    const stop = panel.getByRole('button', { name: 'Stop' });
+    await expect.poll(() => stop.isDisabled()).toBe(true);
+    const spoken = () =>
+      panel.evaluate(() => (globalThis as unknown as { spoken: string[] }).spoken);
+    // Images without a name are silent, as with NVDA.
+    expect(await spoken()).toEqual([
+      'Test site, document',
+      'main landmark',
+      'heading, level 1, Test site',
+      'button',
+      'Same origin, frame',
+      'Cross origin, frame',
+      'Sandboxed, frame',
+    ]);
+    // The highlight goes away at the end.
+    await expect.poll(() => site.locator('#a11y-checker-highlight').count()).toBe(0);
+    await panel.close();
+    await site.close();
+  });
+
   it('has an accessible panel, in light and dark mode', async () => {
     const { site, tabId } = await openSite();
     const engine = await readFile(new URL('a11y-checker.iife.js', `file://${EXTENSION}/`), 'utf8');
@@ -278,24 +401,9 @@ describe('browser extension', () => {
       });
       // Extension pages block injected <script> tags; evaluate bypasses that CSP.
       await panel.evaluate(`${engine};void 0`);
-      const json = await panel.evaluate(async () => {
-        const api = (
-          globalThis as unknown as {
-            A11yChecker: {
-              check(o: object): Promise<unknown>;
-              toJSON(r: unknown): string;
-            };
-          }
-        ).A11yChecker;
-        return api.toJSON(await api.check({ bestPractices: true }));
-      });
-      const result = JSON.parse(json) as {
-        issues: { outcome: string; ruleId: string; nodes: { target: string[][] }[] }[];
-      };
-      const violations = result.issues
-        .filter((i) => i.outcome === 'violation')
-        .map((i) => [i.ruleId, i.nodes.map((n) => n.target)]);
-      expect(violations, `${colorScheme} mode`).toEqual([]);
+      expect(await panelViolations(panel), `${colorScheme} mode`).toEqual([]);
+      await openReader(panel);
+      expect(await panelViolations(panel), `screen reader, ${colorScheme} mode`).toEqual([]);
       await panel.close();
     }
     await site.close();

@@ -7,6 +7,8 @@ export {
   createAxeEngine,
   createChecker,
   formatTarget,
+  getNodeTarget,
+  readNvda,
   SAME_ORIGIN,
   toHTML,
   toJSON,

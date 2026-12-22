@@ -15,7 +15,13 @@ export {
   SAME_ORIGIN,
   type AxeEngineOptions,
 } from '@a11y-checker/engine-axe';
-export { announceNvda } from '@a11y-checker/screen-reader';
+export {
+  announceNvda,
+  readNvda,
+  type NvdaReading,
+  type ReadingKind,
+  type ReadOptions,
+} from '@a11y-checker/screen-reader';
 export {
   affectsScreenReaders,
   ConfigError,

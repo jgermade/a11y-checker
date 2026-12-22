@@ -9,19 +9,27 @@ import { ENGINE_IDS, type EngineId } from './engines.js';
 
 export type GroupBy = 'impact' | 'rule' | 'wcag';
 
+export const SPEECH_RATES = [0.75, 1, 1.25, 1.5, 2, 3] as const;
+export type SpeechRate = (typeof SPEECH_RATES)[number];
+
 export interface Settings {
   wcagVersion: WcagVersion;
   wcagLevel: WcagLevel;
   bestPractices: boolean;
   /** `'nvda'`: only issues that affect screen reader users, with what NVDA announces. */
   profile: Profile | 'none';
-  /** Language of the NVDA announcements (with the NVDA profile). */
+  /** Language of what NVDA says (the NVDA profile and the Screen reader view). */
   nvdaLanguage: NvdaLanguage;
   /** Also report results that need manual review (`incomplete`). */
   showIncomplete: boolean;
   groupBy: GroupBy;
   /** Engines to run. Never empty. */
   engines: EngineId[];
+  /** The voice (`voiceURI`) for each language. Without one, the system's. */
+  voices: Partial<Record<NvdaLanguage, string>>;
+  speechRate: SpeechRate;
+  /** Highlight in the page what the voice is reading. */
+  followSpeech: boolean;
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = {
@@ -33,6 +41,9 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = {
   showIncomplete: true,
   groupBy: 'impact',
   engines: ['axe'],
+  voices: {},
+  speechRate: 1,
+  followSpeech: true,
 };
 
 export const WCAG_VERSION_OPTIONS: readonly WcagVersion[] = ['2.0', '2.1', '2.2'];
@@ -62,6 +73,16 @@ function sanitizeEngines(value: unknown): EngineId[] {
   return engines.length > 0 ? engines : [...DEFAULT_SETTINGS.engines];
 }
 
+function sanitizeVoices(value: unknown): Settings['voices'] {
+  const stored = (value && typeof value === 'object' ? value : {}) as Record<string, unknown>;
+  const voices: Settings['voices'] = {};
+  for (const { value: language } of NVDA_LANGUAGE_OPTIONS) {
+    const voice = stored[language];
+    if (typeof voice === 'string' && voice) voices[language] = voice;
+  }
+  return voices;
+}
+
 /** Reads settings from untrusted storage, falling back to defaults per field. */
 export function sanitizeSettings(raw: unknown): Settings {
   const s = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
@@ -87,6 +108,9 @@ export function sanitizeSettings(raw: unknown): Settings {
       d.groupBy,
     ),
     engines: sanitizeEngines(s.engines),
+    voices: sanitizeVoices(s.voices),
+    speechRate: pick(s.speechRate, SPEECH_RATES, d.speechRate),
+    followSpeech: bool(s.followSpeech, d.followSpeech),
   };
 }
 

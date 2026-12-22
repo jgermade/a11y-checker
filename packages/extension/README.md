@@ -18,6 +18,13 @@ A DevTools panel for Chrome and Firefox that checks the inspected page against W
   the W3C ACT rules and the rule documentation. The impact counters (critical, serious,
   moderate, minor) filter the list; critical is filled and the other levels are
   outlined, each in its own tone.
+- **Screen reader**: what the NVDA screen reader says when it reads the whole page, line by
+  line, in English or Spanish. The lines can be filtered as in NVDA's Elements List
+  (headings, landmarks, links, form fields… or only the elements without a name), and each
+  one can be highlighted in the page. **Listen** reads them aloud with a voice of the
+  system, with pause, previous and next line, and speed; the page follows the voice. It is
+  a [model of NVDA](../screen-reader), not NVDA itself, and the voice is not NVDA's. Frames
+  of another origin are not read.
 - **Highlight** marks an element in the page. **Inspect** (in DevTools only) opens the
   element in the Elements panel.
 - **Engines**: axe-core (default), IBM Equal Access, and a11y-checker's own ACT rules, in
@@ -33,7 +40,7 @@ A DevTools panel for Chrome and Firefox that checks the inspected page against W
 
 ## How it works
 
-Nothing runs in a page until **Check page** is clicked. Then the background service
+Nothing runs in a page until **Check page** or **Read page** is clicked. With Check page, the background service
 worker:
 
 1. Injects the SDK's IIFE bundle (`a11y-checker.iife.js`, axe-core included) into every
@@ -44,6 +51,10 @@ worker:
 2. Lets the frames of that tab, and only those origins, exchange results across origins.
 3. Runs the check from the top frame and sends the result to the panel.
 4. Restores the same-origin default, so no cross-origin channel stays open.
+
+**Read page** injects the same SDK bundle into the top frame only, and runs its `readNvda()`.
+The voice comes from the browser's speech synthesis. Only voices that run in the computer are
+offered, because the others send the text to a server.
 
 Results never leave the browser. Highlighting draws an overlay in the page, and the
 overlay is removed before each new check.
@@ -80,7 +91,7 @@ Then open DevTools on any page and select the **a11y-checker** panel.
 
 ### Tests
 
-- `test/*.test.ts` (unit, happy-dom): settings, grouping, export.
+- `test/*.test.ts` (unit, happy-dom): settings, grouping, export, reading, voice.
 - `test/locate.browser.test.ts` (Chromium): finding and highlighting nodes through shadow
   DOM and frames.
 - `test/extension.e2e.test.ts` loads the built Chrome extension in Chromium. It opens the

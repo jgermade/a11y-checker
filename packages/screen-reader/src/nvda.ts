@@ -9,7 +9,7 @@ import { a11y } from '@a11y-checker/engine-native';
 import { computeAccessibleDescription } from 'dom-accessibility-api';
 import { LABELS, type Labels } from './labels.js';
 
-const LANDMARKS = new Set([
+export const LANDMARKS = new Set([
   'banner',
   'complementary',
   'contentinfo',
@@ -60,7 +60,7 @@ const NAME_REQUIRED = new Set([
 ]);
 
 /** Elements that are never announced on their own. */
-const NOT_ANNOUNCED = new Set([
+export const NOT_ANNOUNCED = new Set([
   'html',
   'head',
   'body',
@@ -74,8 +74,8 @@ const NOT_ANNOUNCED = new Set([
   'template',
 ]);
 
-const normalize = (text: string) => text.replace(/\s+/g, ' ').trim();
-const truncate = (text: string, max = 150) =>
+export const normalize = (text: string) => text.replace(/\s+/g, ' ').trim();
+const truncate = (text: string, max: number) =>
   text.length > max ? `${text.slice(0, max - 1)}…` : text;
 
 const aria = (element: Element, name: string) => element.getAttribute(`aria-${name}`)?.trim();
@@ -236,9 +236,16 @@ function roleLabel(element: Element, role: string, name: string, labels: Labels)
   return labels.roles[role] ?? '';
 }
 
+/** The role and the states of an element, as NVDA says them, without its name. */
+export function roleAndStates(element: Element, role: string, labels: Labels): string[] {
+  return [roleLabel(element, role, '', labels), ...states(element, role, labels)].filter(Boolean);
+}
+
 export interface AnnounceOptions {
   /** NVDA's language: `'en'` (default) or `'es'`. */
   language?: NvdaLanguage;
+  /** Longer names, values and texts are cut to this many characters. Default: 150. */
+  maxLength?: number;
 }
 
 const silent = (
@@ -272,6 +279,7 @@ export function announceNvda(
 ): ScreenReaderAnnouncement | null {
   const language = options.language ?? 'en';
   const labels = LABELS[language];
+  const cut = (text: string) => truncate(text, options.maxLength ?? 150);
   if (NOT_ANNOUNCED.has(element.localName)) return null;
   if (a11y.isProgrammaticallyHidden(element)) {
     return silent(language, a11y.semanticRole(element));
@@ -281,7 +289,7 @@ export function announceNvda(
   const name = a11y.accessibleName(element);
   // NVDA reads the text of elements it has no role label for, and skips them when empty.
   const textOnly = () => {
-    const text = truncate(normalize(element.textContent));
+    const text = cut(normalize(element.textContent));
     return text
       ? {
           reader: 'nvda' as const,
@@ -309,11 +317,11 @@ export function announceNvda(
   if (nameFirst && name) parts.push(name);
   if (label) parts.push(label);
   parts.push(...states(element, role, labels));
-  if (!nameFirst && name) parts.push(truncate(name));
+  if (!nameFirst && name) parts.push(cut(name));
   const current = value(element, role);
-  if (current && current !== name) parts.push(truncate(current));
+  if (current && current !== name) parts.push(cut(current));
   const description = normalize(computeAccessibleDescription(element));
-  if (description && description !== name) parts.push(truncate(description));
+  if (description && description !== name) parts.push(cut(description));
 
   const speech = parts.join(', ');
   const missingName = NAME_REQUIRED.has(role) && !name;

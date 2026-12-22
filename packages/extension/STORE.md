@@ -18,6 +18,8 @@ DevTools panel, then highlight elements and export reports.
 > - See violations and the items that need a manual review. Group them by impact, rule or
 >   WCAG criterion.
 > - Each result links to its WCAG success criterion, the W3C ACT rules and fix guidance.
+> - See what the NVDA screen reader says for the whole page, line by line, and listen to it
+>   with a voice of your computer.
 > - Highlight any element in the page, or inspect it in the Elements panel.
 > - Export reports as JSON, SARIF (for CI and code scanning) or a standalone HTML page.
 >
@@ -32,9 +34,9 @@ DevTools panel, then highlight elements and export reports.
 ## Permission justifications (Chrome Web Store)
 
 - **scripting:** The extension injects its accessibility engine into the inspected tab
-  only when the user clicks "Check page" in the DevTools panel. It also uses this
+  only when the user clicks "Check page" or "Read page" in the DevTools panel. It also uses this
   permission to draw a highlight over the element the user selects.
-- **storage:** Saves the user's panel settings (WCAG version and level, filters).
+- **storage:** Saves the user's panel settings (WCAG version and level, filters, voice).
 - **Host permissions (`<all_urls>`):** Users can check any page they open in DevTools. A
   full check must also inject the engine into the page's iframes, which often come from
   other origins (embedded widgets, video players, forms), so access to every site is
@@ -45,6 +47,8 @@ DevTools panel, then highlight elements and export reports.
 
 - **Data collection:** none. The extension does not collect, transmit or sell any data.
   Results stay in the DevTools panel unless the user exports a file.
+- The page is read aloud only with voices that run in the computer (`localService`), so its
+  text is not sent to a speech server.
 - Firefox manifest: `data_collection_permissions.required = ["none"]`.
 
 ## Notes for Firefox reviewers

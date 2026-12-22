@@ -1,6 +1,7 @@
-import type { CheckConfig, CheckResult, NodeTarget } from '@a11y-checker/core';
+import type { CheckConfig, CheckResult, NodeTarget, NvdaLanguage } from '@a11y-checker/core';
 import type { EngineId } from './engines.js';
 import type { PageFrame } from './frames.js';
+import type { PageReading } from './read.js';
 
 export interface FrameCoverage {
   /** Frames found in the page, including the top-level document. */
@@ -19,7 +20,8 @@ export type Request =
       frames: string[] | null;
     }
   | { type: 'highlight'; tabId: number; target: NodeTarget | null }
-  | { type: 'frames'; tabId: number };
+  | { type: 'frames'; tabId: number }
+  | { type: 'read'; tabId: number; language: NvdaLanguage };
 
 export type CheckResponse =
   { ok: true; result: CheckResult; frames: FrameCoverage } | { ok: false; error: string };
@@ -28,10 +30,17 @@ export type HighlightResponse = { ok: true; found: boolean } | { ok: false; erro
 
 export type FramesResponse = { ok: true; frames: PageFrame[] } | { ok: false; error: string };
 
+export type ReadResponse = { ok: true; reading: PageReading } | { ok: false; error: string };
+
+const REQUEST_TYPES: readonly unknown[] = [
+  'check',
+  'highlight',
+  'frames',
+  'read',
+] satisfies Request['type'][];
+
 export function isRequest(value: unknown): value is Request {
   if (!value || typeof value !== 'object') return false;
   const { type, tabId } = value as Record<string, unknown>;
-  return (
-    (type === 'check' || type === 'highlight' || type === 'frames') && typeof tabId === 'number'
-  );
+  return REQUEST_TYPES.includes(type) && typeof tabId === 'number';
 }

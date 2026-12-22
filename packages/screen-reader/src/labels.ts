@@ -12,6 +12,11 @@ export interface Labels {
   heading(level: number): string;
   list(items: number): string;
   table(rows: number, columns: number): string;
+  /** The row and the column of a table cell. */
+  row(number: number): string;
+  column(number: number): string;
+  /** Leaving a list, a table and other containers. */
+  outOf(role: string): string;
   toggleButton: string;
   menuButton: string;
   states: {
@@ -58,6 +63,7 @@ const EN: Labels = {
     document: 'document',
     feed: 'feed',
     figure: 'figure',
+    frame: 'frame',
     grid: 'table',
     group: 'grouping',
     img: 'graphic',
@@ -113,6 +119,9 @@ const EN: Labels = {
   list: (items) => `list with ${items} ${plural(items, 'item', 'items')}`,
   table: (rows, columns) =>
     `table with ${rows} ${plural(rows, 'row', 'rows')} and ${columns} ${plural(columns, 'column', 'columns')}`,
+  row: (number) => `row ${number}`,
+  column: (number) => `column ${number}`,
+  outOf: (role) => `out of ${role}`,
   toggleButton: 'toggle button',
   menuButton: 'menu button',
   states: {
@@ -161,6 +170,7 @@ const ES: Labels = {
     document: 'documento',
     feed: 'fuente', // Not in the catalog.
     figure: 'figura',
+    frame: 'marco',
     grid: 'tabla',
     group: 'agrupación',
     img: 'gráfico',
@@ -217,6 +227,9 @@ const ES: Labels = {
   list: (items) => `lista con ${items} ${plural(items, 'elemento', 'elementos')}`,
   table: (rows, columns) =>
     `tabla con ${rows} ${plural(rows, 'fila', 'filas')} y ${columns} ${plural(columns, 'columna', 'columnas')}`,
+  row: (number) => `fila ${number}`,
+  column: (number) => `columna ${number}`,
+  outOf: (role) => `fuera de ${role}`,
   toggleButton: 'botón conmutador',
   menuButton: 'botón de menú',
   states: {

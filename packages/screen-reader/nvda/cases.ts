@@ -1,4 +1,4 @@
-// Elements whose NVDA speech is compared with announceNvda(). Each case is rendered
+// Elements whose NVDA speech is compared with announceNvda(), or with readNvda(). Each case is rendered
 // alone between two paragraphs, and NVDA reads from the first to the last.
 export interface SpeechCase {
   id: string;
@@ -15,6 +15,8 @@ export interface SpeechCase {
   move?: 'line' | 'focus';
   /** With `move: 'focus'`: the element to focus, when it is not `selector`. */
   focus?: string;
+  /** Predict with readNvda(): everything NVDA says from entering `selector` to leaving it. */
+  reading?: boolean;
 }
 
 export const CASES: readonly SpeechCase[] = [
@@ -182,5 +184,30 @@ export const CASES: readonly SpeechCase[] = [
     html: '<label>Country <select id="t"><option>Spain</option><option>France</option></select></label>',
     selector: '#t',
     move: 'focus',
+  },
+  // Whole passages, for readNvda() (2026-12-22).
+  {
+    id: 'reading-list',
+    html: '<div id="t"><ul><li>Tea</li><li><a href="#x">Coffee</a></li></ul><p>After the list</p></div>',
+    selector: '#t',
+    reading: true,
+  },
+  {
+    id: 'reading-heading-link',
+    html: '<div id="t"><h2><a href="#x">Offers</a></h2><p>Ten <strong>new</strong> teas</p></div>',
+    selector: '#t',
+    reading: true,
+  },
+  {
+    id: 'reading-table',
+    html: '<div id="t"><table><tr><th>Drink</th><th>Price</th></tr><tr><td>Tea</td><td>2 euros</td></tr></table><p>After the table</p></div>',
+    selector: '#t',
+    reading: true,
+  },
+  {
+    id: 'reading-containers',
+    html: '<div id="t"><blockquote><p>To be or not to be</p></blockquote><section aria-label="News"><p>Nothing new</p></section><p>After the news</p></div>',
+    selector: '#t',
+    reading: true,
   },
 ];
