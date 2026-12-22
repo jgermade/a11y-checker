@@ -315,11 +315,11 @@ describe('browser extension', () => {
     await panel.getByRole('button', { name: 'Highlight heading, level 1, Test site' }).click();
     await expect.poll(() => site.locator('#a11y-checker-highlight').count()).toBe(1);
 
-    await panel.getByLabel('Show', { exact: true }).selectOption('unnamed');
+    await panel.locator('.filter select').selectOption('unnamed');
     expect(await lines.count()).toBe(3);
 
     // Another language reads the page again.
-    await panel.getByLabel('Show', { exact: true }).selectOption('heading');
+    await panel.locator('.filter select').selectOption('heading');
     await panel.getByLabel('NVDA language').selectOption('es');
     await expect.poll(() => lines.allTextContents()).toEqual(['encabezado, nivel 1, Test site']);
     await panel.getByLabel('NVDA language').selectOption('en');
