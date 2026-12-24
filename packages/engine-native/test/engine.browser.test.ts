@@ -58,6 +58,19 @@ describe('native engine', () => {
     expect(image?.nodes[0]?.message).toBe('The image has no accessible name.');
   });
 
+  it('accepts a caption in a table, and nowhere else', async () => {
+    const table = '<thead><tr><th>Plan</th></tr></thead><tbody><tr><td>Free</td></tr></tbody>';
+    render(`
+      <table id="native"><caption>Prices</caption>${table}</table>
+      <table id="grid" role="grid"><caption>Prices</caption>${table}</table>
+      <table id="menu" role="menu"><caption>Prices</caption></table>`);
+    const result = await runCheck({
+      engines: [createNativeEngine()],
+      config: { include: ['#fixture'], rules: { include: ['aria-required-children'] } },
+    });
+    expect(violations(result)).toEqual([['aria-required-children', [[['#menu']]]]]);
+  });
+
   it('reports passes and inapplicable rules', async () => {
     render('<img src="a.png" alt="Logo" id="logo">');
     const result = await runCheck({

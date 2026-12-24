@@ -193,7 +193,8 @@ const NO_CONTENT = new Set(['col', 'colgroup', 'script', 'style', 'template']);
 function wrongChildren(element: Element, direct: Set<string>, containers: Set<string>): Element[] {
   const wrong: Element[] = [];
   for (const child of accessibilityChildren(element)) {
-    const role = semanticRole(child);
+    // dom-accessibility-api gives <caption> no role; HTML-AAM maps it to "caption".
+    const role = semanticRole(child) ?? (child.localName === 'caption' ? 'caption' : null);
     if (role && direct.has(role)) continue;
     if (role && containers.has(role)) {
       wrong.push(...wrongChildren(child, direct, containers));
