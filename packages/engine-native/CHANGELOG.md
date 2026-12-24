@@ -1,5 +1,12 @@
 # @a11y-checker/engine-native
 
+## 0.3.1
+
+### Patch Changes
+
+- 65432be: `aria-required-children` no longer reports a table for its `<caption>`.
+- @a11y-checker/core@0.3.1
+
 ## 0.3.0
 
 ### Patch Changes

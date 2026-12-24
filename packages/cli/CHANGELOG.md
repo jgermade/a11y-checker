@@ -1,5 +1,16 @@
 # @a11y-checker/cli
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [65432be]
+  - @a11y-checker/engine-native@0.3.1
+  - @a11y-checker/core@0.3.1
+  - @a11y-checker/engine-ibm@0.3.1
+  - @a11y-checker/playwright@0.3.1
+  - @a11y-checker/sdk@0.3.1
+
 ## 0.3.0
 
 ### Patch Changes
